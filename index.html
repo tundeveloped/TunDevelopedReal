@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>TUN DEVELOPED — Hệ Thống Key & Cập Nhật Game v6.3</title>
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --neon-cyan: #00d4ff;
+      --neon-blue: #0066ff;
+      --gold: #ffd166;
+      --bg-void: #01040a;
+      --card-bg: rgba(10, 20, 42, 0.80);
+      --card-border: rgba(0, 212, 255, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-void);
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+      min-height: 100vh;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    #app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at 50% -6%, rgba(0, 110, 255, 0.28) 0%, rgba(3, 8, 22, 0.96) 44%, #02050e 100%);
+      box-shadow: 0 0 90px rgba(0, 102, 255, 0.22);
+      border-left: 1px solid rgba(0, 212, 255, 0.14);
+      border-right: 1px solid rgba(0, 212, 255, 0.14);
+      overflow-x: clip;
+    }
+
+    /* Ambient Cyber Grid & Orbs */
+    .ambient-bg {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .cyber-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.92), transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.92), transparent 85%);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(78px);
+      opacity: 0.34;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 250px; height: 250px; background: #0066ff; top: -70px; left: -70px; }
+    .orb-2 { width: 230px; height: 230px; background: #00d4ff; bottom: 60px; right: -75px; animation-delay: -6s; }
+    body.no-bg-effects .ambient-bg { display: none; }
+    body.reduced-motion * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, 32px) scale(1.12); }
+    }
+
+    /* Glassmorphism Cards */
+    .glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .glass-strong {
+      background: rgba(7, 15, 32, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(0, 212, 255, 0.36);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .shimmer-card { position: relative; overflow: hidden; }
+
+    .pkg-ray-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .pkg-ray-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(125deg, rgba(255,255,255,0.45), rgba(0,212,255,0.12), rgba(255,209,102,0.45));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .pkg-ray-card::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -135%;
+      width: 68%;
+      height: 180%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.04) 30%,
+        rgba(125, 243, 255, 0.34) 50%,
+        rgba(255, 255, 255, 0.08) 62%,
+        transparent 100%
+      );
+      transform: skewX(-24deg);
+      animation: pkgRaySweep 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+    }
+    @keyframes pkgRaySweep {
+      0% { left: -135%; opacity: 0; }
+      18% { opacity: 1; }
+      58% { left: 175%; opacity: 1; }
+      100% { left: 175%; opacity: 0; }
+    }
+
+    .shimmer-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+      transform: skewX(-22deg);
+      animation: shimmerSweep 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmerSweep {
+      0%, 60% { left: -120%; }
+      100% { left: 165%; }
+    }
+
+    /* Typography & Unified Clean Buttons */
+    .text-neon-gradient {
+      background: linear-gradient(90deg, #ffffff 0%, #80ebff 45%, #00d4ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .text-gold-gradient {
+      background: linear-gradient(90deg, #fff3b0 0%, #ffd166 50%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-neon {
+      background: linear-gradient(135deg, #22e4ff 0%, #00a8ff 52%, #0062ff 100%);
+      color: #021021;
+      font-weight: 900;
+      box-shadow: 0 8px 22px rgba(0, 145, 255, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+    .btn-neon:active { transform: scale(0.96); filter: brightness(1.06); }
+
+    /* Calm Unified Buy Button */
+    .btn-buy-clean {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      font-weight: 800;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+    .btn-buy-clean:active { transform: scale(0.96); filter: brightness(1.08); }
+
+    /* Package Tier Cards */
+    .pkg-free {
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.65), rgba(10, 18, 34, 0.92));
+    }
+    .pkg-basic {
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: linear-gradient(145deg, rgba(14, 116, 144, 0.22), rgba(8, 18, 38, 0.92));
+    }
+    .pkg-pro {
+      border: 1px solid rgba(0, 212, 255, 0.6);
+      background: linear-gradient(145deg, rgba(0, 102, 255, 0.28), rgba(8, 18, 42, 0.94));
+      box-shadow: 0 14px 32px rgba(0, 120, 255, 0.22);
+    }
+    .pkg-vip {
+      border: 1.5px solid rgba(255, 209, 102, 0.72);
+      background: linear-gradient(145deg, rgba(255, 209, 102, 0.14), rgba(18, 20, 38, 0.95));
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.46), 0 0 22px rgba(255, 209, 102, 0.16);
+    }
+    .pkg-reseller {
+      border: 1px solid rgba(192, 132, 252, 0.56);
+      background: linear-gradient(145deg, rgba(126, 34, 206, 0.2), rgba(12, 16, 36, 0.94));
+    }
+
+    /* Live Buyer Notification Pill */
+    #buyer-toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translate(-50%, -20px) scale(0.96);
+      z-index: 45;
+      width: calc(100% - 28px);
+      max-width: 400px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #buyer-toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); pointer-events: auto; }
+
+    /* Marquee Ticker */
+    .marquee-wrap { overflow: hidden; white-space: nowrap; position: relative; }
+    .marquee-track { display: inline-flex; gap: 14px; animation: marqueeScroll 32s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .avatar-ring {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #00d4ff, #005eff, #ffd166);
+      box-shadow: 0 0 28px rgba(0, 212, 255, 0.38);
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 20px;
+      transition: transform 0.16s ease;
+    }
+    .social-card:active { transform: scale(0.975); }
+    .social-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Upgraded TikTok Video Card */
+    .video-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(12, 24, 52, 0.88), rgba(7, 13, 28, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+    .video-card:active { transform: scale(0.98); border-color: rgba(0, 212, 255, 0.52); }
+    .video-thumb {
+      position: relative;
+      width: 84px;
+      height: 64px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0b1936 0%, #0e3a5f 55%, #06213d 100%);
+      border: 1px solid rgba(0, 212, 255, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .video-thumb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 25% 25%, rgba(0, 212, 255, 0.28), transparent 65%);
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake { animation: shakeX 0.38s ease; }
+
+    /* Radar Loading */
+    .radar-container { position: relative; width: 204px; height: 204px; display: flex; align-items: center; justify-content: center; }
+    .radar-ring { position: absolute; border-radius: 9999px; border: 2px solid transparent; }
+    .radar-ring-1 { width: 204px; height: 204px; border-top-color: #00d4ff; border-right-color: rgba(0, 212, 255, 0.3); animation: spinCW 2.1s linear infinite; }
+    .radar-ring-2 { width: 164px; height: 164px; border-bottom-color: #0066ff; border-left-color: rgba(0, 102, 255, 0.45); animation: spinCCW 1.5s linear infinite; }
+    .radar-ring-3 { width: 126px; height: 126px; border: 1px dashed rgba(0, 212, 255, 0.58); animation: spinCW 3.2s linear infinite; }
+    .radar-pulse { position: absolute; width: 98px; height: 98px; border-radius: 9999px; background: rgba(0, 212, 255, 0.16); animation: radarPulse 1.5s ease-out infinite; }
+    @keyframes spinCW { to { transform: rotate(360deg); } }
+    @keyframes spinCCW { to { transform: rotate(-360deg); } }
+    @keyframes radarPulse {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      100% { transform: scale(1.95); opacity: 0; }
+    }
+
+    .tab-pane { display: none; animation: fadeSlideUp 0.25s ease forwards; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-btn { color: #8fa4c2; transition: all 0.2s ease; }
+    .nav-btn.active { color: #00d4ff; }
+    .nav-btn.active .nav-icon-wrap {
+      background: rgba(0, 212, 255, 0.18);
+      border-color: rgba(0, 212, 255, 0.5);
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.28);
+    }
+
+    .switch-input:checked + .switch-track {
+      background: linear-gradient(135deg, #00d4ff, #0066ff);
+      border-color: #00d4ff;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.38);
+    }
+    .switch-input:checked + .switch-track .switch-thumb { transform: translateX(20px); }
+
+    ::-webkit-scrollbar { width: 0; height: 0; }
+
+
+    /* Upgraded TikTok Video Grid v6.3 */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .video-card-v2 {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #0b1834 0%, #060d1d 100%);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .video-card-v2:active {
+      transform: scale(0.965);
+      border-color: rgba(0, 212, 255, 0.72);
+      box-shadow: 0 0 24px rgba(0, 212, 255, 0.28);
+    }
+    .video-poster {
+      position: relative;
+      aspect-ratio: 9 / 11;
+      width: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(0, 212, 255, 0.36), transparent 52%),
+        radial-gradient(circle at 82% 78%, rgba(255, 0, 92, 0.24), transparent 55%),
+        linear-gradient(155deg, #0b1a3a 0%, #060c1b 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 9px;
+    }
+    .video-poster-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+    .video-play-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: rgba(2, 8, 22, 0.68);
+      border: 1.5px solid rgba(0, 212, 255, 0.75);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(0, 212, 255, 0.42);
+      z-index: 2;
+    }
+    .video-card-body {
+      padding: 9px 10px 10px;
+      background: rgba(6, 13, 28, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .faq-item details[open] summary .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .faq-chevron {
+      transition: transform 0.2s ease;
+    }
+
+    #toast-box { transition: opacity 0.25s ease, transform 0.25s ease; }
+    #toast-box.toast-show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    #toast-box.toast-hide { opacity: 0; transform: translate(-50%, -18px); pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="cyber-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div id="app-shell" class="relative z-10 flex flex-col">
+
+    <!-- System Toast -->
+    <div id="toast-box" class="toast-hide fixed top-4 left-1/2 z-[120] w-[92%] max-w-[396px] glass-strong rounded-2xl px-4 py-3 flex items-center gap-3 border border-cyan-400/45">
+      <span id="toast-icon" class="w-7 h-7 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0 text-sm font-black">i</span>
+      <p id="toast-text" class="text-xs font-semibold text-white leading-snug"></p>
+    </div>
+
+    <!-- Subtle Floating Buyer Notification -->
+    <div id="buyer-toast" class="hidden glass-strong rounded-2xl px-3 py-2 flex items-center gap-2.5 border border-emerald-400/35 shadow-2xl">
+      <div class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0 text-emerald-300">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <div class="min-w-0 flex-1 leading-tight">
+        <p class="text-[11px] text-white font-semibold truncate">
+          <span id="buyer-name" class="font-extrabold text-cyan-300">Nguyễn M***</span>
+          <span class="text-slate-300"> vừa kích hoạt </span>
+          <span id="buyer-pkg" class="font-extrabold text-amber-300">Gói VIP LIFETIME</span>
+        </p>
+        <p class="text-[10px] text-slate-400 flex items-center gap-1.5 mt-0.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="buyer-time">2 phút trước</span> • <span id="buyer-loc">TP. HCM</span>
+        </p>
+      </div>
+      <button id="close-buyer-toast" type="button" class="text-slate-400 hover:text-white text-xs px-1">✕</button>
+    </div>
+
+    <!-- 1. LOGIN SCREEN -->
+    <section id="login-screen" class="min-h-screen flex flex-col justify-center px-5 py-8">
+      <div class="glass shimmer-card rounded-[30px] p-6 relative">
+        <div class="flex flex-col items-center text-center mb-6">
+          <div class="avatar-ring mb-4">
+            <img class="app-avatar-img w-24 h-24 object-cover rounded-[23px] bg-slate-950 block" src="" alt="TUN DEVELOPED Logo" />
+          </div>
+          <h1 class="text-2xl font-black tracking-tight text-white">TUN <span class="text-neon-gradient">DEVELOPED</span></h1>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Hệ thống xác thực Key &amp; cập nhật File Game bản quyền</p>
+        </div>
+
+        <div id="login-input-wrap" class="space-y-3">
+          <label for="key-input" class="block text-[11px] font-bold text-slate-300 tracking-wider uppercase">
+            Nhập Key bản quyền để truy cập
+          </label>
+          <div class="relative flex items-center">
+            <input id="key-input" type="password" autocomplete="off" spellcheck="false"
+              placeholder="VD: TUN-VIP-2026"
+              class="w-full bg-slate-950/85 border border-cyan-400/35 focus:border-cyan-400 focus:outline-none rounded-2xl pl-4 pr-24 py-3.5 text-sm font-mono font-bold text-white placeholder-slate-500 transition" />
+            <div class="absolute right-2 flex items-center gap-1.5">
+              <button id="toggle-login-key-btn" type="button" title="Hiện/Ẩn Key"
+                class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center justify-center transition active:scale-95">
+                <svg id="eye-icon-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg id="eye-icon-closed" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.58 10.58A3 3 0 0012 15a3 3 0 002.42-4.42M9.88 5.09A9.77 9.77 0 0112 5.25c6 0 9.75 6.75 9.75 6.75a16.8 16.8 0 01-3.16 4.02M6.22 6.22A16.8 16.8 0 002.25 12s3.75 6.75 9.75 6.75a9.77 9.77 0 002.88-.42" />
+                </svg>
+              </button>
+              <button id="paste-key-btn" type="button" title="Dán nhanh"
+                class="px-2.5 h-9 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-[11px] font-extrabold text-cyan-300 flex items-center justify-center transition active:scale-95">
+                Dán
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-1">
+            <p class="text-[11px] text-slate-400 mb-2">Chạm nhanh Key mẫu để test:</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-sample-key="TUN-VIP-2026" class="sample-key-chip px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-[11px] font-mono font-bold text-cyan-300 active:scale-95 transition">TUN-VIP-2026</button>
+              <button type="button" data-sample-key="TUN-PRO-MAX" class="sample-key-chip px-3 py-1.5 rounded-xl bg-blue-500/15 border border-blue-400/40 text-[11px] font-mono font-bold text-blue-300 active:scale-95 transition">TUN-PRO-MAX</button>
+              <button type="button" data-sample-key="TUN-FREE-7D" class="sample-key-chip px-3 py-1.5 rounded-xl bg-slate-700/45 border border-slate-500/40 text-[11px] font-mono font-bold text-slate-200 active:scale-95 transition">TUN-FREE-7D</button>
+            </div>
+          </div>
+
+          <button id="activate-key-btn" type="button"
+            class="btn-neon w-full py-3.5 rounded-2xl text-sm tracking-wide mt-3 flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            KÍCH HOẠT &amp; VÀO APP
+          </button>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-white/10 text-center">
+          <p class="text-[11px] text-slate-400">Neon Shield v6.3 Ultimate • Bản quyền TUN DEVELOPED</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RADAR LOADING OVERLAY -->
+    <div id="loading-overlay" class="hidden fixed inset-0 z-[110] flex flex-col items-center justify-center px-6" style="background: rgba(2, 6, 16, 0.95); backdrop-filter: blur(20px);">
+      <div class="radar-container mb-6">
+        <div class="radar-pulse"></div>
+        <div class="radar-ring radar-ring-1"></div>
+        <div class="radar-ring radar-ring-2"></div>
+        <div class="radar-ring radar-ring-3"></div>
+        <div class="w-20 h-20 rounded-2xl overflow-hidden bg-slate-950 p-0.5 relative z-10" style="border: 2px solid #00d4ff; box-shadow: 0 0 30px rgba(0, 212, 255, 0.55);">
+          <img class="app-avatar-img w-full h-full object-cover rounded-[14px]" src="" alt="Loading Logo" />
+        </div>
+      </div>
+      <p class="text-xs font-extrabold tracking-[0.24em] text-cyan-400 mb-2">TUN DEVELOPED</p>
+      <p id="loading-status-text" class="text-sm font-bold text-white text-center">Đang kết nối máy chủ bảo mật...</p>
+      <div class="w-60 h-1.5 bg-white/10 rounded-full overflow-hidden mt-4 border border-cyan-400/20">
+        <div id="loading-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 12%; background: linear-gradient(90deg, #005eff, #00d4ff, #22e58b);"></div>
+      </div>
+    </div>
+
+    <!-- 3. MAIN APP SHELL -->
+    <div id="main-app" class="hidden flex-col min-h-screen pb-24">
+
+      <!-- Sticky Header -->
+      <header class="sticky top-0 z-40 px-3.5 pt-3 pb-1.5">
+        <div class="glass rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl overflow-hidden bg-slate-950 shrink-0" style="border: 1.5px solid #00d4ff; box-shadow: 0 0 14px rgba(0,212,255,0.36);">
+              <img class="app-avatar-img w-full h-full object-cover" src="" alt="TUN DEVELOPED" />
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-sm font-black text-white leading-none truncate">TUN DEVELOPED</h2>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="header-plan-badge" class="text-[10px] font-bold text-cyan-300 uppercase tracking-wider truncate">VIP</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="open-welcome-btn" type="button" title="Thông báo mới"
+              class="relative w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 flex items-center justify-center active:scale-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.17V11a6 6 0 10-12 0v3.17a2 2 0 01-.59 1.42L4 17h5m6 0a3 3 0 11-6 0" />
+              </svg>
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+            </button>
+            <button id="header-logout-btn" type="button" title="Đăng xuất"
+              class="px-2.5 h-9 rounded-xl bg-rose-500/15 border border-rose-400/35 text-rose-300 text-[11px] font-extrabold flex items-center active:scale-95 transition">
+              Thoát
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Live Orders Ticker -->
+      <div class="px-3.5 pt-1 pb-2">
+        <div class="glass rounded-xl px-2.5 py-1.5 flex items-center gap-2 border border-emerald-400/25">
+          <span class="px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[9px] font-black uppercase tracking-wider shrink-0 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> LIVE
+          </span>
+          <div class="marquee-wrap flex-1 min-w-0 text-[11px] text-slate-300">
+            <div id="live-marquee-track" class="marquee-track"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <main class="px-3.5 pt-1 flex-1">
+
+        <!-- TAB 1: TRANG CHỦ -->
+        <section id="tab-home" class="tab-pane active space-y-3.5">
+          <a id="home-website-link" href="#" target="_blank" rel="noopener noreferrer"
+            class="pkg-pro shimmer-card rounded-3xl p-4 flex items-center justify-between gap-3 block active:scale-[0.98] transition">
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-extrabold text-cyan-200 tracking-wider">
+                WEBSITE CHÍNH THỨC
+              </span>
+              <h3 class="text-base font-black text-white">Cổng Admin TUN DEVELOPED</h3>
+              <p class="text-[11px] text-cyan-100/85">Tải bản gốc, xem thông báo &amp; hỗ trợ 24/7</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-cyan-400/20 border border-cyan-300/40 flex items-center justify-center shrink-0 text-white">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+              </svg>
+            </div>
+          </a>
+
+          <!-- Stats Row -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="glass rounded-2xl p-3 text-center">
+              <p class="text-lg font-black text-cyan-300">10</p>
+              <p class="text-[10px] font-bold text-slate-400 uppercase mt-0.5">File Game</p>
+            </div>
+            <div class="glass rounded-2xl p-3 text-center">
+              <p class="text-lg font-black text-blue-300">10</p>
+              <p class="text-[10px] font-bold text-slate-400 uppercase mt-0.5">Video TikTok</p>
+            </div>
+            <div class="glass rounded-2xl p-3 text-center">
+              <p id="stat-daily-orders" class="text-lg font-black text-emerald-300">24</p>
+              <p class="text-[10px] font-bold text-slate-400 uppercase mt-0.5">Đơn hôm nay</p>
+            </div>
+          </div>
+
+          <!-- Active Key Card -->
+          <div class="glass rounded-3xl p-4 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-semibold text-slate-400">Gói Key đang sử dụng</p>
+                <h3 id="home-key-plan" class="text-base font-black text-white mt-0.5">VIP PASS</h3>
+              </div>
+              <span id="home-key-status" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-extrabold text-emerald-300 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Đang hoạt động
+              </span>
+            </div>
+
+            <div class="bg-slate-950/80 border border-cyan-400/20 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[10px] text-slate-400">Mã Key bản quyền</p>
+                <p id="home-key-code" class="text-sm font-mono font-bold text-cyan-300 tracking-wider truncate mt-0.5">••••••••••••</p>
+              </div>
+              <button id="toggle-home-key-btn" type="button"
+                class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-[11px] font-bold text-slate-200 shrink-0 active:scale-95 transition">
+                Hiện
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-white/5 rounded-2xl p-2.5 border border-white/5">
+                <p class="text-[10px] text-slate-400">Có hiệu lực từ</p>
+                <p id="home-key-start" class="text-xs font-mono font-bold text-white mt-1">--/--/----</p>
+              </div>
+              <div class="bg-white/5 rounded-2xl p-2.5 border border-white/5">
+                <p class="text-[10px] text-slate-400">Hết hạn</p>
+                <p id="home-key-end" class="text-xs font-mono font-bold text-white mt-1">--/--/----</p>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] mb-1.5">
+                <span class="text-slate-400 font-medium">Thời hạn còn lại</span>
+                <span id="home-days-left" class="font-mono font-bold text-cyan-300">-- ngày</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-white/10">
+                <div id="home-expiry-bar" class="h-full rounded-full transition-all duration-700" style="width: 0%; background: linear-gradient(90deg, #005eff, #00d4ff, #22e58b);"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div>
+            <h4 class="text-[11px] font-bold text-slate-400 tracking-wider uppercase mb-2.5">Lối tắt nhanh</h4>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" data-jump-tab="tab-updates" class="quick-jump-btn glass rounded-2xl p-3 flex flex-col items-center gap-2 active:scale-95 transition">
+                <span class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" /></svg>
+                </span>
+                <span class="text-[11px] font-bold text-white">File Game</span>
+              </button>
+              <button type="button" data-jump-tab="tab-shop" class="quick-jump-btn glass rounded-2xl p-3 flex flex-col items-center gap-2 active:scale-95 transition">
+                <span class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.5 7.5M17 13l1.5 7.5" /></svg>
+                </span>
+                <span class="text-[11px] font-bold text-white">Mua Key</span>
+              </button>
+              <button type="button" data-jump-tab="tab-contact" class="quick-jump-btn glass rounded-2xl p-3 flex flex-col items-center gap-2 active:scale-95 transition">
+                <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4-.8L3 20l1.4-3.7A7.77 7.77 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+                </span>
+                <span class="text-[11px] font-bold text-white">Liên hệ</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Config Notice -->
+          <div class="rounded-2xl px-3.5 py-2.5 border border-amber-400/30 bg-amber-500/10 flex items-center justify-between gap-2 text-[11px]">
+            <span class="text-amber-200 font-semibold">Lưu ý: QR &amp; link tải hiện dùng dữ liệu mẫu — nhớ gắn link thật trước khi mở bán.</span>
+            <span class="font-mono text-[10px] text-amber-300 shrink-0">v6.3</span>
+          </div>
+
+          <!-- Recent Trusted Buyers Mini List -->
+          <div class="glass rounded-3xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Giao dịch thành công hôm nay
+              </h4>
+              <span id="today-date-label" class="text-[10px] font-mono text-slate-400">27/12/2026</span>
+            </div>
+            <div id="recent-buyers-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Order History (Customer Local Receipt Log) -->
+          <div class="glass rounded-3xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                Đơn hàng của bạn trên máy này
+              </h4>
+              <span id="my-orders-count" class="text-[10px] font-mono text-cyan-300">0 đơn</span>
+            </div>
+            <div id="my-orders-list" class="space-y-2">
+              <p class="text-[11px] text-slate-400">Chưa có đơn nào. Vào Cửa hàng để đặt gói Key.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: CẬP NHẬT -->
+        <section id="tab-updates" class="tab-pane space-y-3.5">
+          <div>
+            <h3 class="text-lg font-black text-white">Trung tâm Cập nhật</h3>
+            <p class="text-xs text-slate-400">10 File Game mới nhất &amp; 10 Video TikTok hướng dẫn</p>
+          </div>
+
+          <input id="updates-search-input" type="text" placeholder="Tìm kiếm file game hoặc video..."
+            class="w-full bg-slate-950/80 border border-cyan-400/25 focus:border-cyan-400 focus:outline-none rounded-2xl px-4 py-3 text-xs text-white placeholder-slate-500 transition" />
+
+          <div class="glass rounded-2xl p-1 grid grid-cols-2 gap-1">
+            <button id="subtab-files-btn" type="button" class="py-2 rounded-xl text-xs font-extrabold text-white bg-cyan-500/25 border border-cyan-400/45 transition">
+              File Game (10)
+            </button>
+            <button id="subtab-videos-btn" type="button" class="py-2 rounded-xl text-xs font-bold text-slate-400 border border-transparent transition">
+              Video TikTok (10)
+            </button>
+          </div>
+
+          <div id="updates-files-list" class="space-y-3"></div>
+          <div id="updates-videos-list" class="hidden video-grid"></div>
+        </section>
+
+        <!-- TAB 3: CỬA HÀNG -->
+        <section id="tab-shop" class="tab-pane space-y-3.5">
+          <div>
+            <h3 class="text-lg font-black text-white">Cửa hàng Gói Key</h3>
+            <p class="text-xs text-slate-400">Điền thông tin để lấy mã QR chuyển khoản &amp; gửi đơn Telegram</p>
+          </div>
+
+          <div class="rounded-2xl p-3.5 border border-emerald-400/40 bg-emerald-500/10 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-[10px] font-extrabold text-emerald-300 tracking-wider">MÃ GIẢM GIÁ 5% HÔM NAY</p>
+              <p class="text-xs font-bold text-white mt-0.5">
+                Nhập <span class="font-mono text-cyan-300">TUNDEVELOPED2027</span>
+              </p>
+            </div>
+            <button id="copy-shop-promo-btn" type="button"
+              class="px-3 py-2 rounded-xl bg-emerald-500/25 border border-emerald-400/45 text-[11px] font-extrabold text-emerald-100 shrink-0 active:scale-95 transition">
+              Copy mã
+            </button>
+          </div>
+
+          <div id="shop-packages-list" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB 4: LIÊN HỆ -->
+        <section id="tab-contact" class="tab-pane space-y-3.5">
+          <div class="glass shimmer-card rounded-3xl p-5 flex items-center gap-4">
+            <div class="avatar-ring shrink-0">
+              <img class="app-avatar-img w-16 h-16 object-cover rounded-[22px] bg-slate-950 block" src="" alt="Admin Avatar" />
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h3 class="text-base font-black text-white truncate">TUN DEVELOPED</h3>
+                <span class="w-4 h-4 rounded-full bg-cyan-400 text-slate-950 flex items-center justify-center text-[10px] font-black shrink-0">✓</span>
+              </div>
+              <p class="text-xs text-cyan-300 font-semibold mt-0.5">Admin &amp; Developer Chính Thức</p>
+              <p class="text-[11px] text-slate-400 mt-1 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Đang trực hỗ trợ 24/7
+              </p>
+            </div>
+          </div>
+
+          <!-- Clean Payment Info Card -->
+          <div class="glass rounded-3xl p-4 border border-cyan-400/30">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path stroke-linecap="round" d="M2 10h20"/></svg>
+                </div>
+                <div>
+                  <p class="text-[10px] font-bold text-cyan-300 uppercase tracking-wider">Tài khoản MoMo Chính Chủ</p>
+                  <p class="text-sm font-black text-white">TRAN DAO THANH DAT</p>
+                  <p class="text-xs font-mono font-bold text-slate-300">0378099746</p>
+                </div>
+              </div>
+              <button type="button" id="contact-copy-momo" class="btn-buy-clean px-3 py-2 rounded-xl text-[11px] shrink-0">
+                Copy SĐT
+              </button>
+            </div>
+          </div>
+
+          <div id="contact-links-list" class="space-y-2.5"></div>
+        </section>
+
+        <!-- TAB 5: CÀI ĐẶT -->
+        <section id="tab-settings" class="tab-pane space-y-3.5">
+          <div>
+            <h3 class="text-lg font-black text-white">Cài đặt Ứng dụng</h3>
+            <p class="text-xs text-slate-400">Quản lý lưu Key, thông báo và hiệu ứng hiển thị</p>
+          </div>
+
+          <div class="glass rounded-3xl p-4 space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="text-sm font-bold text-white">Tự động lưu Key</p>
+                <p class="text-[11px] text-slate-400">Ghi nhớ phiên đăng nhập lần sau</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input id="toggle-autosave" type="checkbox" class="switch-input sr-only" />
+                <span class="switch-track w-11 h-6 bg-slate-800 border border-white/15 rounded-full relative transition-colors">
+                  <span class="switch-thumb absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform"></span>
+                </span>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/10">
+              <div>
+                <p class="text-sm font-bold text-white">Thông báo người mua trực tiếp</p>
+                <p class="text-[11px] text-slate-400">Hiện thông báo nhỏ khi có đơn mới</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input id="toggle-buyer-popups" type="checkbox" class="switch-input sr-only" />
+                <span class="switch-track w-11 h-6 bg-slate-800 border border-white/15 rounded-full relative transition-colors">
+                  <span class="switch-thumb absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform"></span>
+                </span>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/10">
+              <div>
+                <p class="text-sm font-bold text-white">Thông báo cập nhật</p>
+                <p class="text-[11px] text-slate-400">Hiện thông báo khi vào ứng dụng</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input id="toggle-notifications" type="checkbox" class="switch-input sr-only" />
+                <span class="switch-track w-11 h-6 bg-slate-800 border border-white/15 rounded-full relative transition-colors">
+                  <span class="switch-thumb absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform"></span>
+                </span>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/10">
+              <div>
+                <p class="text-sm font-bold text-white">Hiệu ứng nền động</p>
+                <p class="text-[11px] text-slate-400">Cyber Grid &amp; ánh sáng Neon</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input id="toggle-bg-effects" type="checkbox" class="switch-input sr-only" />
+                <span class="switch-track w-11 h-6 bg-slate-800 border border-white/15 rounded-full relative transition-colors">
+                  <span class="switch-thumb absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform"></span>
+                </span>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/10">
+              <div>
+                <p class="text-sm font-bold text-white">Giảm chuyển động</p>
+                <p class="text-[11px] text-slate-400">Tối ưu pin cho máy cấu hình yếu</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input id="toggle-reduced-motion" type="checkbox" class="switch-input sr-only" />
+                <span class="switch-track w-11 h-6 bg-slate-800 border border-white/15 rounded-full relative transition-colors">
+                  <span class="switch-thumb absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="glass rounded-3xl p-4 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">Phiên bản ứng dụng</span>
+              <span class="font-mono font-bold text-cyan-300">v6.3 Ultimate</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">Thanh toán</span>
+              <span class="font-bold text-sky-300">MoMo QR (2 bước) + Tele Bot</span>
+            </div>
+            <button id="settings-logout-btn" type="button"
+              class="w-full mt-2 py-3 rounded-2xl bg-rose-500/15 border border-rose-400/35 text-xs font-extrabold text-rose-300 active:scale-95 transition">
+              Đăng xuất &amp; Đổi Key khác
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Nav -->
+      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 z-40 w-full max-w-[440px] px-3 pb-3 pt-1">
+        <div class="glass-strong rounded-2xl px-1.5 py-1.5 grid grid-cols-5 gap-1">
+          <button type="button" data-tab="tab-home" class="nav-btn active flex flex-col items-center gap-0.5 py-1">
+            <span class="nav-icon-wrap w-9 h-7 rounded-xl border border-transparent flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10" /></svg>
+            </span>
+            <span class="text-[9px] font-bold">Trang chủ</span>
+          </button>
+          <button type="button" data-tab="tab-updates" class="nav-btn flex flex-col items-center gap-0.5 py-1">
+            <span class="nav-icon-wrap w-9 h-7 rounded-xl border border-transparent flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" /></svg>
+            </span>
+            <span class="text-[9px] font-bold">Cập nhật</span>
+          </button>
+          <button type="button" data-tab="tab-shop" class="nav-btn flex flex-col items-center gap-0.5 py-1">
+            <span class="nav-icon-wrap w-9 h-7 rounded-xl border border-transparent flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.5 7.5M17 13l1.5 7.5" /></svg>
+            </span>
+            <span class="text-[9px] font-bold">Cửa hàng</span>
+          </button>
+          <button type="button" data-tab="tab-contact" class="nav-btn flex flex-col items-center gap-0.5 py-1">
+            <span class="nav-icon-wrap w-9 h-7 rounded-xl border border-transparent flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4-.8L3 20l1.4-3.7A7.77 7.77 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+            </span>
+            <span class="text-[9px] font-bold">Liên hệ</span>
+          </button>
+          <button type="button" data-tab="tab-settings" class="nav-btn flex flex-col items-center gap-0.5 py-1">
+            <span class="nav-icon-wrap w-9 h-7 rounded-xl border border-transparent flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z" /></svg>
+            </span>
+            <span class="text-[9px] font-bold">Cài đặt</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- WELCOME MODAL -->
+    <div id="welcome-modal" class="hidden fixed inset-0 z-[80] items-center justify-center p-4" style="background: rgba(2, 6, 16, 0.84); backdrop-filter: blur(14px);">
+      <div class="glass-strong rounded-3xl p-5 w-full max-w-[396px]">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-extrabold text-cyan-300">THÔNG BÁO MỚI</span>
+            <h3 class="text-lg font-black text-white mt-2">Chào mừng đến <span class="text-neon-gradient">TUN DEVELOPED</span></h3>
+          </div>
+          <button id="close-welcome-x" type="button" class="w-8 h-8 rounded-xl bg-white/10 text-slate-300 flex items-center justify-center">✕</button>
+        </div>
+
+        <div class="space-y-2.5 mb-4">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-xs text-slate-200 leading-relaxed">
+            <strong class="text-white">Cập nhật v6.1:</strong> Quy trình mua hàng 2 bước gọn gàng (nhập đủ thông tin mới hiện mã QR), gửi đơn trực tiếp về <strong>Telegram Bot</strong> và nâng cấp thẻ Video TikTok.
+          </div>
+          <div class="bg-emerald-500/10 border border-emerald-400/35 rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div class="text-xs text-emerald-100">
+              <p class="font-extrabold text-emerald-300">Ưu đãi giảm giá 5%</p>
+              <p class="mt-0.5">Mã: <span class="font-mono font-black text-white">TUNDEVELOPED2027</span></p>
+            </div>
+            <button id="copy-welcome-promo-btn" type="button"
+              class="px-3 py-1.5 rounded-xl bg-emerald-500/25 border border-emerald-400/45 text-[11px] font-extrabold text-emerald-100 active:scale-95 transition">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <label for="dont-show-today" class="flex items-center gap-2 text-xs text-slate-300 mb-3.5 cursor-pointer select-none">
+          <input id="dont-show-today" type="checkbox" class="w-4 h-4 accent-cyan-400 rounded" />
+          <span>Không hiện lại hôm nay</span>
+        </label>
+
+        <button id="close-welcome-btn" type="button" class="btn-neon w-full py-3 rounded-2xl text-xs tracking-wider">
+          ĐÓNG &amp; BẮT ĐẦU
+        </button>
+      </div>
+    </div>
+
+    <!-- PURCHASE MODAL (2-STEP: INFO FIRST -> THEN SHOW QR -> SEND TELEGRAM) -->
+    <div id="buy-modal" class="hidden fixed inset-0 z-[95] items-center justify-center p-4" style="background: rgba(2, 6, 16, 0.88); backdrop-filter: blur(16px);">
+      <div class="glass-strong rounded-3xl p-5 w-full max-w-[400px] max-h-[92vh] overflow-y-auto">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span id="buy-modal-badge" class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-extrabold text-cyan-300">GÓI</span>
+            <h3 id="buy-modal-name" class="text-lg font-black text-white mt-1.5">Tên gói</h3>
+            <p id="buy-modal-duration" class="text-xs text-slate-400">Thời hạn</p>
+          </div>
+          <button id="close-buy-modal-btn" type="button" class="w-8 h-8 rounded-xl bg-white/10 text-slate-300 flex items-center justify-center">✕</button>
+        </div>
+
+        <!-- Step Indicator -->
+        <div id="buy-step-bar" class="grid grid-cols-2 gap-2 mb-3">
+          <div id="step-pill-1" class="text-center py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-[10px] font-extrabold text-cyan-200">
+            1. Nhập thông tin
+          </div>
+          <div id="step-pill-2" class="text-center py-1.5 rounded-xl bg-white/5 border border-white/10 text-[10px] font-bold text-slate-400">
+            2. Quét QR &amp; Gửi đơn
+          </div>
+        </div>
+
+        <!-- Price Summary -->
+        <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-3.5 mb-3 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-400">Giá gốc</span>
+            <span id="buy-modal-original-price" class="font-mono font-bold text-slate-200">0đ</span>
+          </div>
+          <div id="buy-discount-row" class="hidden flex items-center justify-between text-xs">
+            <span class="text-emerald-300 font-semibold">Giảm giá (<span id="buy-discount-code">TUNDEVELOPED2027</span> -5%)</span>
+            <span id="buy-discount-amount" class="font-mono font-bold text-emerald-300">-0đ</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/10">
+            <span class="text-xs font-bold text-white">Tổng thanh toán</span>
+            <span id="buy-modal-final-price" class="text-xl font-black text-neon-gradient">0đ</span>
+          </div>
+        </div>
+
+        <!-- STEP 1: Contact & Promo -->
+        <div id="buy-step-1" class="space-y-3">
+          <div class="bg-slate-950/80 border border-cyan-400/25 rounded-2xl p-3.5 space-y-2.5">
+            <div>
+              <label for="buyer-zalo-input" class="block text-[10px] font-extrabold text-cyan-300 uppercase tracking-wider mb-1">
+                SĐT / Zalo liên hệ *
+              </label>
+              <input id="buyer-zalo-input" type="tel" inputmode="tel" autocomplete="tel"
+                placeholder="VD: 0912345678 hoặc Zalo của bạn"
+                class="w-full bg-slate-900/90 border border-white/15 focus:border-cyan-400 focus:outline-none rounded-xl px-3 py-2.5 text-xs font-semibold text-white placeholder-slate-500 transition" />
+            </div>
+            <div>
+              <label for="buyer-extra-contact-input" class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1">
+                Liên hệ khác (Tùy chọn)
+              </label>
+              <input id="buyer-extra-contact-input" type="text"
+                placeholder="VD: Telegram @user, Facebook link..."
+                class="w-full bg-slate-900/90 border border-white/15 focus:border-cyan-400 focus:outline-none rounded-xl px-3 py-2.5 text-xs font-semibold text-white placeholder-slate-500 transition" />
+            </div>
+            <p id="buyer-contact-err" class="hidden text-[11px] font-semibold text-rose-400"></p>
+          </div>
+
+          <div id="promo-section">
+            <div class="flex gap-2">
+              <input id="promo-input" type="text" placeholder="Mã giảm 5% (TUNDEVELOPED2027)"
+                class="flex-1 min-w-0 bg-slate-950/80 border border-cyan-400/25 rounded-xl px-3 py-2.5 text-xs font-mono font-bold uppercase text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+              <button id="apply-promo-btn" type="button"
+                class="px-3.5 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-xs font-extrabold text-emerald-200 shrink-0 active:scale-95 transition">
+                Áp dụng
+              </button>
+            </div>
+            <p id="promo-msg" class="hidden text-[11px] font-semibold mt-1.5"></p>
+          </div>
+
+          <button id="continue-to-qr-btn" type="button" class="btn-neon w-full py-3.5 rounded-2xl text-xs tracking-wide">
+            TIẾP TỤC &amp; HIỆN MÃ QR
+          </button>
+        </div>
+
+        <!-- STEP 2: QR CODE (Hidden until Step 1 is valid) -->
+        <div id="buy-step-2" class="hidden space-y-3">
+          <div id="momo-payment-box" class="rounded-2xl p-3.5 border border-cyan-400/35 bg-slate-950/85 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-white">Quét mã QR để chuyển khoản</span>
+              <button id="back-to-step-1-btn" type="button" class="text-[11px] font-bold text-cyan-300 hover:underline">← Sửa thông tin</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-2 flex flex-col items-center shadow-lg">
+              <img id="momo-qr-img" src="" alt="QR Thanh Toán" class="w-48 max-w-full rounded-xl object-contain" />
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center justify-between bg-slate-900/90 rounded-xl px-3 py-2 border border-white/10">
+                <div>
+                  <p class="text-[10px] text-slate-400">Chủ tài khoản</p>
+                  <p class="font-black text-white">TRAN DAO THANH DAT</p>
+                </div>
+                <span class="text-[10px] font-bold text-sky-300">MoMo</span>
+              </div>
+
+              <div class="flex items-center justify-between bg-slate-900/90 rounded-xl px-3 py-2 border border-white/10">
+                <div>
+                  <p class="text-[10px] text-slate-400">Số điện thoại MoMo</p>
+                  <p class="font-mono font-black text-sky-200 text-sm">0378099746</p>
+                </div>
+                <button id="copy-momo-phone-btn" type="button" class="btn-buy-clean px-3 py-1.5 rounded-lg text-[11px]">Copy</button>
+              </div>
+
+              <div class="flex items-center justify-between bg-slate-900/90 rounded-xl px-3 py-2 border border-white/10 gap-2">
+                <div class="min-w-0">
+                  <p class="text-[10px] text-slate-400">Nội dung chuyển khoản</p>
+                  <p id="transfer-note-text" class="font-mono font-bold text-cyan-300 text-xs truncate">TUN VIP</p>
+                </div>
+                <button id="copy-transfer-note-btn" type="button" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-bold text-[11px] shrink-0">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order ID & Bill Upload -->
+          <div class="rounded-2xl p-3 border border-white/10 bg-slate-950/75 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-400">Mã đơn tự động</span>
+              <span id="order-code-text" class="font-mono font-black text-amber-300">ORD-000000</span>
+            </div>
+
+            <div>
+              <label for="bill-upload-input" class="block text-[10px] font-extrabold text-cyan-300 uppercase tracking-wider mb-1">
+                Đính kèm ảnh bill chuyển khoản (Khuyên dùng)
+              </label>
+              <input id="bill-upload-input" type="file" accept="image/*"
+                class="block w-full text-[11px] text-slate-300 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border file:border-cyan-400/40 file:text-[11px] file:font-extrabold file:bg-cyan-500/20 file:text-cyan-200 hover:file:bg-cyan-500/30 cursor-pointer" />
+              <div id="bill-preview-wrap" class="hidden mt-2 relative rounded-xl overflow-hidden border border-emerald-400/35 bg-black/50">
+                <img id="bill-preview-img" src="" alt="Preview bill" class="w-full max-h-36 object-contain" />
+                <button id="clear-bill-btn" type="button" class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-lg bg-rose-500/85 text-[10px] font-bold text-white">Xóa bill</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="send-tele-order-btn" type="button" class="btn-neon w-full py-3.5 rounded-2xl text-xs tracking-wide">
+            ĐÃ CHUYỂN KHOẢN • GỬI ĐƠN VỀ TELEGRAM
+          </button>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button id="copy-order-msg-btn" type="button" class="py-2.5 rounded-2xl bg-white/10 border border-white/15 text-[11px] font-extrabold text-cyan-200 active:scale-95 transition">
+              Copy tin nhắn đơn
+            </button>
+            <button id="send-zalo-order-btn" type="button" class="py-2.5 rounded-2xl bg-[#0068FF]/20 border border-[#0068FF]/45 text-[11px] font-extrabold text-sky-200 active:scale-95 transition">
+              Gửi qua Zalo Admin
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <a id="buy-link-facebook" href="#" target="_blank" rel="noopener noreferrer" class="py-2 rounded-xl bg-[#1877F2]/20 border border-[#1877F2]/45 text-center text-[11px] font-extrabold text-blue-200">Mở Facebook</a>
+            <a id="buy-link-sms" href="sms:0378099746" class="py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/45 text-center text-[11px] font-extrabold text-emerald-200">Gửi SMS (0378099746)</a>
+          </div>
+
+          <div id="order-receipt-box" class="hidden rounded-2xl p-3 border border-emerald-400/45 bg-emerald-500/10 text-xs space-y-1">
+            <p class="font-black text-emerald-300">✓ Đã ghi nhận đơn trên máy</p>
+            <p id="order-receipt-detail" class="text-[11px] text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- TIKTOK VIDEO PLAYER MODAL -->
+    <div id="video-modal" class="hidden fixed inset-0 z-[105] items-center justify-center p-4" style="background: rgba(2, 6, 16, 0.9); backdrop-filter: blur(16px);">
+      <div class="glass-strong rounded-3xl p-4 w-full max-w-[396px] space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-extrabold text-cyan-300">TUN OFFICIAL • TIKTOK</span>
+            <h3 id="video-modal-title" class="text-sm font-black text-white mt-1.5 leading-snug">Tiêu đề video</h3>
+            <p id="video-modal-meta" class="text-[11px] text-slate-400 mt-0.5">01:45 • 42K lượt xem</p>
+          </div>
+          <button id="close-video-modal-btn" type="button" class="w-8 h-8 rounded-xl bg-white/10 text-slate-300 flex items-center justify-center shrink-0">✕</button>
+        </div>
+
+        <div class="relative aspect-[9/11] max-h-[340px] w-full rounded-2xl overflow-hidden border border-cyan-400/35 bg-gradient-to-br from-slate-900 via-sky-950 to-slate-950 flex flex-col items-center justify-center p-5 text-center">
+          <div class="w-16 h-16 rounded-full bg-cyan-400/20 border border-cyan-300/60 flex items-center justify-center text-cyan-200 mb-3 shadow-lg">
+            <svg class="w-7 h-7 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <p class="text-xs font-extrabold text-white">Xem trực tiếp trên TikTok để mượt nhất</p>
+          <p class="text-[11px] text-slate-300 mt-1 max-w-[260px]">Trình duyệt chặn nhúng trực tiếp một số video TikTok; bấm nút bên dưới để mở đúng video.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="copy-video-link-btn" type="button" class="py-2.5 rounded-2xl bg-white/10 border border-white/15 text-xs font-extrabold text-cyan-200 active:scale-95 transition">
+            Copy link video
+          </button>
+          <a id="video-modal-open-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-neon py-2.5 rounded-2xl text-xs text-center flex items-center justify-center">
+            Mở trên TikTok →
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* =====================================================================
+       KHU VỰC CẤU HÌNH ADMIN (ADMIN TỰ THAY LINK ẢNH, FILE, TELEGRAM TẠI ĐÂY)
+       ===================================================================== */
+
+    // 1. LINK ẢNH LOGO / AVATAR (Thay bằng link ảnh https://... của bạn)
+    const ADMIN_AVATAR_URL = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00d4ff"/><stop offset="100%" stop-color="#0052ff"/></linearGradient></defs><rect width="200" height="200" rx="36" fill="#061229"/><path d="M100 28L162 64v72l-62 36-62-36V64l62-36z" fill="none" stroke="url(#g)" stroke-width="8"/><text x="100" y="114" text-anchor="middle" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="44" letter-spacing="2">TUN</text><text x="100" y="142" text-anchor="middle" fill="#7dd3fc" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="14" letter-spacing="4">DEVELOPED</text></svg>`
+    );
+
+    // 2. LINK ẢNH QR MOMO (Thay bằng link ảnh https://... của bạn — hiện đang là ảnh demo)
+    const ADMIN_MOMO_QR_URL = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280"><rect width="260" height="280" rx="18" fill="#ffffff"/><rect x="20" y="20" width="220" height="200" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/><rect x="38" y="38" width="46" height="46" rx="6" fill="none" stroke="#0f172a" stroke-width="6"/><rect x="52" y="52" width="18" height="18" fill="#0f172a"/><rect x="176" y="38" width="46" height="46" rx="6" fill="none" stroke="#0f172a" stroke-width="6"/><rect x="190" y="52" width="18" height="18" fill="#0f172a"/><rect x="38" y="156" width="46" height="46" rx="6" fill="none" stroke="#0f172a" stroke-width="6"/><rect x="52" y="170" width="18" height="18" fill="#0f172a"/><text x="130" y="128" text-anchor="middle" fill="#0284c7" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="16">QR DEMO</text><text x="130" y="148" text-anchor="middle" fill="#475569" font-family="Inter,Arial,sans-serif" font-weight="600" font-size="11">Thay link ảnh trong code</text><text x="130" y="246" text-anchor="middle" fill="#0f172a" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="13">TRAN DAO THANH DAT</text><text x="130" y="264" text-anchor="middle" fill="#64748b" font-family="monospace" font-weight="700" font-size="12">MoMo: 0378099746</text></svg>`
+    );
+
+    const MOMO_NUMBER = "0378099746";
+    const MOMO_OWNER = "TRAN DAO THANH DAT";
+
+    // 3. CẤU HÌNH TELEGRAM BOT (Đã điền sẵn Chat ID của @TUNDEVELOPED_REAL)
+    const TELEGRAM_BOT_TOKEN = "8562127504:AAFMvTS-sGn95rlgy64P5K56RUpR5QEHVvM";
+    const TELEGRAM_CHAT_ID = "8580769327";
+
+    // 4. DANH SÁCH KEY
+    const VALID_KEYS = {
+      "TUN-VIP-2026": { plan: "VIP PASS 2026", activeFrom: "01/01/2026", expiresAt: "31/12/2026", daysLeft: 365, totalDays: 365, status: "Đang hoạt động" },
+      "TUN-PRO-MAX":  { plan: "PRO MAX 90 NGÀY", activeFrom: "15/10/2026", expiresAt: "15/01/2027", daysLeft: 62, totalDays: 90, status: "Đang hoạt động" },
+      "TUN-FREE-7D":  { plan: "FREE TRIAL 7 NGÀY", activeFrom: "25/12/2026", expiresAt: "01/01/2027", daysLeft: 5, totalDays: 7, status: "Dùng thử" }
+    };
+
+    const PROMO_CODES = { "TUNDEVELOPED2027": 5 };
+
+    // 5. DANH SÁCH FILE GAME (Admin tự thay downloadUrl thành link tải thật)
+    const GAME_FILES = [
+      { title: "TUN Mod Menu Free v1.0", version: "v1.0", updatedDate: "27/12/2026", size: "45 MB", tag: "FREE", description: "Bản mở đầu miễn phí đầy đủ tính năng cơ bản, dễ cài đặt.", downloadUrl: "https://example.com/file1" },
+      { title: "Config Aimlock Mượt 120FPS", version: "v2.4", updatedDate: "26/12/2026", size: "12 MB", tag: "HOT", description: "Tối ưu độ nhạy kéo tâm mượt mà, hỗ trợ màn hình 90Hz/120Hz.", downloadUrl: "https://example.com/file2" },
+      { title: "Pack Fix Lag Máy Yếu", version: "v3.1", updatedDate: "25/12/2026", size: "28 MB", tag: "FREE", description: "Giảm giật lag rõ rệt cho thiết bị RAM 3GB–4GB khi combat đông.", downloadUrl: "https://example.com/file3" },
+      { title: "HUD Tối Ưu Tay 4 Ngón", version: "v1.8", updatedDate: "24/12/2026", size: "4 MB", tag: "FREE", description: "Bố cục nút bấm cân đối giúp thao tác nhanh và chuẩn xác hơn.", downloadUrl: "https://example.com/file4" },
+      { title: "Shader Đồ Họa Sáng Đẹp", version: "v2.0", updatedDate: "23/12/2026", size: "62 MB", tag: "NEW", description: "Tăng độ tương phản ánh sáng, dễ quan sát đối thủ hơn.", downloadUrl: "https://example.com/file5" },
+      { title: "Sound Pack Nghe Bước Chân Rõ", version: "v1.5", updatedDate: "22/12/2026", size: "19 MB", tag: "FREE", description: "Tách âm thanh môi trường sắc nét, định hướng bước chân chuẩn.", downloadUrl: "https://example.com/file6" },
+      { title: "Data Giảm Ping Mạng Ổn Định", version: "v1.2", updatedDate: "21/12/2026", size: "8 MB", tag: "FREE", description: "Tối ưu gói tin mạng giúp hạn chế giật ping khi chơi 4G/Wi-Fi.", downloadUrl: "https://example.com/file7" },
+      { title: "Skin Pack Sự Kiện Mùa Đông", version: "v4.0", updatedDate: "20/12/2026", size: "85 MB", tag: "EVENT", description: "Tổng hợp hiệu ứng giao diện mùa đông 2026 đẹp mắt.", downloadUrl: "https://example.com/file8" },
+      { title: "Tool Dọn Cache Tự Động", version: "v1.9", updatedDate: "19/12/2026", size: "15 MB", tag: "FREE", description: "Giải phóng bộ nhớ đệm nhanh chóng chỉ với 1 chạm.", downloadUrl: "https://example.com/file9" },
+      { title: "Bundle Starter Pack Free 2026", version: "v5.0", updatedDate: "18/12/2026", size: "54 MB", tag: "FREE", description: "Gói tổng hợp khởi đầu cho người mới dùng TUN DEVELOPED.", downloadUrl: "https://example.com/file10" }
+    ];
+
+    // 6. DANH SÁCH VIDEO TIKTOK
+    const TIKTOK_VIDEOS = [
+      { title: "Hướng dẫn nhập Key & tải File mới", duration: "01:45", views: "42K lượt xem", date: "27/12", url: "https://www.tiktok.com/@tundeveloped" },
+      { title: "Test Config Aimlock mượt không giật", duration: "01:12", views: "38K lượt xem", date: "26/12", url: "https://www.tiktok.com/@tundeveloped" },
+      { title: "Cách Fix Lag máy RAM 3GB lên 60FPS", duration: "02:18", views: "55K lượt xem", date: "25/12", url: "https://www.tiktok.com/@tundeveloped" },
+      { title: "Review gói VIP Lifetime TUN DEVELOPED", duration: "01:30", views: "29K lượt xem", date: "24/12", url: "https://www.tiktok.com/@tundeveloped" },
+      { title: "Hướng dẫn cài Shader đồ họa sáng nét", duration: "01:55", views: "19K lượt xem", date: "23/12", url: "https://www.tiktok.com/@tundeveloped" },
+      { title: "Mẹo tối ưu độ nhạy tay 4 ngón", duration: "02:04", views: "31K lượt xem", date: "22/12", url: "https://www.tiktok.com/@tundeveloped" },
+      { title: "Cách dùng mã giảm giá TUNDEVELOPED2027 khi mua Key", duration: "00:58", views: "14K lượt xem", date: "21/12", url: "https://www.tiktok.com/@tundeveloped" },
+      { title: "So sánh bản Free và bản Pro Max", duration: "01:42", views: "48K lượt xem", date: "20/12", url: "https://www.tiktok.com/@tundeveloped" },
+      { title: "Top 3 lỗi thường gặp khi cập nhật file", duration: "01:28", views: "22K lượt xem", date: "19/12", url: "https://www.tiktok.com/@tundeveloped" },
+      { title: "Tổng hợp highlight tháng 12/2026", duration: "01:15", views: "64K lượt xem", date: "18/12", url: "https://www.tiktok.com/@tundeveloped" }
+    ];
+
+    const PKG_SVGS = {
+      free: `<svg class="w-5 h-5 text-slate-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`,
+      basic: `<svg class="w-5 h-5 text-sky-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`,
+      pro: `<svg class="w-5 h-5 text-cyan-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg>`,
+      vip: `<svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 18h18M4 17l2-9 6 4 6-4 2 9H4z"/></svg>`,
+      reseller: `<svg class="w-5 h-5 text-purple-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg>`
+    };
+
+    const SHOP_PACKAGES = [
+      { id: "free", name: "Gói FREE", price: 0, duration: "7 ngày dùng thử", badge: "MIỄN PHÍ", tierClass: "pkg-free shimmer-card pkg-ray-card", iconKey: "free", noteCode: "FREE", features: ["Truy cập 10 file Free cơ bản", "Xem toàn bộ video hướng dẫn TikTok", "Hỗ trợ cộng đồng"] },
+      { id: "basic", name: "Gói BASIC", price: 49000, duration: "30 ngày", badge: "TIẾT KIỆM", tierClass: "pkg-basic shimmer-card pkg-ray-card", iconKey: "basic", noteCode: "BASIC", features: ["Mở khóa file cập nhật hàng tuần", "Tốc độ tải ưu tiên không chờ", "Hỗ trợ cài đặt qua Zalo"] },
+      { id: "pro", name: "Gói PRO MAX", price: 119000, duration: "90 ngày", badge: "HOT", tierClass: "pkg-pro shimmer-card pkg-ray-card", iconKey: "pro", noteCode: "PROMAX", features: ["Full file tốc độ cao + Config riêng", "Cập nhật sớm mọi bản mới nhất", "Ưu tiên hỗ trợ kỹ thuật 24/7"] },
+      { id: "vip", name: "Gói VIP LIFETIME", price: 249000, duration: "Vĩnh viễn", badge: "BEST SELLER", tierClass: "pkg-vip shimmer-card pkg-ray-card", iconKey: "vip", noteCode: "VIPLIFE", features: ["Dùng vĩnh viễn không cần gia hạn", "Tặng kèm Pack Fix Lag Pro độc quyền", "Hỗ trợ trực tiếp 1-1 từ Admin"] },
+      { id: "reseller", name: "Gói ĐẠI LÝ / RESELLER", price: 499000, duration: "Vĩnh viễn (Đối tác)", badge: "ĐỐI TÁC", tierClass: "pkg-reseller shimmer-card pkg-ray-card", iconKey: "reseller", noteCode: "RESELLER", features: ["Giá sỉ Key chiết khấu cao nhất", "Cấp bảng quản lý Key riêng", "Hỗ trợ thương hiệu & kỹ thuật riêng"] }
+    ];
+
+    const ADMIN_LINKS = {
+      website: "https://example.com",
+      facebook: "https://facebook.com",
+      tiktok: "https://tiktok.com",
+      zalo: "https://zalo.me/0378099746",
+      telegram: "https://t.me"
+    };
+
+    const BUYER_NAMES = [
+      "Nguyễn M***", "Trần H***", "Lê Q***", "Phạm T***", "Hoàng K***", "Vũ Đ***",
+      "Đặng N***", "Bùi A***", "Đỗ V***", "Hồ P***", "Ngô L***", "Dương B***",
+      "Lý S***", "Phan C***", "Võ T***", "Trương M***", "Đinh G***", "Mai H***"
+    ];
+    const BUYER_CITIES = ["TP. HCM", "Hà Nội", "Đà Nẵng", "Cần Thơ", "Hải Phòng", "Bình Dương", "Đồng Nai", "Nghệ An"];
+    const BUYER_PKGS = ["Gói VIP LIFETIME", "Gói PRO MAX", "Gói BASIC", "Gói ĐẠI LÝ"];
+    const BUYER_TIMES = ["Vừa xong", "1 phút trước", "2 phút trước", "4 phút trước", "6 phút trước", "9 phút trước", "12 phút trước"];
+
+    function getDailySeed() {
+      const d = new Date();
+      return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    }
+    function seededRand(seed) {
+      let x = Math.sin(seed++) * 10000;
+      return x - Math.floor(x);
+    }
+    function generateDailyBuyers(count = 20) {
+      const baseSeed = getDailySeed();
+      const list = [];
+      for (let i = 0; i < count; i++) {
+        const s = baseSeed + i * 37;
+        list.push({
+          name: BUYER_NAMES[Math.floor(seededRand(s) * BUYER_NAMES.length)],
+          pkg: BUYER_PKGS[Math.floor(seededRand(s + 11) * BUYER_PKGS.length)],
+          city: BUYER_CITIES[Math.floor(seededRand(s + 23) * BUYER_CITIES.length)],
+          time: BUYER_TIMES[i % BUYER_TIMES.length]
+        });
+      }
+      return list;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      /* Guard against pinch zoom & double-tap zoom on mobile web */
+      let lastTouchEnd = 0;
+      document.addEventListener("touchend", (e) => {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 280) e.preventDefault();
+        lastTouchEnd = now;
+      }, { passive: false });
+      document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+
+      let activeKeyCode = "";
+      let isHomeKeyVisible = false;
+      let selectedPackage = null;
+      let appliedPromoCode = null;
+      let toastTimer = null;
+      let buyerIdx = 0;
+      let buyerInterval = null;
+      const dailyBuyers = generateDailyBuyers(24);
+
+      const STORAGE_KEYS = {
+        savedKey: "tun_saved_key_v61",
+        autoSave: "tun_pref_autosave_v61",
+        buyerPopups: "tun_pref_buyer_popups_v61",
+        notifications: "tun_pref_notif_v61",
+        bgEffects: "tun_pref_bg_v61",
+        reducedMotion: "tun_pref_motion_v61",
+        welcomeDismissed: "tun_welcome_dismissed_v61"
+      };
+
+      const safeGet = (k, fb = null) => { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch { return fb; } };
+      const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+      const safeDel = (k) => { try { localStorage.removeItem(k); } catch {} };
+
+      const formatVND = (n) => (n <= 0 ? "0đ (Miễn phí)" : n.toLocaleString("vi-VN") + "đ");
+      const getTodayStr = () => {
+        const d = new Date();
+        return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+      };
+
+      function showToast(message, type = "info") {
+        const box = document.getElementById("toast-box");
+        const text = document.getElementById("toast-text");
+        const icon = document.getElementById("toast-icon");
+        if (!box || !text || !icon) return;
+        text.textContent = message;
+        if (type === "success") {
+          icon.textContent = "✓";
+          icon.className = "w-7 h-7 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 text-sm font-black";
+        } else if (type === "error") {
+          icon.textContent = "!";
+          icon.className = "w-7 h-7 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center shrink-0 text-sm font-black";
+        } else {
+          icon.textContent = "i";
+          icon.className = "w-7 h-7 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0 text-sm font-black";
+        }
+        box.classList.remove("toast-hide");
+        box.classList.add("toast-show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.remove("toast-show");
+          box.classList.add("toast-hide");
+        }, 2500);
+      }
+
+      function copyToClipboard(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(() => {});
+            return true;
+          }
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch {
+          return false;
+        }
+      }
+
+      function applyAdminAssets() {
+        const fav = document.getElementById("app-favicon");
+        if (fav) fav.href = ADMIN_AVATAR_URL;
+        document.querySelectorAll(".app-avatar-img").forEach((img) => { img.src = ADMIN_AVATAR_URL; });
+        const qrEl = document.getElementById("momo-qr-img");
+        if (qrEl) qrEl.src = ADMIN_MOMO_QR_URL;
+      }
+
+      function setBuyModalStep(step) {
+        const s1 = document.getElementById("buy-step-1");
+        const s2 = document.getElementById("buy-step-2");
+        const p1 = document.getElementById("step-pill-1");
+        const p2 = document.getElementById("step-pill-2");
+        if (step === 2) {
+          s1.classList.add("hidden");
+          s2.classList.remove("hidden");
+          p1.className = "text-center py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-[10px] font-bold text-emerald-300";
+          p2.className = "text-center py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-[10px] font-extrabold text-cyan-200";
+        } else {
+          s2.classList.add("hidden");
+          s1.classList.remove("hidden");
+          p1.className = "text-center py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-[10px] font-extrabold text-cyan-200";
+          p2.className = "text-center py-1.5 rounded-xl bg-white/5 border border-white/10 text-[10px] font-bold text-slate-400";
+        }
+      }
+
+      function getOrderDetails() {
+        const zalo = (document.getElementById("buyer-zalo-input")?.value || "").trim();
+        const extra = (document.getElementById("buyer-extra-contact-input")?.value || "").trim();
+        let finalPrice = selectedPackage.price;
+        let promoText = "";
+        if (appliedPromoCode && PROMO_CODES[appliedPromoCode] && selectedPackage.price > 0) {
+          const pct = PROMO_CODES[appliedPromoCode];
+          finalPrice = selectedPackage.price - Math.round((selectedPackage.price * pct) / 100);
+          promoText = ` | Mã: ${appliedPromoCode} (-${pct}%)`;
+        }
+        const note = document.getElementById("transfer-note-text")?.textContent || "";
+        const createdAt = new Date().toLocaleString("vi-VN");
+        const message = [
+          "ĐƠN MUA KEY - TUN DEVELOPED",
+          `Mã đơn: ${currentOrderCode}`,
+          `Thời gian: ${createdAt}`,
+          `Gói: ${selectedPackage.name} (${selectedPackage.duration})`,
+          `Số tiền: ${formatVND(finalPrice)}${promoText}`,
+          `SĐT/Zalo: ${zalo}`,
+          `Liên hệ khác: ${extra || "Không có"}`,
+          `Nội dung CK: ${note}`,
+          `Ảnh bill: ${billFileObj ? "Đã đính kèm" : "Chưa đính kèm"}`,
+          `Key hiện tại: ${activeKeyCode || "Chưa kích hoạt"}`
+        ].join("\n");
+        return { code: currentOrderCode, createdAt, zalo, extra, finalPrice, promoText, note, message };
+      }
+
+      function validateBuyerContact() {
+        const zalo = (document.getElementById("buyer-zalo-input")?.value || "").trim();
+        const err = document.getElementById("buyer-contact-err");
+        if (!zalo || zalo.length < 6) {
+          if (err) {
+            err.textContent = "Vui lòng nhập SĐT hoặc Zalo hợp lệ để tiếp tục!";
+            err.classList.remove("hidden");
+          }
+          document.getElementById("buyer-zalo-input")?.focus();
+          return false;
+        }
+        err?.classList.add("hidden");
+        return true;
+      }
+
+      async function sendTelegramOrderNotification(details) {
+        if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+          return { ok: false, reason: "missing_chat_id" };
+        }
+        if (billFileObj) {
+          const photoUrl = `https://api.telegram.org/bot${encodeURIComponent(TELEGRAM_BOT_TOKEN)}/sendPhoto`;
+          const fd = new FormData();
+          fd.append("chat_id", TELEGRAM_CHAT_ID);
+          fd.append("photo", billFileObj);
+          fd.append("caption", details.message.slice(0, 1000));
+          const res = await fetch(photoUrl, { method: "POST", body: fd });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok) return { ok: true, reason: "photo_sent" };
+        }
+        const url = `https://api.telegram.org/bot${encodeURIComponent(TELEGRAM_BOT_TOKEN)}/sendMessage`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: details.message })
+        });
+        const data = await res.json().catch(() => ({}));
+        return { ok: Boolean(res.ok && data.ok), reason: data.description || "api_error" };
+      }
+
+      /* Live Buyer Social Proof */
+      function renderLiveBuyersUI() {
+        document.getElementById("today-date-label").textContent = getTodayStr();
+        document.getElementById("stat-daily-orders").textContent = String(28 + (getDailySeed() % 19));
+
+        const track = document.getElementById("live-marquee-track");
+        if (track) {
+          const itemsHtml = dailyBuyers.slice(0, 12).map((b) =>
+            `<span><strong class="text-cyan-300">${b.name}</strong> mua <strong class="text-amber-300">${b.pkg}</strong> (${b.city})</span>`
+          ).join(`<span class="text-slate-600">•</span>`);
+          track.innerHTML = itemsHtml + `<span class="text-slate-600">•</span>` + itemsHtml;
+        }
+
+        const list = document.getElementById("recent-buyers-list");
+        if (list) {
+          list.innerHTML = dailyBuyers.slice(0, 5).map((b) => `
+            <div class="flex items-center justify-between gap-2 bg-slate-950/60 border border-white/5 rounded-xl px-3 py-2">
+              <div class="min-w-0">
+                <p class="text-[11px] font-bold text-white truncate">${b.name} <span class="font-normal text-slate-400">• ${b.city}</span></p>
+                <p class="text-[10px] font-extrabold text-amber-300">${b.pkg}</p>
+              </div>
+              <span class="text-[10px] text-emerald-300 font-semibold shrink-0">${b.time}</span>
+            </div>
+          `).join("");
+        }
+      }
+
+      function showNextBuyerPopup() {
+        if (safeGet(STORAGE_KEYS.buyerPopups, "true") !== "true") return;
+        if (document.getElementById("main-app")?.classList.contains("hidden")) return;
+        const popup = document.getElementById("buyer-toast");
+        const b = dailyBuyers[buyerIdx % dailyBuyers.length];
+        buyerIdx++;
+        document.getElementById("buyer-name").textContent = b.name;
+        document.getElementById("buyer-pkg").textContent = b.pkg;
+        document.getElementById("buyer-time").textContent = b.time;
+        document.getElementById("buyer-loc").textContent = b.city;
+        popup.classList.remove("hidden");
+        requestAnimationFrame(() => popup.classList.add("show"));
+        setTimeout(() => {
+          popup.classList.remove("show");
+          setTimeout(() => popup.classList.add("hidden"), 450);
+        }, 4200);
+      }
+
+      function startBuyerPopupCycle() {
+        if (buyerInterval) clearInterval(buyerInterval);
+        setTimeout(showNextBuyerPopup, 3000);
+        buyerInterval = setInterval(showNextBuyerPopup, 9500);
+      }
+
+      document.getElementById("close-buyer-toast")?.addEventListener("click", () => {
+        const popup = document.getElementById("buyer-toast");
+        popup.classList.remove("show");
+        setTimeout(() => popup.classList.add("hidden"), 350);
+      });
+
+      /* Render Updates (Files + Upgraded TikTok Video Cards) */
+      function renderUpdates() {
+        const q = (document.getElementById("updates-search-input")?.value || "").trim().toLowerCase();
+        const filesBox = document.getElementById("updates-files-list");
+        const videosBox = document.getElementById("updates-videos-list");
+
+        if (filesBox) {
+          const filteredFiles = GAME_FILES.filter((f) => f.title.toLowerCase().includes(q) || f.description.toLowerCase().includes(q));
+          filesBox.innerHTML = filteredFiles.length
+            ? filteredFiles.map((f) => `
+              <div class="glass rounded-3xl p-4 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-lg bg-cyan-500/20 border border-cyan-400/35 text-[10px] font-mono font-bold text-cyan-300">${f.version}</span>
+                      <span class="px-2 py-0.5 rounded-lg bg-blue-500/20 border border-blue-400/35 text-[10px] font-extrabold text-blue-200">${f.tag}</span>
+                    </div>
+                    <h4 class="text-sm font-black text-white mt-1.5">${f.title}</h4>
+                  </div>
+                  <span class="text-[11px] font-mono text-slate-400 shrink-0">${f.size}</span>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">${f.description}</p>
+                <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                  <span class="text-[11px] text-slate-400">Cập nhật: <strong class="text-slate-200 font-mono">${f.updatedDate}</strong></span>
+                  <a href="${f.downloadUrl}" target="_blank" rel="noopener noreferrer" class="btn-neon px-4 py-2 rounded-xl text-[11px] inline-flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+                    Tải xuống
+                  </a>
+                </div>
+              </div>
+            `).join("")
+            : `<div class="glass rounded-2xl p-4 text-center text-xs text-slate-400">Không tìm thấy file phù hợp.</div>`;
+        }
+
+        if (videosBox) {
+          const filteredVideos = TIKTOK_VIDEOS.filter((v) => v.title.toLowerCase().includes(q));
+          videosBox.innerHTML = filteredVideos.length
+            ? filteredVideos.map((v, idx) => `
+              <div role="button" tabindex="0" data-video-idx="${idx}" class="video-card-v2">
+                <div class="video-poster">
+                  <div class="video-poster-grid"></div>
+                  <div class="relative z-10 flex items-center justify-between gap-1">
+                    <span class="px-1.5 py-0.5 rounded-md bg-black/65 border border-cyan-400/40 text-[9px] font-mono font-black text-cyan-200">#${String(idx + 1).padStart(2, "0")}</span>
+                    <span class="px-1.5 py-0.5 rounded-md bg-black/65 text-[9px] font-mono font-bold text-white">${v.duration}</span>
+                  </div>
+                  <div class="video-play-ring">
+                    <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                  <div class="relative z-10 flex items-center justify-between text-[9px] text-slate-200/90 font-semibold">
+                    <span class="px-1.5 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/35 text-cyan-200 font-bold">TUN ✓</span>
+                    <span class="font-mono text-slate-300">${v.date}</span>
+                  </div>
+                </div>
+                <div class="video-card-body">
+                  <h4 class="text-[11px] font-extrabold text-white leading-snug line-clamp-2">${v.title}</h4>
+                  <div class="flex items-center justify-between text-[10px] text-slate-400">
+                    <span class="truncate">${v.views}</span>
+                    <span class="text-cyan-300 font-extrabold shrink-0">Xem ▶</span>
+                  </div>
+                </div>
+              </div>
+            `).join("")
+            : `<div class="col-span-2 glass rounded-2xl p-4 text-center text-xs text-slate-400">Không tìm thấy video phù hợp.</div>`;
+
+          videosBox.querySelectorAll(".video-card-v2").forEach((card) => {
+            const openVid = () => {
+              const idx = Number(card.getAttribute("data-video-idx"));
+              const vid = TIKTOK_VIDEOS[idx];
+              if (!vid) return;
+              currentVideoItem = vid;
+              document.getElementById("video-modal-title").textContent = vid.title;
+              document.getElementById("video-modal-meta").textContent = `${vid.duration} • ${vid.views} • Cập nhật ${vid.date}`;
+              document.getElementById("video-modal-open-link").setAttribute("href", vid.url);
+              const modal = document.getElementById("video-modal");
+              modal.classList.remove("hidden");
+              modal.classList.add("flex");
+            };
+            card.addEventListener("click", openVid);
+            card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openVid(); } });
+          });
+        }
+      }
+
+      /* Render Shop Packages */
+      function renderShop() {
+        const container = document.getElementById("shop-packages-list");
+        if (!container) return;
+        container.innerHTML = SHOP_PACKAGES.map((pkg) => {
+          const isVip = pkg.id === "vip";
+          const btnClass = pkg.price === 0
+            ? "bg-slate-700/60 border border-slate-500/50 text-white"
+            : isVip
+              ? "bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-slate-950 shadow-lg shadow-amber-500/25"
+              : "btn-buy-clean";
+          return `
+            <div class="${pkg.tierClass} rounded-[26px] p-4 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-11 h-11 rounded-2xl bg-black/35 border border-white/15 flex items-center justify-center shrink-0">${PKG_SVGS[pkg.iconKey] || PKG_SVGS.basic}</div>
+                  <div>
+                    <span class="px-2 py-0.5 rounded-full text-[9px] font-black tracking-wider ${isVip ? 'bg-amber-400/25 text-amber-200 border border-amber-300/50' : pkg.id === 'reseller' ? 'bg-purple-400/25 text-purple-200 border border-purple-300/50' : 'bg-cyan-400/20 text-cyan-200 border border-cyan-300/40'}">${pkg.badge}</span>
+                    <h4 class="text-base font-black text-white mt-1">${pkg.name}</h4>
+                    <p class="text-[11px] text-slate-300">${pkg.duration}</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="text-lg font-black ${pkg.price === 0 ? 'text-emerald-300' : isVip ? 'text-gold-gradient' : 'text-neon-gradient'}">${formatVND(pkg.price)}</p>
+                </div>
+              </div>
+              <ul class="space-y-1.5 pt-1 border-t border-white/10">
+                ${pkg.features.map((ft) => `<li class="text-xs text-slate-100 flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span><span>${ft}</span></li>`).join("")}
+              </ul>
+              <button type="button" data-buy-id="${pkg.id}"
+                class="buy-pkg-btn w-full py-3 rounded-2xl text-xs font-black tracking-wide transition active:scale-95 ${btnClass}">
+                ${pkg.price === 0 ? "Nhận gói Free ngay" : "Mua ngay"}
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".buy-pkg-btn").forEach((btn) => {
+          btn.addEventListener("click", () => openBuyModal(btn.getAttribute("data-buy-id")));
+        });
+      }
+
+      /* Render Contact Links */
+      function renderContacts() {
+        const container = document.getElementById("contact-links-list");
+        document.getElementById("home-website-link")?.setAttribute("href", ADMIN_LINKS.website);
+        document.getElementById("buy-link-zalo")?.setAttribute("href", ADMIN_LINKS.zalo);
+        document.getElementById("buy-link-telegram")?.setAttribute("href", ADMIN_LINKS.telegram);
+        document.getElementById("buy-link-facebook")?.setAttribute("href", ADMIN_LINKS.facebook);
+        if (!container) return;
+
+        const items = [
+          {
+            label: "Website Chính Thức",
+            desc: "Cập nhật file gốc & bảng giá mới nhất",
+            url: ADMIN_LINKS.website,
+            cardClass: "pkg-pro shimmer-card",
+            iconBg: "linear-gradient(135deg, #00d4ff, #005eff)",
+            btnText: "Truy cập",
+            svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>`
+          },
+          {
+            label: "TikTok Official",
+            desc: "Video hướng dẫn, test config & review",
+            url: ADMIN_LINKS.tiktok,
+            cardClass: "glass border border-slate-600/45",
+            iconBg: "linear-gradient(135deg, #0f172a, #1e293b)",
+            btnText: "Follow",
+            svg: `<svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.3 6.34 6.34 0 009.49 21.6a6.34 6.34 0 006.34-6.34V8.81a8.28 8.28 0 004.76 1.52v-3.4a4.85 4.85 0 01-1-.24z"/></svg>`
+          },
+          {
+            label: "Zalo Admin (24/7)",
+            desc: "0378099746 • Phản hồi & cấp Key siêu tốc",
+            url: ADMIN_LINKS.zalo,
+            cardClass: "glass border border-sky-400/35",
+            iconBg: "linear-gradient(135deg, #0088ff, #0058cc)",
+            btnText: "Nhắn tin",
+            svg: `<svg class="w-7 h-7" viewBox="0 0 36 36" fill="none"><text x="18" y="22.5" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="12.5">Zalo</text></svg>`
+          },
+          {
+            label: "Facebook Official",
+            desc: "Trang cá nhân Admin & bảo hành Key",
+            url: ADMIN_LINKS.facebook,
+            cardClass: "glass border border-blue-500/35",
+            iconBg: "linear-gradient(135deg, #1877F2, #0d47a1)",
+            btnText: "Liên hệ",
+            svg: `<svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>`
+          },
+          {
+            label: "Telegram Channel",
+            desc: "Kênh thông báo file mới & mã giảm giá",
+            url: ADMIN_LINKS.telegram,
+            cardClass: "glass border border-cyan-400/35",
+            iconBg: "linear-gradient(135deg, #2AABEE, #229ED9)",
+            btnText: "Tham gia",
+            svg: `<svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.66c.29-1.15-.46-1.6-1.26-1.3L2.6 10.33c-1.23.48-1.21 1.17-.22 1.48l4.63 1.45 10.74-6.77c.51-.31.97-.14.59.2l-8.7 7.85-.32 4.82c.47 0 .68-.22.94-.47l2.26-2.2 4.7 3.47c.87.48 1.49.23 1.71-.8l3.08-14.4z"/></svg>`
+          }
+        ];
+
+        container.innerHTML = items.map((it) => `
+          <a href="${it.url}" target="_blank" rel="noopener noreferrer" class="social-card ${it.cardClass}">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="social-icon-box" style="background: ${it.iconBg};">${it.svg}</div>
+              <div class="min-w-0">
+                <p class="text-sm font-black text-white truncate">${it.label}</p>
+                <p class="text-[11px] text-slate-300 truncate">${it.desc}</p>
+              </div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-extrabold text-cyan-200 shrink-0">${it.btnText}</span>
+          </a>
+        `).join("");
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === tabId));
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-tab") === tabId));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function updateHomeKeyMask() {
+        const el = document.getElementById("home-key-code");
+        const btn = document.getElementById("toggle-home-key-btn");
+        if (!el || !btn) return;
+        el.textContent = isHomeKeyVisible ? activeKeyCode : "•".repeat(Math.max(activeKeyCode.length, 10));
+        btn.textContent = isHomeKeyVisible ? "Ẩn" : "Hiện";
+      }
+
+      function populateActiveKeyUI(code) {
+        const data = VALID_KEYS[code];
+        if (!data) return;
+        activeKeyCode = code;
+        isHomeKeyVisible = false;
+        document.getElementById("header-plan-badge").textContent = data.plan;
+        document.getElementById("home-key-plan").textContent = data.plan;
+        document.getElementById("home-key-status").innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> ${data.status}`;
+        document.getElementById("home-key-start").textContent = data.activeFrom;
+        document.getElementById("home-key-end").textContent = data.expiresAt;
+        document.getElementById("home-days-left").textContent = `${data.daysLeft} / ${data.totalDays} ngày`;
+        const pct = Math.max(4, Math.min(100, Math.round((data.daysLeft / data.totalDays) * 100)));
+        document.getElementById("home-expiry-bar").style.width = `${pct}%`;
+        updateHomeKeyMask();
+      }
+
+      function openWelcomeModal(force = false) {
+        const modal = document.getElementById("welcome-modal");
+        if (!modal) return;
+        const notifOn = safeGet(STORAGE_KEYS.notifications, "true") === "true";
+        if (!force && (!notifOn || safeGet(STORAGE_KEYS.welcomeDismissed, "") === getTodayStr())) return;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeWelcomeModal() {
+        if (document.getElementById("dont-show-today")?.checked) safeSet(STORAGE_KEYS.welcomeDismissed, getTodayStr());
+        const modal = document.getElementById("welcome-modal");
+        modal?.classList.remove("flex");
+        modal?.classList.add("hidden");
+      }
+
+      function updateBuyModalPricing() {
+        if (!selectedPackage) return;
+        const orig = selectedPackage.price;
+        document.getElementById("buy-modal-original-price").textContent = formatVND(orig);
+        const discRow = document.getElementById("buy-discount-row");
+        let finalPrice = orig;
+        if (appliedPromoCode && PROMO_CODES[appliedPromoCode] && orig > 0) {
+          const pct = PROMO_CODES[appliedPromoCode];
+          const discount = Math.round((orig * pct) / 100);
+          finalPrice = orig - discount;
+          discRow.classList.remove("hidden");
+          document.getElementById("buy-discount-code").textContent = appliedPromoCode;
+          document.getElementById("buy-discount-amount").textContent = `-${formatVND(discount)}`;
+        } else {
+          discRow.classList.add("hidden");
+        }
+        document.getElementById("buy-modal-final-price").textContent = formatVND(finalPrice);
+        document.getElementById("transfer-note-text").textContent = `TUN ${selectedPackage.noteCode} ${activeKeyCode || "NEW"}`;
+      }
+
+      function openBuyModal(pkgId) {
+        const pkg = SHOP_PACKAGES.find((p) => p.id === pkgId);
+        const modal = document.getElementById("buy-modal");
+        if (!pkg || !modal) return;
+        selectedPackage = pkg;
+        appliedPromoCode = null;
+        document.getElementById("buy-modal-badge").textContent = pkg.badge;
+        document.getElementById("buy-modal-name").textContent = pkg.name;
+        document.getElementById("buy-modal-duration").textContent = `Thời hạn: ${pkg.duration}`;
+        document.getElementById("buyer-zalo-input").value = "";
+        document.getElementById("buyer-extra-contact-input").value = "";
+        document.getElementById("buyer-contact-err")?.classList.add("hidden");
+        document.getElementById("promo-input").value = "";
+        const msg = document.getElementById("promo-msg");
+        msg.classList.add("hidden");
+        msg.textContent = "";
+
+        const stepBar = document.getElementById("buy-step-bar");
+        const promoSec = document.getElementById("promo-section");
+        const continueBtn = document.getElementById("continue-to-qr-btn");
+        if (pkg.price > 0) {
+          stepBar.classList.remove("hidden");
+          promoSec.classList.remove("hidden");
+          continueBtn.textContent = "TIẾP TỤC & HIỆN MÃ QR";
+        } else {
+          stepBar.classList.add("hidden");
+          promoSec.classList.add("hidden");
+          continueBtn.textContent = "GỬI YÊU CẦU NHẬN GÓI FREE";
+        }
+
+        currentOrderCode = generateOrderCode();
+        document.getElementById("order-code-text").textContent = currentOrderCode;
+        billDataUrl = "";
+        billFileObj = null;
+        const billInput = document.getElementById("bill-upload-input");
+        if (billInput) billInput.value = "";
+        document.getElementById("bill-preview-wrap")?.classList.add("hidden");
+        document.getElementById("order-receipt-box")?.classList.add("hidden");
+        setBuyModalStep(1);
+        updateBuyModalPricing();
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeBuyModal() {
+        const modal = document.getElementById("buy-modal");
+        modal?.classList.remove("flex");
+        modal?.classList.add("hidden");
+      }
+
+      function enterApp(code, showWelcome = true) {
+        populateActiveKeyUI(code);
+        document.getElementById("login-screen")?.classList.add("hidden");
+        const mainApp = document.getElementById("main-app");
+        mainApp?.classList.remove("hidden");
+        mainApp?.classList.add("flex");
+        switchTab("tab-home");
+        startBuyerPopupCycle();
+        if (showWelcome) setTimeout(() => openWelcomeModal(false), 320);
+      }
+
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+      async function verifyAndLogin() {
+        const input = document.getElementById("key-input");
+        const wrap = document.getElementById("login-input-wrap");
+        const overlay = document.getElementById("loading-overlay");
+        const statusText = document.getElementById("loading-status-text");
+        const progressBar = document.getElementById("loading-progress-bar");
+        const code = (input?.value || "").trim().toUpperCase();
+
+        if (!code) {
+          wrap.classList.remove("shake");
+          void wrap.offsetWidth;
+          wrap.classList.add("shake");
+          showToast("Vui lòng nhập Key trước khi kích hoạt!", "error");
+          return;
+        }
+
+        overlay.classList.remove("hidden");
+        progressBar.style.width = "18%";
+        statusText.textContent = "Đang kết nối máy chủ bảo mật...";
+
+        try {
+          await sleep(450);
+          progressBar.style.width = "55%";
+          statusText.textContent = "Đang xác thực chữ ký Key...";
+          await sleep(480);
+          progressBar.style.width = "85%";
+          statusText.textContent = "Đang kiểm tra thời hạn sử dụng...";
+          await sleep(380);
+
+          if (!VALID_KEYS[code]) throw new Error("Key không tồn tại hoặc đã hết hạn!");
+
+          progressBar.style.width = "100%";
+          statusText.textContent = "Xác thực thành công!";
+          await sleep(300);
+
+          if (document.getElementById("toggle-autosave")?.checked) safeSet(STORAGE_KEYS.savedKey, code);
+          else safeDel(STORAGE_KEYS.savedKey);
+
+          enterApp(code, true);
+          showToast(`Đăng nhập thành công (${VALID_KEYS[code].plan})`, "success");
+        } catch (err) {
+          wrap.classList.remove("shake");
+          void wrap.offsetWidth;
+          wrap.classList.add("shake");
+          showToast(err?.message || "Lỗi xác thực Key!", "error");
+        } finally {
+          overlay.classList.add("hidden");
+        }
+      }
+
+      function logoutApp() {
+        safeDel(STORAGE_KEYS.savedKey);
+        activeKeyCode = "";
+        if (buyerInterval) clearInterval(buyerInterval);
+        document.getElementById("main-app")?.classList.remove("flex");
+        document.getElementById("main-app")?.classList.add("hidden");
+        document.getElementById("login-screen")?.classList.remove("hidden");
+        document.getElementById("key-input").value = "";
+        showToast("Đã đăng xuất khỏi phiên hiện tại.", "info");
+      }
+
+      function loadPreferences() {
+        const autoSave = safeGet(STORAGE_KEYS.autoSave, "true") === "true";
+        const buyerPopups = safeGet(STORAGE_KEYS.buyerPopups, "true") === "true";
+        const notif = safeGet(STORAGE_KEYS.notifications, "true") === "true";
+        const bgEffects = safeGet(STORAGE_KEYS.bgEffects, "true") === "true";
+        const reducedMotion = safeGet(STORAGE_KEYS.reducedMotion, "false") === "true";
+
+        document.getElementById("toggle-autosave").checked = autoSave;
+        document.getElementById("toggle-buyer-popups").checked = buyerPopups;
+        document.getElementById("toggle-notifications").checked = notif;
+        document.getElementById("toggle-bg-effects").checked = bgEffects;
+        document.getElementById("toggle-reduced-motion").checked = reducedMotion;
+
+        document.body.classList.toggle("no-bg-effects", !bgEffects);
+        document.body.classList.toggle("reduced-motion", reducedMotion);
+      }
+
+
+      /* === v6.3 UPGRADES: ORDER HISTORY, BILL UPLOAD, MULTI-CHANNEL FALLBACK, VIDEO MODAL === */
+      const ORDERS_STORAGE_KEY = "tun_my_orders_v62";
+      let currentOrderCode = "";
+      let billDataUrl = "";
+      let billFileObj = null;
+      let lastSendTimestamp = 0;
+      let currentVideoItem = null;
+
+      function generateOrderCode() {
+        const rand = Math.floor(100000 + Math.random() * 900000);
+        return `ORD-${rand}`;
+      }
+
+      function loadMyOrders() {
+        try {
+          const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveMyOrder(entry) {
+        const list = loadMyOrders();
+        list.unshift(entry);
+        try {
+          localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list.slice(0, 10)));
+        } catch {}
+        renderMyOrders();
+      }
+
+      function renderMyOrders() {
+        const list = loadMyOrders();
+        const countEl = document.getElementById("my-orders-count");
+        const box = document.getElementById("my-orders-list");
+        if (countEl) countEl.textContent = `${list.length} đơn`;
+        if (!box) return;
+        if (!list.length) {
+          box.innerHTML = `<p class="text-[11px] text-slate-400">Chưa có đơn nào. Vào Cửa hàng để đặt gói Key.</p>`;
+          return;
+        }
+        box.innerHTML = list.slice(0, 4).map((o) => `
+          <div class="flex items-center justify-between gap-2 bg-slate-950/75 border border-white/10 rounded-xl px-3 py-2">
+            <div class="min-w-0">
+              <p class="text-[11px] font-mono font-bold text-amber-300 truncate">${o.code} • <span class="text-white font-sans font-extrabold">${o.pkgName}</span></p>
+              <p class="text-[10px] text-slate-400 truncate">${o.priceText} • ${o.channel}</p>
+            </div>
+            <span class="text-[10px] font-bold text-emerald-300 shrink-0">${o.time}</span>
+          </div>
+        `).join("");
+      }
+
+      /* Events */
+      document.getElementById("toggle-login-key-btn")?.addEventListener("click", () => {
+        const input = document.getElementById("key-input");
+        const showing = input.type === "text";
+        input.type = showing ? "password" : "text";
+        document.getElementById("eye-icon-open")?.classList.toggle("hidden", !showing);
+        document.getElementById("eye-icon-closed")?.classList.toggle("hidden", showing);
+      });
+
+      document.getElementById("paste-key-btn")?.addEventListener("click", async () => {
+        const input = document.getElementById("key-input");
+        try {
+          const txt = (await navigator.clipboard.readText()).trim();
+          if (txt) {
+            input.value = txt.toUpperCase();
+            showToast("Đã dán Key từ bộ nhớ tạm!", "success");
+            return;
+          }
+        } catch {}
+        input.focus();
+        showToast("Hãy nhấn giữ ô nhập để dán.", "info");
+      });
+
+      document.querySelectorAll(".sample-key-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const val = chip.getAttribute("data-sample-key");
+          document.getElementById("key-input").value = val;
+          showToast(`Đã điền nhanh Key: ${val}`, "info");
+        });
+      });
+
+      document.getElementById("activate-key-btn")?.addEventListener("click", verifyAndLogin);
+      document.getElementById("key-input")?.addEventListener("keydown", (e) => { if (e.key === "Enter") verifyAndLogin(); });
+      document.getElementById("open-welcome-btn")?.addEventListener("click", () => openWelcomeModal(true));
+      document.getElementById("header-logout-btn")?.addEventListener("click", logoutApp);
+      document.getElementById("settings-logout-btn")?.addEventListener("click", logoutApp);
+
+      document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.getAttribute("data-tab"))));
+      document.querySelectorAll(".quick-jump-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.getAttribute("data-jump-tab"))));
+
+      document.getElementById("toggle-home-key-btn")?.addEventListener("click", () => {
+        isHomeKeyVisible = !isHomeKeyVisible;
+        updateHomeKeyMask();
+      });
+
+      document.getElementById("updates-search-input")?.addEventListener("input", renderUpdates);
+
+      const subFilesBtn = document.getElementById("subtab-files-btn");
+      const subVideosBtn = document.getElementById("subtab-videos-btn");
+      const filesList = document.getElementById("updates-files-list");
+      const videosList = document.getElementById("updates-videos-list");
+      subFilesBtn?.addEventListener("click", () => {
+        filesList.classList.remove("hidden");
+        videosList.classList.add("hidden");
+        subFilesBtn.className = "py-2 rounded-xl text-xs font-extrabold text-white bg-cyan-500/25 border border-cyan-400/45 transition";
+        subVideosBtn.className = "py-2 rounded-xl text-xs font-bold text-slate-400 border border-transparent transition";
+      });
+      subVideosBtn?.addEventListener("click", () => {
+        videosList.classList.remove("hidden");
+        filesList.classList.add("hidden");
+        subVideosBtn.className = "py-2 rounded-xl text-xs font-extrabold text-white bg-cyan-500/25 border border-cyan-400/45 transition";
+        subFilesBtn.className = "py-2 rounded-xl text-xs font-bold text-slate-400 border border-transparent transition";
+      });
+
+      document.getElementById("close-welcome-x")?.addEventListener("click", closeWelcomeModal);
+      document.getElementById("close-welcome-btn")?.addEventListener("click", closeWelcomeModal);
+      document.getElementById("welcome-modal")?.addEventListener("click", (e) => { if (e.target.id === "welcome-modal") closeWelcomeModal(); });
+      document.getElementById("copy-welcome-promo-btn")?.addEventListener("click", () => { if (copyToClipboard("TUNDEVELOPED2027")) showToast("Đã sao chép mã TUNDEVELOPED2027!", "success"); });
+      document.getElementById("copy-shop-promo-btn")?.addEventListener("click", () => { if (copyToClipboard("TUNDEVELOPED2027")) showToast("Đã sao chép mã TUNDEVELOPED2027!", "success"); });
+
+      document.getElementById("copy-momo-phone-btn")?.addEventListener("click", () => { if (copyToClipboard(MOMO_NUMBER)) showToast("Đã copy số MoMo: " + MOMO_NUMBER, "success"); });
+      document.getElementById("contact-copy-momo")?.addEventListener("click", () => { if (copyToClipboard(MOMO_NUMBER)) showToast("Đã copy số MoMo: " + MOMO_NUMBER, "success"); });
+      document.getElementById("copy-transfer-note-btn")?.addEventListener("click", () => {
+        const note = document.getElementById("transfer-note-text")?.textContent || "";
+        if (copyToClipboard(note)) showToast("Đã copy nội dung chuyển khoản!", "success");
+      });
+
+      document.getElementById("close-buy-modal-btn")?.addEventListener("click", closeBuyModal);
+      document.getElementById("buy-modal")?.addEventListener("click", (e) => { if (e.target.id === "buy-modal") closeBuyModal(); });
+
+      document.getElementById("continue-to-qr-btn")?.addEventListener("click", async () => {
+        if (!selectedPackage || !validateBuyerContact()) return;
+        if (selectedPackage.price === 0) {
+          const details = getOrderDetails();
+          copyToClipboard(details.message);
+          const result = await sendTelegramOrderNotification(details).catch(() => ({ ok: false }));
+          showToast(result.ok ? "Đã gửi yêu cầu gói Free về Telegram!" : "Đã copy yêu cầu gói Free!", "success");
+          return;
+        }
+        setBuyModalStep(2);
+      });
+
+      document.getElementById("back-to-step-1-btn")?.addEventListener("click", () => setBuyModalStep(1));
+
+      document.getElementById("apply-promo-btn")?.addEventListener("click", () => {
+        if (!selectedPackage) return;
+        const code = (document.getElementById("promo-input").value || "").trim().toUpperCase();
+        const msg = document.getElementById("promo-msg");
+        if (PROMO_CODES[code]) {
+          appliedPromoCode = code;
+          updateBuyModalPricing();
+          msg.className = "text-[11px] font-semibold mt-1.5 text-emerald-400";
+          msg.textContent = `Áp dụng thành công mã ${code} (-${PROMO_CODES[code]}%)!`;
+          showToast(`Đã giảm ${PROMO_CODES[code]}% với mã ${code}!`, "success");
+        } else {
+          appliedPromoCode = null;
+          updateBuyModalPricing();
+          msg.className = "text-[11px] font-semibold mt-1.5 text-rose-400";
+          msg.textContent = "Mã không hợp lệ! Chỉ áp dụng mã TUNDEVELOPED2027.";
+          showToast("Mã giảm giá không hợp lệ!", "error");
+        }
+      });
+
+      document.getElementById("send-tele-order-btn")?.addEventListener("click", async () => {
+        if (!selectedPackage || !validateBuyerContact()) return;
+        const now = Date.now();
+        if (now - lastSendTimestamp < 10000) {
+          showToast("Vui lòng đợi vài giây trước khi gửi lại đơn!", "error");
+          return;
+        }
+        const btn = document.getElementById("send-tele-order-btn");
+        const details = getOrderDetails();
+        copyToClipboard(details.message);
+
+        btn.disabled = true;
+        btn.textContent = "ĐANG GỬI ĐƠN VỀ TELEGRAM...";
+        try {
+          const result = await sendTelegramOrderNotification(details);
+          saveMyOrder({
+            code: details.code,
+            pkgName: selectedPackage.name,
+            priceText: formatVND(details.finalPrice),
+            channel: result.ok ? "Telegram Bot" : "Copy/Fallback",
+            time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
+          });
+          const box = document.getElementById("order-receipt-box");
+          const det = document.getElementById("order-receipt-detail");
+          if (result.ok) {
+            lastSendTimestamp = Date.now();
+            if (det) det.textContent = `Mã ${details.code} đã gửi về Telegram${billFileObj ? " kèm ảnh bill" : ""}.`;
+            box?.classList.remove("hidden");
+            showToast("Đã gửi đơn về Telegram & copy tin nhắn!", "success");
+          } else if (result.reason === "missing_chat_id") {
+            if (det) det.textContent = `Mã ${details.code} đã copy! Dùng Zalo/Facebook/SMS để gửi nếu chưa cấu hình Bot.`;
+            box?.classList.remove("hidden");
+            showToast("Đã copy đơn! Dùng Zalo/FB/SMS nếu không dùng Tele.", "info");
+          } else {
+            if (det) det.textContent = `Bot báo lỗi (${result.reason}). Đơn ${details.code} đã copy — bấm Gửi qua Zalo Admin.`;
+            box?.classList.remove("hidden");
+            showToast("Chưa gửi được Bot, đã copy đơn & bật fallback!", "error");
+          }
+        } catch {
+          showToast("Lỗi mạng khi gửi Bot, đã copy tin nhắn đơn!", "error");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "ĐÃ CHUYỂN KHOẢN • GỬI ĐƠN VỀ TELEGRAM";
+        }
+      });
+
+      document.getElementById("copy-order-msg-btn")?.addEventListener("click", () => {
+        if (!selectedPackage || !validateBuyerContact()) return;
+        const details = getOrderDetails();
+        if (copyToClipboard(details.message)) showToast("Đã sao chép tin nhắn xác nhận!", "success");
+      });
+
+      document.getElementById("toggle-autosave")?.addEventListener("change", (e) => safeSet(STORAGE_KEYS.autoSave, String(e.target.checked)));
+      document.getElementById("toggle-buyer-popups")?.addEventListener("change", (e) => safeSet(STORAGE_KEYS.buyerPopups, String(e.target.checked)));
+      document.getElementById("toggle-notifications")?.addEventListener("change", (e) => safeSet(STORAGE_KEYS.notifications, String(e.target.checked)));
+      document.getElementById("toggle-bg-effects")?.addEventListener("change", (e) => {
+        safeSet(STORAGE_KEYS.bgEffects, String(e.target.checked));
+        document.body.classList.toggle("no-bg-effects", !e.target.checked);
+      });
+      document.getElementById("toggle-reduced-motion")?.addEventListener("change", (e) => {
+        safeSet(STORAGE_KEYS.reducedMotion, String(e.target.checked));
+        document.body.classList.toggle("reduced-motion", e.target.checked);
+      });
+
+
+      /* v6.3 Events */
+      document.getElementById("bill-upload-input")?.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        billFileObj = file;
+        const reader = new FileReader();
+        reader.onload = () => {
+          billDataUrl = String(reader.result || "");
+          const img = document.getElementById("bill-preview-img");
+          const wrap = document.getElementById("bill-preview-wrap");
+          if (img) img.src = billDataUrl;
+          wrap?.classList.remove("hidden");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("clear-bill-btn")?.addEventListener("click", () => {
+        billFileObj = null;
+        billDataUrl = "";
+        const inp = document.getElementById("bill-upload-input");
+        if (inp) inp.value = "";
+        document.getElementById("bill-preview-wrap")?.classList.add("hidden");
+      });
+
+      document.getElementById("send-zalo-order-btn")?.addEventListener("click", () => {
+        if (!selectedPackage || !validateBuyerContact()) return;
+        const details = getOrderDetails();
+        copyToClipboard(details.message);
+        saveMyOrder({
+          code: details.code,
+          pkgName: selectedPackage.name,
+          priceText: formatVND(details.finalPrice),
+          channel: "Zalo/Copy",
+          time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
+        });
+        const box = document.getElementById("order-receipt-box");
+        const det = document.getElementById("order-receipt-detail");
+        if (det) det.textContent = `Mã ${details.code} đã copy! Dán vào Zalo Admin (0378099746) kèm ảnh bill.`;
+        box?.classList.remove("hidden");
+        window.open(ADMIN_LINKS.zalo, "_blank", "noopener,noreferrer");
+        showToast("Đã copy đơn & mở Zalo Admin!", "success");
+      });
+
+      document.getElementById("close-video-modal-btn")?.addEventListener("click", () => {
+        const m = document.getElementById("video-modal");
+        m?.classList.remove("flex");
+        m?.classList.add("hidden");
+      });
+      document.getElementById("video-modal")?.addEventListener("click", (e) => {
+        if (e.target.id === "video-modal") {
+          const m = document.getElementById("video-modal");
+          m?.classList.remove("flex");
+          m?.classList.add("hidden");
+        }
+      });
+      document.getElementById("copy-video-link-btn")?.addEventListener("click", () => {
+        if (currentVideoItem && copyToClipboard(currentVideoItem.url)) {
+          showToast("Đã copy link video TikTok!", "success");
+        }
+      });
+
+      /* Init */
+      loadPreferences();
+      applyAdminAssets();
+      renderLiveBuyersUI();
+      renderMyOrders();
+      renderUpdates();
+      renderShop();
+      renderContacts();
+
+      const savedKey = (safeGet(STORAGE_KEYS.savedKey, "") || "").trim().toUpperCase();
+      if (safeGet(STORAGE_KEYS.autoSave, "true") === "true" && savedKey && VALID_KEYS[savedKey]) {
+        enterApp(savedKey, true);
+      }
+    });
+  </script>
+</body>
+</html>
