@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>TUN DEVELOPED — Hệ Thống Key & Cập Nhật Game v6.8</title>
+  <title>TUN DEVELOPED — Hệ Thống Key & Cập Nhật Game v7.0</title>
   <link id="app-favicon" rel="icon" type="image/svg+xml" href="" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -152,12 +152,12 @@
         105deg,
         transparent 0%,
         rgba(255, 255, 255, 0.04) 30%,
-        rgba(125, 243, 255, 0.34) 50%,
+        rgba(125, 243, 255, 0.28) 50%,
         rgba(255, 255, 255, 0.08) 62%,
         transparent 100%
       );
       transform: skewX(-24deg);
-      animation: pkgRaySweep 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: pkgRaySweep 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       pointer-events: none;
     }
     @keyframes pkgRaySweep {
@@ -204,7 +204,6 @@
     }
     .btn-neon:active { transform: scale(0.96); filter: brightness(1.06); }
 
-    /* Calm Unified Buy Button */
     .btn-buy-clean {
       background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
       color: #ffffff;
@@ -217,26 +216,50 @@
 
     /* Package Tier Cards */
     .pkg-free {
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.65), rgba(10, 18, 34, 0.92));
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(10, 18, 34, 0.94));
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.12);
     }
     .pkg-basic {
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      background: linear-gradient(145deg, rgba(14, 116, 144, 0.22), rgba(8, 18, 38, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      background: linear-gradient(145deg, rgba(14, 116, 144, 0.24), rgba(8, 18, 38, 0.94));
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.16);
     }
     .pkg-pro {
-      border: 1px solid rgba(0, 212, 255, 0.6);
-      background: linear-gradient(145deg, rgba(0, 102, 255, 0.28), rgba(8, 18, 42, 0.94));
-      box-shadow: 0 14px 32px rgba(0, 120, 255, 0.22);
+      border: 1px solid rgba(0, 212, 255, 0.65);
+      background: linear-gradient(145deg, rgba(0, 102, 255, 0.28), rgba(8, 18, 42, 0.95));
+      box-shadow: 0 14px 32px rgba(0, 120, 255, 0.24);
     }
     .pkg-vip {
-      border: 1.5px solid rgba(255, 209, 102, 0.72);
-      background: linear-gradient(145deg, rgba(255, 209, 102, 0.14), rgba(18, 20, 38, 0.95));
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.46), 0 0 22px rgba(255, 209, 102, 0.16);
+      border: 1.5px solid rgba(255, 209, 102, 0.78);
+      background: linear-gradient(145deg, rgba(255, 209, 102, 0.16), rgba(18, 20, 38, 0.96));
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48), 0 0 26px rgba(255, 209, 102, 0.18);
     }
     .pkg-reseller {
-      border: 1px solid rgba(192, 132, 252, 0.56);
-      background: linear-gradient(145deg, rgba(126, 34, 206, 0.2), rgba(12, 16, 36, 0.94));
+      border: 1.5px solid rgba(192, 132, 252, 0.62);
+      background: linear-gradient(145deg, rgba(126, 34, 206, 0.24), rgba(12, 16, 36, 0.95));
+      box-shadow: 0 14px 34px rgba(168, 85, 247, 0.2);
+    }
+
+    /* Verified Tick Badges */
+    .verified-tick {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 6px currentColor);
+    }
+    .pkg-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: rgba(2, 8, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
     }
 
     /* Live Buyer Notification Pill */
@@ -293,39 +316,6 @@
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
     }
 
-    /* Upgraded TikTok Video Card */
-    .video-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 22px;
-      background: linear-gradient(145deg, rgba(12, 24, 52, 0.88), rgba(7, 13, 28, 0.96));
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
-      transition: transform 0.16s ease, border-color 0.2s ease;
-    }
-    .video-card:active { transform: scale(0.98); border-color: rgba(0, 212, 255, 0.52); }
-    .video-thumb {
-      position: relative;
-      width: 84px;
-      height: 64px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #0b1936 0%, #0e3a5f 55%, #06213d 100%);
-      border: 1px solid rgba(0, 212, 255, 0.32);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-    .video-thumb::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 25% 25%, rgba(0, 212, 255, 0.28), transparent 65%);
-    }
-
     @keyframes shakeX {
       0%, 100% { transform: translateX(0); }
       20%, 60% { transform: translateX(-8px); }
@@ -371,8 +361,7 @@
 
     ::-webkit-scrollbar { width: 0; height: 0; }
 
-
-    /* Upgraded TikTok Video Grid v6.8 */
+    /* Upgraded TikTok Video Grid */
     .video-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -446,12 +435,8 @@
       justify-content: space-between;
       gap: 6px;
     }
-    .faq-item details[open] summary .faq-chevron {
-      transform: rotate(180deg);
-    }
-    .faq-chevron {
-      transition: transform 0.2s ease;
-    }
+    .faq-item details[open] summary .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform 0.2s ease; }
 
     #toast-box { transition: opacity 0.25s ease, transform 0.25s ease; }
     #toast-box.toast-show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
@@ -484,7 +469,7 @@
         <p class="text-[11px] text-white font-semibold truncate">
           <span id="buyer-name" class="font-extrabold text-cyan-300">Nguyễn M***</span>
           <span class="text-slate-300"> vừa kích hoạt </span>
-          <span id="buyer-pkg" class="font-extrabold text-amber-300">Gói VIP LIFETIME</span>
+          <span id="buyer-pkg" class="font-extrabold text-amber-300">Gói VIP Master</span>
         </p>
         <p class="text-[10px] text-slate-400 flex items-center gap-1.5 mt-0.5">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -501,8 +486,16 @@
           <div class="avatar-ring mb-4">
             <img class="app-avatar-img w-24 h-24 object-cover rounded-[23px] bg-slate-950 block" src="" alt="TUN DEVELOPED Logo" />
           </div>
-          <h1 class="text-2xl font-black tracking-tight text-white">TUN <span class="text-neon-gradient">DEVELOPED</span></h1>
+          <div class="flex items-center justify-center gap-1.5">
+            <h1 class="text-2xl font-black tracking-tight text-white">TUN <span class="text-neon-gradient">DEVELOPED</span></h1>
+            <span class="verified-tick text-cyan-400" title="Thương hiệu đã xác thực">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23 12l-1.7 2.6.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23l-2.4-1.5-3.1.3-1.2-2.9-2.9-1.2.3-3.1L1 12l1.7-2.6-.3-3.1 2.9-1.2 1.2-2.9 3.1.3L12 2zm-1.1 13.7l5.4-5.4-1.4-1.4-4 4-2-2-1.4 1.4 3.4 3.4z"/></svg>
+            </span>
+          </div>
           <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Hệ thống xác thực Key &amp; cập nhật File Game bản quyền</p>
+          <span class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-bold text-emerald-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Server ONLINE • v3.5 Verified
+          </span>
         </div>
 
         <div id="login-input-wrap" class="space-y-3">
@@ -511,7 +504,7 @@
           </label>
           <div class="relative flex items-center">
             <input id="key-input" type="password" autocomplete="off" spellcheck="false"
-              placeholder="VD: TUN-VIP-2026"
+              placeholder="VD: TUN-VIP-2027"
               class="w-full bg-slate-950/85 border border-cyan-400/35 focus:border-cyan-400 focus:outline-none rounded-2xl pl-4 pr-24 py-3.5 text-sm font-mono font-bold text-white placeholder-slate-500 transition" />
             <div class="absolute right-2 flex items-center gap-1.5">
               <button id="toggle-login-key-btn" type="button" title="Hiện/Ẩn Key"
@@ -532,11 +525,11 @@
           </div>
 
           <div class="pt-1">
-            <p class="text-[11px] text-slate-400 mb-2">Chạm nhanh Key mẫu để test:</p>
+            <p class="text-[11px] text-slate-400 mb-2">Chạm nhanh sử dụng Key FREE :</p>
             <div class="flex flex-wrap gap-2">
-              <button type="button" data-sample-key="TUN-VIP-2026" class="sample-key-chip px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-[11px] font-mono font-bold text-cyan-300 active:scale-95 transition">TUN-VIP-2026</button>
+              <button type="button" data-sample-key="TUN-VIP-2027" class="sample-key-chip px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-[11px] font-mono font-bold text-cyan-300 active:scale-95 transition">TUN-VIP-2027</button>
               <button type="button" data-sample-key="TUN-PRO-MAX" class="sample-key-chip px-3 py-1.5 rounded-xl bg-blue-500/15 border border-blue-400/40 text-[11px] font-mono font-bold text-blue-300 active:scale-95 transition">TUN-PRO-MAX</button>
-              <button type="button" data-sample-key="TUN-FREE-7D" class="sample-key-chip px-3 py-1.5 rounded-xl bg-slate-700/45 border border-slate-500/40 text-[11px] font-mono font-bold text-slate-200 active:scale-95 transition">TUN-FREE-7D</button>
+              <button type="button" data-sample-key="TUN-KEY-FREE" class="sample-key-chip px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-[11px] font-mono font-bold text-emerald-300 active:scale-95 transition">TUN-KEY-FREE</button>
             </div>
           </div>
 
@@ -550,7 +543,7 @@
         </div>
 
         <div class="mt-5 pt-4 border-t border-white/10 text-center">
-          <p class="text-[11px] text-slate-400">Neon Shield v6.8 Ultimate • Bản quyền TUN DEVELOPED</p>
+          <p class="text-[11px] text-slate-400">© 2026–2027 Bản quyền chính thức <strong class="text-cyan-300">TUN DEVELOPED</strong></p>
         </div>
       </div>
     </section>
@@ -584,7 +577,12 @@
               <img class="app-avatar-img w-full h-full object-cover" src="" alt="TUN DEVELOPED" />
             </div>
             <div class="min-w-0">
-              <h2 class="text-sm font-black text-white leading-none truncate">TUN DEVELOPED</h2>
+              <div class="flex items-center gap-1">
+                <h2 class="text-sm font-black text-white leading-none truncate">TUN DEVELOPED</h2>
+                <span class="verified-tick text-cyan-400">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23 12l-1.7 2.6.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23l-2.4-1.5-3.1.3-1.2-2.9-2.9-1.2.3-3.1L1 12l1.7-2.6-.3-3.1 2.9-1.2 1.2-2.9 3.1.3L12 2zm-1.1 13.7l5.4-5.4-1.4-1.4-4 4-2-2-1.4 1.4 3.4 3.4z"/></svg>
+                </span>
+              </div>
               <div class="flex items-center gap-1.5 mt-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span id="header-plan-badge" class="text-[10px] font-bold text-cyan-300 uppercase tracking-wider truncate">VIP</span>
@@ -628,10 +626,10 @@
             class="pkg-pro shimmer-card rounded-3xl p-4 flex items-center justify-between gap-3 block active:scale-[0.98] transition">
             <div class="space-y-1">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-extrabold text-cyan-200 tracking-wider">
-                WEBSITE CHÍNH THỨC
+                WEBSITE CHÍNH THỨC ✓
               </span>
               <h3 class="text-base font-black text-white">Cổng Admin TUN DEVELOPED</h3>
-              <p class="text-[11px] text-cyan-100/85">Tải bản gốc, xem thông báo &amp; hỗ trợ 24/7</p>
+              <p class="text-[11px] text-cyan-100/85">Website chính thức TUN DEVELOPED</p>
             </div>
             <div class="w-11 h-11 rounded-2xl bg-cyan-400/20 border border-cyan-300/40 flex items-center justify-center shrink-0 text-white">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -715,20 +713,21 @@
                       <span class="px-2 py-0.5 rounded-md bg-amber-400/25 border border-amber-300/55 text-[9px] font-black text-amber-200 tracking-wider">AI PRO v2</span>
                       <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/45 text-[9px] font-black text-emerald-200">CHỈ 10K</span>
                     </div>
-                    <h5 class="text-sm font-black text-white mt-1 leading-tight">Bán Độ Nhạy Free Fire AI</h5>
+                    <h5 class="text-sm font-black text-white mt-1 leading-tight">Độ Nhạy Game Chuẩn nhất</h5>
                   </div>
                 </div>
                 <span class="px-3 py-2 rounded-xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-slate-950 text-[10px] font-black shrink-0 shadow-lg shadow-amber-500/25">LẤY NGAY →</span>
               </div>
               <p class="text-[11px] text-amber-100/85 mt-2.5 leading-relaxed">
-                Phân tích dòng máy, số seri &amp; ảnh cấu hình bằng AI — gửi bộ độ nhạy &amp; DPI kéo tâm chuẩn riêng cho từng máy.
+                Ứng dụng AI phân tích chuyên sâu thông số phần cứng, số Seri và cấu hình thiết bị — Cung cấp bộ độ nhạy &amp; DPI kéo tâm chuẩn xác, cá nhân hóa riêng biệt cho từng dòng máy Free Fire VN.
               </p>
               <div class="grid grid-cols-3 gap-1.5 mt-3 pt-2.5 border-t border-amber-300/20 text-[9px] font-bold text-slate-200">
                 <span class="flex items-center gap-1"><span class="text-emerald-400">✓</span> iOS / Android</span>
-                <span class="flex items-center gap-1"><span class="text-cyan-300">✓</span> Red Dot / AWM</span>
+                <span class="flex items-center gap-1"><span class="text-cyan-300">✓</span> Độ nhạy / Red Dot</span>
                 <span class="flex items-center gap-1"><span class="text-amber-300">✓</span> Chuẩn DPI</span>
               </div>
             </button>
+
             <button type="button" id="open-fixlag-modal-btn" class="w-full mt-3 pkg-pro pkg-ray-card shimmer-card rounded-3xl p-4 text-left active:scale-[0.98] transition relative overflow-hidden">
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
@@ -746,14 +745,15 @@
                 <span class="px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500 text-slate-950 text-[10px] font-black shrink-0 shadow-lg shadow-cyan-500/25">TỐI ƯU →</span>
               </div>
               <p class="text-[11px] text-cyan-100/85 mt-2.5 leading-relaxed">
-                Gửi cấu hình máy &amp; lỗi lag/nóng máy — AI lên bộ mẹo tối ưu FPS, giảm giật combat đông &amp; giải phóng RAM chuẩn riêng.
+                Gửi cấu hình máy &amp; lỗi lag/nóng máy — AI lên bộ mẹo tối ưu thiết bị, tăng FPS, giảm giật và đảm bảo ANTIBAND ACCOUNT.
               </p>
               <div class="grid grid-cols-3 gap-1.5 mt-3 pt-2.5 border-t border-cyan-300/20 text-[9px] font-bold text-slate-200">
-                <span class="flex items-center gap-1"><span class="text-emerald-400">✓</span> RAM 2–6GB</span>
-                <span class="flex items-center gap-1"><span class="text-cyan-300">✓</span> Giảm Nóng</span>
+                <span class="flex items-center gap-1"><span class="text-emerald-400">✓</span> Fix Lag</span>
+                <span class="flex items-center gap-1"><span class="text-cyan-300">✓</span> Buff Device</span>
                 <span class="flex items-center gap-1"><span class="text-amber-300">✓</span> Ổn Định FPS</span>
               </div>
             </button>
+
             <button type="button" id="open-earn-modal-btn" class="w-full mt-3 pkg-reseller pkg-ray-card shimmer-card rounded-3xl p-4 text-left active:scale-[0.98] transition relative overflow-hidden">
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
@@ -781,12 +781,6 @@
             </button>
           </div>
 
-          <!-- Config Notice -->
-          <div class="rounded-2xl px-3.5 py-2.5 border border-amber-400/30 bg-amber-500/10 flex items-center justify-between gap-2 text-[11px]">
-            <span class="text-amber-200 font-semibold">Lưu ý: QR &amp; link tải hiện dùng dữ liệu mẫu — nhớ gắn link thật trước khi mở bán.</span>
-            <span class="font-mono text-[10px] text-amber-300 shrink-0">v6.8</span>
-          </div>
-
           <!-- Recent Trusted Buyers Mini List -->
           <div class="glass rounded-3xl p-4 space-y-2.5">
             <div class="flex items-center justify-between">
@@ -794,12 +788,12 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 Giao dịch thành công hôm nay
               </h4>
-              <span id="today-date-label" class="text-[10px] font-mono text-slate-400">27/12/2026</span>
+              <span id="today-date-label" class="text-[10px] font-mono text-slate-400">27/12/2027</span>
             </div>
             <div id="recent-buyers-list" class="space-y-2"></div>
           </div>
 
-          <!-- Order History (Customer Local Receipt Log) -->
+          <!-- Order History -->
           <div class="glass rounded-3xl p-4 space-y-2.5">
             <div class="flex items-center justify-between">
               <h4 class="text-xs font-extrabold text-white flex items-center gap-1.5">
@@ -825,7 +819,7 @@
             <p class="text-xs text-slate-400">10 File Game mới nhất &amp; 10 Video TikTok hướng dẫn</p>
           </div>
 
-          <input id="updates-search-input" type="text" placeholder="Tìm kiếm file game hoặc video..."
+          <input id="updates-search-input" type="text" placeholder="Tìm kiếm file hoặc video cài đặt..."
             class="w-full bg-slate-950/80 border border-cyan-400/25 focus:border-cyan-400 focus:outline-none rounded-2xl px-4 py-3 text-xs text-white placeholder-slate-500 transition" />
 
           <div id="updates-tag-filters" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
@@ -851,9 +845,15 @@
 
         <!-- TAB 3: CỬA HÀNG -->
         <section id="tab-shop" class="tab-pane space-y-3.5">
-          <div>
-            <h3 class="text-lg font-black text-white">Cửa hàng Gói Key</h3>
-            <p class="text-xs text-slate-400">Điền thông tin để lấy mã QR chuyển khoản &amp; gửi đơn Telegram</p>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-black text-white">Cửa hàng Chính Thức</h3>
+              <p class="text-xs text-slate-400">Mỗi gói đều có tích xác thực từ TUN DEVELOPED.</p>
+            </div>
+            <span class="pkg-seal text-emerald-300 border-emerald-400/40 shrink-0 mt-1">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23 12l-1.7 2.6.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23l-2.4-1.5-3.1.3-1.2-2.9-2.9-1.2.3-3.1L1 12l1.7-2.6-.3-3.1 2.9-1.2 1.2-2.9 3.1.3L12 2zm-1.1 13.7l5.4-5.4-1.4-1.4-4 4-2-2-1.4 1.4 3.4 3.4z"/></svg>
+              100% UY TÍN
+            </span>
           </div>
 
           <div class="rounded-2xl p-3.5 border border-emerald-400/40 bg-emerald-500/10 flex items-center justify-between gap-3">
@@ -869,7 +869,103 @@
             </button>
           </div>
 
+          <!-- Package List -->
           <div id="shop-packages-list" class="space-y-4"></div>
+
+          <!-- Quick Comparison Table -->
+          <div class="glass rounded-3xl p-4 space-y-2.5">
+            <h4 class="text-xs font-black text-white flex items-center gap-1.5">
+              <span class="w-1.5 h-4 rounded-full bg-cyan-400"></span>
+              So sánh nhanh các gói
+            </h4>
+            <div class="overflow-x-auto">
+              <table class="w-full text-[10px] text-left border-collapse">
+                <thead>
+                  <tr class="text-slate-400 border-b border-white/10">
+                    <th class="py-2 pr-2 font-bold">Tính năng</th>
+                    <th class="py-2 px-1.5 text-center text-emerald-300">FREE</th>
+                    <th class="py-2 px-1.5 text-center text-sky-300">BASIC</th>
+                    <th class="py-2 px-1.5 text-center text-cyan-300">PRO</th>
+                    <th class="py-2 pl-1.5 text-center text-amber-300">VIP</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5 text-slate-200">
+                  <tr>
+                    <td class="py-2 pr-2">Tích xác thực</td>
+                    <td class="text-center text-emerald-400">✓</td>
+                    <td class="text-center text-sky-400">✓</td>
+                    <td class="text-center text-cyan-300">✓</td>
+                    <td class="text-center text-amber-300">★</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-2">Kho video A–Z</td>
+                    <td class="text-center text-emerald-400">✓</td>
+                    <td class="text-center text-emerald-400">✓</td>
+                    <td class="text-center text-emerald-400">✓</td>
+                    <td class="text-center text-emerald-400">✓</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-2">Update File sớm</td>
+                    <td class="text-center text-slate-600">—</td>
+                    <td class="text-center text-emerald-400">✓</td>
+                    <td class="text-center text-emerald-400">✓</td>
+                    <td class="text-center text-emerald-400">✓</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-2">Tối ưu FPS / DPI</td>
+                    <td class="text-center text-slate-600">—</td>
+                    <td class="text-center text-slate-600">—</td>
+                    <td class="text-center text-emerald-400">✓</td>
+                    <td class="text-center text-emerald-400">✓</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-2">Hỗ trợ riêng 1-1</td>
+                    <td class="text-center text-slate-600">—</td>
+                    <td class="text-center text-slate-600">—</td>
+                    <td class="text-center text-slate-600">—</td>
+                    <td class="text-center text-amber-300">✓</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- FAQ Accordion -->
+          <div class="glass rounded-3xl p-4 space-y-2.5">
+            <h4 class="text-xs font-black text-white flex items-center gap-1.5">
+              <span class="w-1.5 h-4 rounded-full bg-amber-300"></span>
+              Câu hỏi thường gặp (FAQ)
+            </h4>
+            <div class="space-y-2">
+              <div class="faq-item bg-slate-950/70 border border-white/10 rounded-2xl px-3.5 py-2.5">
+                <details>
+                  <summary class="flex items-center justify-between gap-2 text-xs font-bold text-white cursor-pointer list-none">
+                    <span>Mua xong bao lâu nhận được Key?</span>
+                    <span class="faq-chevron text-cyan-300 text-[10px]">▼</span>
+                  </summary>
+                  <p class="text-[11px] text-slate-300 mt-2 leading-relaxed">Hệ thống xác nhận nhanh trong 1–5 phút sau khi bạn gửi đơn kèm ảnh bill về Telegram hoặc Zalo Admin.</p>
+                </details>
+              </div>
+              <div class="faq-item bg-slate-950/70 border border-white/10 rounded-2xl px-3.5 py-2.5">
+                <details>
+                  <summary class="flex items-center justify-between gap-2 text-xs font-bold text-white cursor-pointer list-none">
+                    <span>Gói FREE có tích xanh thật không?</span>
+                    <span class="faq-chevron text-cyan-300 text-[10px]">▼</span>
+                  </summary>
+                  <p class="text-[11px] text-slate-300 mt-2 leading-relaxed">Có! Tất cả file trong gói FREE đều được Admin kiểm duyệt và gắn tích xác thực TUN DEVELOPED trước khi chia sẻ.</p>
+                </details>
+              </div>
+              <div class="faq-item bg-slate-950/70 border border-white/10 rounded-2xl px-3.5 py-2.5">
+                <details>
+                  <summary class="flex items-center justify-between gap-2 text-xs font-bold text-white cursor-pointer list-none">
+                    <span>Có hỗ trợ cài đặt nếu không biết làm?</span>
+                    <span class="faq-chevron text-cyan-300 text-[10px]">▼</span>
+                  </summary>
+                  <p class="text-[11px] text-slate-300 mt-2 leading-relaxed">Có sẵn kho 10 video TikTok hướng dẫn chi tiết từng bước từ A–Z, hoặc nhắn trực tiếp Zalo 0378099746 để được hỗ trợ.</p>
+                </details>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- TAB 4: LIÊN HỆ -->
@@ -881,7 +977,6 @@
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <h3 class="text-base font-black text-white truncate">TUN DEVELOPED</h3>
-                <span class="w-4 h-4 rounded-full bg-cyan-400 text-slate-950 flex items-center justify-center text-[10px] font-black shrink-0">✓</span>
               </div>
               <p class="text-xs text-cyan-300 font-semibold mt-0.5">Admin &amp; Developer Chính Thức</p>
               <p class="text-[11px] text-slate-400 mt-1 flex items-center gap-1.5">
@@ -890,7 +985,6 @@
             </div>
           </div>
 
-          <!-- Clean Payment Info Card -->
           <div class="glass rounded-3xl p-4 border border-cyan-400/30">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-3">
@@ -989,11 +1083,11 @@
           <div class="glass rounded-3xl p-4 space-y-2.5 text-xs">
             <div class="flex items-center justify-between">
               <span class="text-slate-400">Phiên bản ứng dụng</span>
-              <span class="font-mono font-bold text-cyan-300">v6.8 Ultimate</span>
+              <span class="font-mono font-bold text-cyan-300">v7.0 VERIFIED</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-slate-400">Thanh toán</span>
-              <span class="font-bold text-sky-300">MoMo QR (2 bước) + Tele Bot</span>
+              <span class="text-slate-400">ADMIN</span>
+              <span class="font-bold text-sky-300">TUN DEVELOPED ✓</span>
             </div>
             <button id="test-telegram-btn" type="button"
               class="w-full mt-2 py-2.5 rounded-2xl bg-cyan-500/15 border border-cyan-400/35 text-xs font-extrabold text-cyan-200 active:scale-95 transition">
@@ -1057,7 +1151,7 @@
 
         <div class="space-y-2.5 mb-4">
           <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-xs text-slate-200 leading-relaxed">
-            <strong class="text-white">Cập nhật v6.1:</strong> Quy trình mua hàng 2 bước gọn gàng (nhập đủ thông tin mới hiện mã QR), gửi đơn trực tiếp về <strong>Telegram Bot</strong> và nâng cấp thẻ Video TikTok.
+            <strong class="text-white">Cập nhật :</strong> Website Update liên tục anh em vào trải nghiệm nhen <strong>Tích Xanh xác thực &amp; Logo chính chủ TUN DEVELOPED</strong>. Có góp ý hoặc mua bán cứ liên hệ ADMIN <strong>ZALO: 0378099746</strong>.
           </div>
           <div class="bg-emerald-500/10 border border-emerald-400/35 rounded-2xl p-3 flex items-center justify-between gap-2">
             <div class="text-xs text-emerald-100">
@@ -1082,7 +1176,7 @@
       </div>
     </div>
 
-    <!-- PURCHASE MODAL (2-STEP: INFO FIRST -> THEN SHOW QR -> SEND TELEGRAM) -->
+    <!-- PURCHASE MODAL -->
     <div id="buy-modal" class="hidden fixed inset-0 z-[95] items-center justify-center p-4" style="background: rgba(2, 6, 16, 0.88); backdrop-filter: blur(16px);">
       <div class="glass-strong rounded-3xl p-5 w-full max-w-[400px] max-h-[92vh] overflow-y-auto">
         <div class="flex items-start justify-between gap-2 mb-3">
@@ -1094,7 +1188,6 @@
           <button id="close-buy-modal-btn" type="button" class="w-8 h-8 rounded-xl bg-white/10 text-slate-300 flex items-center justify-center">✕</button>
         </div>
 
-        <!-- Step Indicator -->
         <div id="buy-step-bar" class="grid grid-cols-2 gap-2 mb-3">
           <div id="step-pill-1" class="text-center py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-[10px] font-extrabold text-cyan-200">
             1. Nhập thông tin
@@ -1104,7 +1197,6 @@
           </div>
         </div>
 
-        <!-- Price Summary -->
         <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-3.5 mb-3 space-y-1.5">
           <div class="flex items-center justify-between text-xs">
             <span class="text-slate-400">Giá gốc</span>
@@ -1120,7 +1212,6 @@
           </div>
         </div>
 
-        <!-- STEP 1: Contact & Promo -->
         <div id="buy-step-1" class="space-y-3">
           <div class="bg-slate-950/80 border border-cyan-400/25 rounded-2xl p-3.5 space-y-2.5">
             <div>
@@ -1159,7 +1250,6 @@
           </button>
         </div>
 
-        <!-- STEP 2: QR CODE (Hidden until Step 1 is valid) -->
         <div id="buy-step-2" class="hidden space-y-3">
           <div id="momo-payment-box" class="rounded-2xl p-3.5 border border-cyan-400/35 bg-slate-950/85 space-y-3">
             <div class="flex items-center justify-between">
@@ -1198,7 +1288,6 @@
             </div>
           </div>
 
-          <!-- Order ID & Bill Upload -->
           <div class="rounded-2xl p-3 border border-white/10 bg-slate-950/75 space-y-2.5">
             <div class="flex items-center justify-between text-xs">
               <span class="text-slate-400">Mã đơn tự động</span>
@@ -1239,8 +1328,6 @@
       </div>
     </div>
 
-
-
     <!-- FREE FIRE AI SENSITIVITY MODAL (10K) -->
     <div id="sens-modal" class="hidden fixed inset-0 z-[100] items-center justify-center p-4" style="background: rgba(2, 6, 16, 0.9); backdrop-filter: blur(18px);">
       <div class="glass-strong rounded-3xl p-5 w-full max-w-[400px] max-h-[92vh] overflow-y-auto">
@@ -1257,12 +1344,12 @@
           <div class="rounded-2xl p-3 border border-cyan-400/30 bg-slate-950/80 space-y-2.5">
             <div>
               <label for="sens-device-model" class="block text-[10px] font-extrabold text-cyan-300 uppercase tracking-wider mb-1">Dòng máy điện thoại *</label>
-              <input id="sens-device-model" type="text" placeholder="VD: iPhone 13 Pro Max, Redmi Note 12..."
+              <input id="sens-device-model" type="text" placeholder="VD: iPhone 16 Pro Max, Redmi Note 12..."
                 class="w-full bg-slate-900/90 border border-white/15 focus:border-cyan-400 focus:outline-none rounded-xl px-3 py-2.5 text-xs font-semibold text-white placeholder-slate-500" />
             </div>
             <div>
-              <label for="sens-device-serial" class="block text-[10px] font-extrabold text-cyan-300 uppercase tracking-wider mb-1">Số seri / Cấu hình RAM / Hz</label>
-              <input id="sens-device-serial" type="text" placeholder="VD: F2L... hoặc 8GB RAM / 120Hz"
+              <label for="sens-device-serial" class="block text-[10px] font-extrabold text-cyan-300 uppercase tracking-wider mb-1">Số SERI máy hoặc số MÁY</label>
+              <input id="sens-device-serial" type="text" placeholder="Nhập Seri hoặc số máy"
                 class="w-full bg-slate-900/90 border border-white/15 focus:border-cyan-400 focus:outline-none rounded-xl px-3 py-2.5 text-xs font-mono font-semibold text-white placeholder-slate-500" />
             </div>
             <div>
@@ -1302,17 +1389,17 @@
         <div class="space-y-3">
           <div class="rounded-2xl p-3 border border-cyan-400/30 bg-slate-950/80 space-y-2.5">
             <div>
-              <label for="fixlag-device-model" class="block text-[10px] font-extrabold text-cyan-300 uppercase tracking-wider mb-1">Dòng máy &amp; RAM *</label>
-              <input id="fixlag-device-model" type="text" placeholder="VD: Redmi 9A 3GB, Oppo A15, iPhone 7 Plus..."
+              <label for="fixlag-device-model" class="block text-[10px] font-extrabold text-cyan-300 uppercase tracking-wider mb-1">Tên thiết bị</label>
+              <input id="fixlag-device-model" type="text" placeholder="Nhập tên thiết bị"
                 class="w-full bg-slate-900/90 border border-white/15 focus:border-cyan-400 focus:outline-none rounded-xl px-3 py-2.5 text-xs font-semibold text-white placeholder-slate-500" />
             </div>
             <div>
               <label for="fixlag-issue" class="block text-[10px] font-extrabold text-cyan-300 uppercase tracking-wider mb-1">Tình trạng lag / nóng máy</label>
-              <input id="fixlag-issue" type="text" placeholder="VD: Combat đông tụt FPS, máy nóng nhanh, đầy bộ nhớ..."
+              <input id="fixlag-issue" type="text" placeholder="VD: tụt FPS, máy nóng nhanh, giật lag khi giao tranh..."
                 class="w-full bg-slate-900/90 border border-white/15 focus:border-cyan-400 focus:outline-none rounded-xl px-3 py-2.5 text-xs font-semibold text-white placeholder-slate-500" />
             </div>
             <div>
-              <label for="fixlag-photo-input" class="block text-[10px] font-extrabold text-emerald-300 uppercase tracking-wider mb-1">Gửi ảnh cấu hình / dung lượng máy (tùy chọn)</label>
+              <label for="fixlag-photo-input" class="block text-[10px] font-extrabold text-emerald-300 uppercase tracking-wider mb-1">Gửi ảnh cấu hình máy (Nên chọn)</label>
               <input id="fixlag-photo-input" type="file" accept="image/*" multiple
                 class="block w-full text-[11px] text-slate-300 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border file:border-cyan-300/45 file:text-[11px] file:font-extrabold file:bg-cyan-400/15 file:text-cyan-200 cursor-pointer" />
               <div id="fixlag-photo-preview" class="hidden mt-2 flex flex-wrap gap-1.5"></div>
@@ -1333,7 +1420,7 @@
       </div>
     </div>
 
-    <!-- ULTRA-LUXURY 9.5S AI CALIBRATION OVERLAY -->
+    <!-- AI CALIBRATION OVERLAY -->
     <div id="sens-loading-overlay" class="hidden fixed inset-0 z-[115] flex flex-col items-center justify-center px-5" style="background: radial-gradient(circle at 50% 25%, rgba(0, 110, 255, 0.25), rgba(2, 6, 16, 0.98) 58%); backdrop-filter: blur(26px);">
       <div class="radar-container mb-5">
         <div class="radar-pulse"></div>
@@ -1380,7 +1467,7 @@
       </div>
     </div>
 
-        <!-- EARN MONEY & REWARDS MODAL -->
+    <!-- EARN MONEY & REWARDS MODAL -->
     <div id="earn-modal" class="hidden fixed inset-0 z-[102] items-center justify-center p-4" style="background: rgba(2, 6, 16, 0.92); backdrop-filter: blur(18px);">
       <div class="glass-strong rounded-3xl p-5 w-full max-w-[404px] max-h-[92vh] overflow-y-auto space-y-3.5">
         <div class="flex items-start justify-between gap-2">
@@ -1392,7 +1479,6 @@
           <button id="close-earn-modal-btn" type="button" class="w-8 h-8 rounded-xl bg-white/10 text-slate-300 flex items-center justify-center shrink-0">✕</button>
         </div>
 
-        <!-- TikTok View Reward Tiers -->
         <div class="rounded-2xl p-3.5 border border-cyan-400/30 bg-slate-950/80 space-y-2">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-black text-cyan-300 uppercase tracking-wider">Mốc thưởng View TikTok</h4>
@@ -1423,13 +1509,11 @@
           </div>
         </div>
 
-        <!-- Other Promo Missions -->
         <div class="rounded-2xl p-3.5 border border-purple-400/30 bg-slate-950/80 space-y-2">
           <h4 class="text-xs font-black text-purple-200 uppercase tracking-wider">Nhiệm vụ quảng bá khác</h4>
           <div id="earn-missions-list" class="space-y-2"></div>
         </div>
 
-        <!-- Submit Proof Form -->
         <div class="rounded-2xl p-3.5 border border-emerald-400/30 bg-slate-950/85 space-y-2.5">
           <h4 class="text-xs font-black text-emerald-300 uppercase tracking-wider">Gửi bằng chứng nhận thưởng</h4>
           <div>
@@ -1497,50 +1581,42 @@
 
   <script>
     /* =====================================================================
-       KHU VỰC CẤU HÌNH ADMIN (ADMIN TỰ THAY LINK ẢNH, FILE, TELEGRAM TẠI ĐÂY)
+       KHU VỰC CẤU HÌNH ADMIN (ĐÃ SỬA LỖI CÚ PHÁP ẢNH LOGO & QR)
        ===================================================================== */
-
-    // 1. LINK ẢNH LOGO / AVATAR (Thay bằng link ảnh https://... của bạn)
-    const ADMIN_AVATAR_URL = "data:image/svg+xml;utf8," + encodeURIComponent(
+    const FALLBACK_AVATAR_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00d4ff"/><stop offset="100%" stop-color="#0052ff"/></linearGradient></defs><rect width="200" height="200" rx="36" fill="#061229"/><path d="M100 28L162 64v72l-62 36-62-36V64l62-36z" fill="none" stroke="url(#g)" stroke-width="8"/><text x="100" y="114" text-anchor="middle" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="44" letter-spacing="2">TUN</text><text x="100" y="142" text-anchor="middle" fill="#7dd3fc" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="14" letter-spacing="4">DEVELOPED</text></svg>`
     );
 
-    // 2. LINK ẢNH QR MOMO (Thay bằng link ảnh https://... của bạn — hiện đang là ảnh demo)
-    const ADMIN_MOMO_QR_URL = "data:image/svg+xml;utf8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280"><rect width="260" height="280" rx="18" fill="#ffffff"/><rect x="20" y="20" width="220" height="200" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/><rect x="38" y="38" width="46" height="46" rx="6" fill="none" stroke="#0f172a" stroke-width="6"/><rect x="52" y="52" width="18" height="18" fill="#0f172a"/><rect x="176" y="38" width="46" height="46" rx="6" fill="none" stroke="#0f172a" stroke-width="6"/><rect x="190" y="52" width="18" height="18" fill="#0f172a"/><rect x="38" y="156" width="46" height="46" rx="6" fill="none" stroke="#0f172a" stroke-width="6"/><rect x="52" y="170" width="18" height="18" fill="#0f172a"/><text x="130" y="128" text-anchor="middle" fill="#0284c7" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="16">QR DEMO</text><text x="130" y="148" text-anchor="middle" fill="#475569" font-family="Inter,Arial,sans-serif" font-weight="600" font-size="11">Thay link ảnh trong code</text><text x="130" y="246" text-anchor="middle" fill="#0f172a" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="13">TRAN DAO THANH DAT</text><text x="130" y="264" text-anchor="middle" fill="#64748b" font-family="monospace" font-weight="700" font-size="12">MoMo: 0378099746</text></svg>`
-    );
+    const ADMIN_AVATAR_URL = "https://files.catbox.moe/ndzj0z.jpg";
+    const ADMIN_MOMO_QR_URL = "https://files.catbox.moe/bpaloq.png";
 
     const MOMO_NUMBER = "0378099746";
     const MOMO_OWNER = "TRAN DAO THANH DAT";
 
-    // 3. CẤU HÌNH TELEGRAM BOT (Đã điền sẵn Chat ID của @TUNDEVELOPED_REAL)
     const TELEGRAM_BOT_TOKEN = "8562127504:AAFMvTS-sGn95rlgy64P5K56RUpR5QEHVvM";
     const TELEGRAM_CHAT_ID = "8580769327";
 
-    // 4. DANH SÁCH KEY
     const VALID_KEYS = {
-      "TUN-VIP-2026": { plan: "VIP PASS 2026", activeFrom: "01/01/2026", expiresAt: "31/12/2026", daysLeft: 365, totalDays: 365, status: "Đang hoạt động" },
-      "TUN-PRO-MAX":  { plan: "PRO MAX 90 NGÀY", activeFrom: "15/10/2026", expiresAt: "15/01/2027", daysLeft: 62, totalDays: 90, status: "Đang hoạt động" },
-      "TUN-FREE-7D":  { plan: "FREE TRIAL 7 NGÀY", activeFrom: "25/12/2026", expiresAt: "01/01/2027", daysLeft: 5, totalDays: 7, status: "Dùng thử" }
+      "TUN-VIP-2027": { plan: "TUN-VIP-2027", activeFrom: "01/01/2027", expiresAt: "31/12/2027", daysLeft: 365, totalDays: 365, status: "Đang hoạt động" },
+      "TUN-PRO-MAX":  { plan: "TUN-PRO-MAX", activeFrom: "15/10/2027", expiresAt: "15/01/2027", daysLeft: 62, totalDays: 90, status: "Đang hoạt động" },
+      "TUN-KEY-FREE": { plan: "TUN-KEY-FREE", activeFrom: "25/12/2027", expiresAt: "01/01/2027", daysLeft: 5, totalDays: 7, status: "Dùng thử" }
     };
 
     const PROMO_CODES = { "TUNDEVELOPED2027": 5 };
 
-    // 5. DANH SÁCH FILE GAME (Admin tự thay downloadUrl thành link tải thật)
     const GAME_FILES = [
-      { title: "TUN Mod Menu Free v1.0", version: "v1.0", updatedDate: "27/12/2026", size: "45 MB", tag: "FREE", description: "Bản mở đầu miễn phí đầy đủ tính năng cơ bản, dễ cài đặt.", downloadUrl: "https://example.com/file1" },
-      { title: "Config Aimlock Mượt 120FPS", version: "v2.4", updatedDate: "26/12/2026", size: "12 MB", tag: "HOT", description: "Tối ưu độ nhạy kéo tâm mượt mà, hỗ trợ màn hình 90Hz/120Hz.", downloadUrl: "https://example.com/file2" },
-      { title: "Pack Fix Lag Máy Yếu", version: "v3.1", updatedDate: "25/12/2026", size: "28 MB", tag: "FREE", description: "Giảm giật lag rõ rệt cho thiết bị RAM 3GB–4GB khi combat đông.", downloadUrl: "https://example.com/file3" },
-      { title: "HUD Tối Ưu Tay 4 Ngón", version: "v1.8", updatedDate: "24/12/2026", size: "4 MB", tag: "FREE", description: "Bố cục nút bấm cân đối giúp thao tác nhanh và chuẩn xác hơn.", downloadUrl: "https://example.com/file4" },
-      { title: "Shader Đồ Họa Sáng Đẹp", version: "v2.0", updatedDate: "23/12/2026", size: "62 MB", tag: "NEW", description: "Tăng độ tương phản ánh sáng, dễ quan sát đối thủ hơn.", downloadUrl: "https://example.com/file5" },
-      { title: "Sound Pack Nghe Bước Chân Rõ", version: "v1.5", updatedDate: "22/12/2026", size: "19 MB", tag: "FREE", description: "Tách âm thanh môi trường sắc nét, định hướng bước chân chuẩn.", downloadUrl: "https://example.com/file6" },
-      { title: "Data Giảm Ping Mạng Ổn Định", version: "v1.2", updatedDate: "21/12/2026", size: "8 MB", tag: "FREE", description: "Tối ưu gói tin mạng giúp hạn chế giật ping khi chơi 4G/Wi-Fi.", downloadUrl: "https://example.com/file7" },
-      { title: "Skin Pack Sự Kiện Mùa Đông", version: "v4.0", updatedDate: "20/12/2026", size: "85 MB", tag: "EVENT", description: "Tổng hợp hiệu ứng giao diện mùa đông 2026 đẹp mắt.", downloadUrl: "https://example.com/file8" },
-      { title: "Tool Dọn Cache Tự Động", version: "v1.9", updatedDate: "19/12/2026", size: "15 MB", tag: "FREE", description: "Giải phóng bộ nhớ đệm nhanh chóng chỉ với 1 chạm.", downloadUrl: "https://example.com/file9" },
-      { title: "Bundle Starter Pack Free 2026", version: "v5.0", updatedDate: "18/12/2026", size: "54 MB", tag: "FREE", description: "Gói tổng hợp khởi đầu cho người mới dùng TUN DEVELOPED.", downloadUrl: "https://example.com/file10" }
+      { title: "PROXY MAXLOCK v1.0", version: "v1.0", updatedDate: "27/12/2027", size: "45 MB", tag: "FREE", description: "BẢN QUYỀN : TUN DEVELOPED", downloadUrl: "https://example.com/file1" },
+      { title: "PROXY MAXLOCK v1.2", version: "v1.2", updatedDate: "26/12/2027", size: "12 MB", tag: "FREE", description: "BẢN QUYỀN : TUN DEVELOPED", downloadUrl: "https://example.com/file2" },
+      { title: "Pack FIX LAG - ANDROID v1.0", version: "v1.0", updatedDate: "25/12/2027", size: "28 MB", tag: "FREE", description: "BẢN QUYỀN : TUN DEVELOPED", downloadUrl: "https://example.com/file3" },
+      { title: "DATA NHẸ TÂM FFVN v1.0", version: "v1.0", updatedDate: "24/12/2027", size: "4 MB", tag: "FREE", description: "BẢN QUYỀN : TUN DEVELOPED", downloadUrl: "https://example.com/file4" },
+      { title: "CONFIG HEADLOCK v1.0", version: "v1.0", updatedDate: "23/12/2027", size: "62 MB", tag: "FREE", description: "BẢN QUYỀN : TUN DEVELOPED", downloadUrl: "https://example.com/file5" },
+      { title: "CACHE AIMBODY", version: "v1.5", updatedDate: "22/12/2027", size: "19 MB", tag: "FREE", description: "BẢN QUYỀN : TUN DEVELOPED", downloadUrl: "https://example.com/file6" },
+      { title: "OFSET MAXLOCK v1.0", version: "v1.0", updatedDate: "21/12/2027", size: "8 MB", tag: "HOT", description: "BẢN QUYỀN : TUN DEVELOPED", downloadUrl: "https://example.com/file7" },
+      { title: "OFSET MAXLOCK v1.2", version: "v1.2", updatedDate: "20/12/2027", size: "85 MB", tag: "HOT", description: "BẢN QUYỀN : TUN DEVELOPED", downloadUrl: "https://example.com/file8" },
+      { title: "TOOL BUFF ANDROID 120HZ", version: "v1.9", updatedDate: "19/12/2027", size: "15 MB", tag: "FREE", description: "BẢN QUYỀN : TUN DEVELOPED", downloadUrl: "https://example.com/file9" },
+      { title: "PROXY PIN HEADLOCK", version: "v5.0", updatedDate: "18/12/2027", size: "54 MB", tag: "FREE", description: "BẢN QUYỀN : TUN DEVELOPED", downloadUrl: "https://example.com/file10" }
     ];
 
-    // 6. DANH SÁCH VIDEO TIKTOK
     const TIKTOK_VIDEOS = [
       { title: "Hướng dẫn nhập Key & tải File mới", duration: "01:45", views: "42K lượt xem", date: "27/12", url: "https://www.tiktok.com/@tundeveloped" },
       { title: "Test Config Aimlock mượt không giật", duration: "01:12", views: "38K lượt xem", date: "26/12", url: "https://www.tiktok.com/@tundeveloped" },
@@ -1551,59 +1627,129 @@
       { title: "Cách dùng mã giảm giá TUNDEVELOPED2027 khi mua Key", duration: "00:58", views: "14K lượt xem", date: "21/12", url: "https://www.tiktok.com/@tundeveloped" },
       { title: "So sánh bản Free và bản Pro Max", duration: "01:42", views: "48K lượt xem", date: "20/12", url: "https://www.tiktok.com/@tundeveloped" },
       { title: "Top 3 lỗi thường gặp khi cập nhật file", duration: "01:28", views: "22K lượt xem", date: "19/12", url: "https://www.tiktok.com/@tundeveloped" },
-      { title: "Tổng hợp highlight tháng 12/2026", duration: "01:15", views: "64K lượt xem", date: "18/12", url: "https://www.tiktok.com/@tundeveloped" }
+      { title: "Tổng hợp highlight tháng 12/2027", duration: "01:15", views: "64K lượt xem", date: "18/12", url: "https://www.tiktok.com/@tundeveloped" }
     ];
 
-    const PKG_SVGS = {
-      free: `<svg class="w-5 h-5 text-slate-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`,
-      basic: `<svg class="w-5 h-5 text-sky-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`,
-      pro: `<svg class="w-5 h-5 text-cyan-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg>`,
-      vip: `<svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 18h18M4 17l2-9 6 4 6-4 2 9H4z"/></svg>`,
-      reseller: `<svg class="w-5 h-5 text-purple-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg>`
+    /* HỆ THỐNG TÍCH XANH XÁC THỰC RIÊNG CHO TỪNG GÓI */
+    const VERIFIED_BADGE_SVGS = {
+      free: `<span class="verified-tick text-emerald-400" title="Tích xanh Xác thực Gói Free"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23 12l-1.7 2.6.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23l-2.4-1.5-3.1.3-1.2-2.9-2.9-1.2.3-3.1L1 12l1.7-2.6-.3-3.1 2.9-1.2 1.2-2.9 3.1.3L12 2zm-1.1 13.7l5.4-5.4-1.4-1.4-4 4-2-2-1.4 1.4 3.4 3.4z"/></svg></span>`,
+      basic: `<span class="verified-tick text-sky-400" title="Tích xanh Chính chủ"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23 12l-1.7 2.6.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23l-2.4-1.5-3.1.3-1.2-2.9-2.9-1.2.3-3.1L1 12l1.7-2.6-.3-3.1 2.9-1.2 1.2-2.9 3.1.3L12 2zm-1.1 13.7l5.4-5.4-1.4-1.4-4 4-2-2-1.4 1.4 3.4 3.4z"/></svg></span>`,
+      pro: `<span class="verified-tick text-cyan-300" title="Tích xanh Pro Verified"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23 12l-1.7 2.6.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23l-2.4-1.5-3.1.3-1.2-2.9-2.9-1.2.3-3.1L1 12l1.7-2.6-.3-3.1 2.9-1.2 1.2-2.9 3.1.3L12 2zm-1.1 13.7l5.4-5.4-1.4-1.4-4 4-2-2-1.4 1.4 3.4 3.4z"/></svg></span>`,
+      vip: `<span class="verified-tick text-amber-300" title="Tích vàng VIP Verified"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23 12l-1.7 2.6.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23l-2.4-1.5-3.1.3-1.2-2.9-2.9-1.2.3-3.1L1 12l1.7-2.6-.3-3.1 2.9-1.2 1.2-2.9 3.1.3L12 2zm-1.1 13.7l5.4-5.4-1.4-1.4-4 4-2-2-1.4 1.4 3.4 3.4z"/></svg></span>`,
+      reseller: `<span class="verified-tick text-purple-300" title="Tích tím Đối tác Verified"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23 12l-1.7 2.6.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23l-2.4-1.5-3.1.3-1.2-2.9-2.9-1.2.3-3.1L1 12l1.7-2.6-.3-3.1 2.9-1.2 1.2-2.9 3.1.3L12 2zm-1.1 13.7l5.4-5.4-1.4-1.4-4 4-2-2-1.4 1.4 3.4 3.4z"/></svg></span>`
     };
 
     const SHOP_PACKAGES = [
-      { id: "free", name: "Gói FREE", price: 0, duration: "7 ngày dùng thử", badge: "MIỄN PHÍ", tierClass: "pkg-free shimmer-card pkg-ray-card", iconKey: "free", noteCode: "FREE", features: ["Truy cập 10 file Free cơ bản", "Xem toàn bộ video hướng dẫn TikTok", "Hỗ trợ cộng đồng"] },
-      { id: "basic", name: "Gói BASIC", price: 49000, duration: "30 ngày", badge: "TIẾT KIỆM", tierClass: "pkg-basic shimmer-card pkg-ray-card", iconKey: "basic", noteCode: "BASIC", features: ["Mở khóa file cập nhật hàng tuần", "Tốc độ tải ưu tiên không chờ", "Hỗ trợ cài đặt qua Zalo"] },
-      { id: "pro", name: "Gói PRO MAX", price: 119000, duration: "90 ngày", badge: "HOT", tierClass: "pkg-pro shimmer-card pkg-ray-card", iconKey: "pro", noteCode: "PROMAX", features: ["Full file tốc độ cao + Config riêng", "Cập nhật sớm mọi bản mới nhất", "Ưu tiên hỗ trợ kỹ thuật 24/7"] },
-      { id: "vip", name: "Gói VIP LIFETIME", price: 249000, duration: "Vĩnh viễn", badge: "BEST SELLER", tierClass: "pkg-vip shimmer-card pkg-ray-card", iconKey: "vip", noteCode: "VIPLIFE", features: ["Dùng vĩnh viễn không cần gia hạn", "Tặng kèm Pack Fix Lag Pro độc quyền", "Hỗ trợ trực tiếp 1-1 từ Admin"] },
-      { id: "reseller", name: "Gói ĐẠI LÝ / RESELLER", price: 499000, duration: "Vĩnh viễn (Đối tác)", badge: "ĐỐI TÁC", tierClass: "pkg-reseller shimmer-card pkg-ray-card", iconKey: "reseller", noteCode: "RESELLER", features: ["Giá sỉ Key chiết khấu cao nhất", "Cấp bảng quản lý Key riêng", "Hỗ trợ thương hiệu & kỹ thuật riêng"] }
+      {
+        id: "free",
+        name: "Gói FREE",
+        price: 0,
+        duration: "Vĩnh viễn",
+        badge: "MIỄN PHÍ",
+        sealText: "FREE VERIFIED",
+        sealClass: "text-emerald-300 border-emerald-400/40",
+        tierClass: "pkg-free shimmer-card pkg-ray-card",
+        iconKey: "free",
+        noteCode: "FREE",
+        features: [
+          "Đã kiểm duyệt & gắn tích xanh chính chủ TUN DEVELOPED",
+          "Có sẵn kho 10 video TikTok hướng dẫn cực dễ hiểu A–Z",
+          "Hỗ trợ cài trực tiếp CALL Video"
+        ]
+      },
+      {
+        id: "basic",
+        name: "Gói BASIC",
+        price: 50000,
+        duration: "Vĩnh viễn",
+        badge: "TIẾT KIỆM",
+        sealText: "BASIC VERIFIED",
+        sealClass: "text-sky-300 border-sky-400/40",
+        tierClass: "pkg-basic shimmer-card pkg-ray-card",
+        iconKey: "basic",
+        noteCode: "BASIC",
+        features: [
+          "Đã kiểm duyệt & gắn tích xanh chính chủ TUN DEVELOPED",
+          "Có sẵn kho 10 video TikTok hướng dẫn cực dễ hiểu A–Z",
+          "Hỗ trợ cài trực tiếp CALL Video"
+        ]
+      },
+      {
+        id: "pro",
+        name: "Gói PRO MAX",
+        price: 150000,
+        duration: "Vĩnh viễn",
+        badge: "HOT • BÁN CHẠY",
+        sealText: "PRO VERIFIED",
+        sealClass: "text-cyan-200 border-cyan-400/50",
+        tierClass: "pkg-pro shimmer-card pkg-ray-card",
+        iconKey: "pro",
+        noteCode: "PROMAX",
+        features: [
+          "Đã kiểm duyệt & gắn tích xanh chính chủ TUN DEVELOPED",
+          "Có sẵn kho 10 video TikTok hướng dẫn cực dễ hiểu A–Z",
+          "Hỗ trợ cài trực tiếp CALL Video"
+        ]
+      },
+      {
+        id: "vip",
+        name: "Gói VIP Master",
+        price: 300000,
+        duration: "Vĩnh viễn",
+        badge: "BEST SELLER",
+        sealText: "VIP GOLD VERIFIED",
+        sealClass: "text-amber-200 border-amber-300/60",
+        tierClass: "pkg-vip shimmer-card pkg-ray-card",
+        iconKey: "vip",
+        noteCode: "VIPLIFE",
+        features: [
+          "Đã kiểm duyệt & gắn tích xanh chính chủ TUN DEVELOPED",
+          "Có sẵn kho 10 video TikTok hướng dẫn cực dễ hiểu A–Z",
+          "Hỗ trợ cài trực tiếp CALL Video"
+        ]
+      },
+      {
+        id: "reseller",
+        name: "Gói VIP Ultimate",
+        price: 500000,
+        duration: "Vĩnh viễn (Đối tác)",
+        badge: "ĐỐI TÁC",
+        sealText: "PARTNER VERIFIED",
+        sealClass: "text-purple-200 border-purple-400/55",
+        tierClass: "pkg-reseller shimmer-card pkg-ray-card",
+        iconKey: "reseller",
+        noteCode: "RESELLER",
+       features: [
+          "Đã kiểm duyệt & gắn tích xanh chính chủ TUN DEVELOPED",
+          "Có sẵn kho 10 video TikTok hướng dẫn cực dễ hiểu A–Z",
+          "Hỗ trợ cài trực tiếp CALL Video"
+        ]
+      }
     ];
 
     const ADMIN_LINKS = {
-      website: "https://example.com",
-      facebook: "https://facebook.com",
-      tiktok: "https://tiktok.com",
+      website: "https://tundeveloped.github.io/Shop-TunDeveloped/",
+      facebook: "https://www.facebook.com/tundeveloped.real",
+      tiktok: "https://www.tiktok.com/@tundeveloped.real",
       zalo: "https://zalo.me/0378099746",
-      telegram: "https://t.me"
+      telegram: "https://t.me/TUNDEVELOPED_REAL"
     };
 
     const BUYER_NAMES = [
       "Nguyễn M***", "Trần H***", "Lê Q***", "Phạm T***", "Hoàng K***", "Vũ Đ***",
       "Đặng N***", "Bùi A***", "Đỗ V***", "Hồ P***", "Ngô L***", "Dương B***",
-      "Lý S***", "Phan C***", "Võ T***", "Trương M***", "Đinh G***", "Mai H***",
-      "Lâm T***", "Huỳnh K***", "Trịnh Đ***", "Cao V***", "Tạ Q***", "Chu N***",
-      "Kiều M***", "Lưu B***", "Thái S***", "Quách A***", "Tống H***", "Đoàn P***"
+      "Lý S***", "Phan C***", "Võ T***", "Trương M***", "Đinh G***", "Mai H***"
     ];
     const BUYER_CITIES = [
       "TP. HCM", "Hà Nội", "Đà Nẵng", "Cần Thơ", "Hải Phòng", "Bình Dương",
-      "Đồng Nai", "Nghệ An", "Thanh Hóa", "Bắc Ninh", "Huế", "Nha Trang",
-      "Vũng Tàu", "Long An", "Tây Ninh", "Gia Lai"
+      "Đồng Nai", "Nghệ An", "Thanh Hóa", "Bắc Ninh", "Huế", "Nha Trang"
     ];
     const BUYER_PKGS = [
-      "Gói Độ Nhạy AI (10K)",
-      "Gói Mẹo Fix Lag (50K)",
-      "Gói VIP LIFETIME",
-      "Gói PRO MAX",
-      "Gói Độ Nhạy AI (10K)",
-      "Gói BASIC",
-      "Gói Mẹo Fix Lag (50K)",
-      "Gói ĐẠI LÝ"
+      "Gói Độ Nhạy AI (10K)", "Gói Mẹo Fix Lag (50K)", "Gói VIP Master",
+      "Gói PRO MAX", "Gói BASIC", "Gói VIP Ultimate", "Gói FREE ✓"
     ];
     const BUYER_TIMES = [
-      "Vừa xong", "1 phút trước", "2 phút trước", "3 phút trước",
-      "4 phút trước", "5 phút trước", "6 phút trước", "8 phút trước",
-      "9 phút trước", "11 phút trước", "12 phút trước", "15 phút trước"
+      "Vừa xong", "1 phút trước", "2 phút trước", "3 phút trước", "5 phút trước", "8 phút trước", "12 phút trước"
     ];
 
     function getDailySeed() {
@@ -1630,7 +1776,6 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      /* Guard against pinch zoom & double-tap zoom on mobile web */
       let lastTouchEnd = 0;
       document.addEventListener("touchend", (e) => {
         const now = Date.now();
@@ -1717,7 +1862,10 @@
       function applyAdminAssets() {
         const fav = document.getElementById("app-favicon");
         if (fav) fav.href = ADMIN_AVATAR_URL;
-        document.querySelectorAll(".app-avatar-img").forEach((img) => { img.src = ADMIN_AVATAR_URL; });
+        document.querySelectorAll(".app-avatar-img").forEach((img) => {
+          img.onerror = () => { img.src = FALLBACK_AVATAR_SVG; };
+          img.src = ADMIN_AVATAR_URL;
+        });
         const qrEl = document.getElementById("momo-qr-img");
         if (qrEl) qrEl.src = ADMIN_MOMO_QR_URL;
       }
@@ -1753,7 +1901,7 @@
         const note = document.getElementById("transfer-note-text")?.textContent || "";
         const createdAt = new Date().toLocaleString("vi-VN");
         const message = [
-          "ĐƠN MUA KEY - TUN DEVELOPED",
+          "ĐƠN MUA MỚI NHẤT - TUN DEVELOPED",
           `Mã đơn: ${currentOrderCode}`,
           `Thời gian: ${createdAt}`,
           `Gói: ${selectedPackage.name} (${selectedPackage.duration})`,
@@ -1806,7 +1954,6 @@
         return { ok: Boolean(res.ok && data.ok), reason: data.description || "api_error" };
       }
 
-      /* Live Buyer Social Proof */
       function renderLiveBuyersUI() {
         document.getElementById("today-date-label").textContent = getTodayStr();
         document.getElementById("stat-daily-orders").textContent = String(28 + (getDailySeed() % 19));
@@ -1864,31 +2011,42 @@
         requestAnimationFrame(() => popup.classList.remove("instant-hide"));
       });
 
-      /* Render Updates (Files + Upgraded TikTok Video Cards) */
+      let activeFileTag = "ALL";
       function renderUpdates() {
         const q = (document.getElementById("updates-search-input")?.value || "").trim().toLowerCase();
         const filesBox = document.getElementById("updates-files-list");
-        const videosBox = document.getElementById("updates-videos-list");
-
         if (filesBox) {
-          const filteredFiles = GAME_FILES.filter((f) => f.title.toLowerCase().includes(q) || f.description.toLowerCase().includes(q));
+          const filteredFiles = GAME_FILES.filter((f) => {
+            const matchTag = activeFileTag === "ALL" || f.tag === activeFileTag;
+            const matchQ = f.title.toLowerCase().includes(q) || f.description.toLowerCase().includes(q);
+            return matchTag && matchQ;
+          });
           filesBox.innerHTML = filteredFiles.length
             ? filteredFiles.map((f) => `
               <div class="glass rounded-3xl p-4 space-y-2.5">
                 <div class="flex items-start justify-between gap-2">
                   <div>
-                    <div class="flex items-center gap-1.5">
-                      <span class="px-2 py-0.5 rounded-lg bg-cyan-500/20 border border-cyan-400/35 text-[10px] font-mono font-bold text-cyan-300">${f.version}</span>
-                      <span class="px-2 py-0.5 rounded-lg bg-blue-500/20 border border-blue-400/35 text-[10px] font-extrabold text-blue-200">${f.tag}</span>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 rounded-lg bg-cyan-500/20 border border-cyan-400/35 text-[10px] font-mono font-bold text-cyan-300">${escapeHtml(f.version)}</span>
+                      <span class="px-2 py-0.5 rounded-lg ${f.tag === 'FREE' ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200' : 'bg-blue-500/20 border-blue-400/35 text-blue-200'} border text-[10px] font-extrabold inline-flex items-center gap-1">
+                        ${escapeHtml(f.tag)}
+                        ${f.tag === 'FREE' ? '<span class="text-emerald-400">✓</span>' : ''}
+                      </span>
                     </div>
-                    <h4 class="text-sm font-black text-white mt-1.5">${f.title}</h4>
+                    <h4 class="text-sm font-black text-white mt-1.5 flex items-center gap-1.5">
+                      <span>${escapeHtml(f.title)}</span>
+                      ${f.tag === 'FREE' ? VERIFIED_BADGE_SVGS.free : VERIFIED_BADGE_SVGS.pro}
+                    </h4>
                   </div>
-                  <span class="text-[11px] font-mono text-slate-400 shrink-0">${f.size}</span>
+                  <span class="text-[11px] font-mono text-slate-400 shrink-0">${escapeHtml(f.size)}</span>
                 </div>
-                <p class="text-xs text-slate-300 leading-relaxed">${f.description}</p>
+                <p class="text-xs text-slate-300 leading-relaxed flex items-center gap-1.5">
+                  <img src="${ADMIN_AVATAR_URL}" onerror="this.src=FALLBACK_AVATAR_SVG" class="w-4 h-4 rounded object-cover border border-cyan-400/40" alt="TUN" />
+                  <span>${escapeHtml(f.description)}</span>
+                </p>
                 <div class="flex items-center justify-between pt-2 border-t border-white/10">
-                  <span class="text-[11px] text-slate-400">Cập nhật: <strong class="text-slate-200 font-mono">${f.updatedDate}</strong></span>
-                  <a href="${f.downloadUrl}" target="_blank" rel="noopener noreferrer" class="btn-neon px-4 py-2 rounded-xl text-[11px] inline-flex items-center gap-1.5">
+                  <span class="text-[11px] text-slate-400">Cập nhật: <strong class="text-slate-200 font-mono">${escapeHtml(f.updatedDate)}</strong></span>
+                  <a href="${escapeHtml(f.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="btn-neon px-4 py-2 rounded-xl text-[11px] inline-flex items-center gap-1.5">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
                     Tải xuống
                   </a>
@@ -1897,7 +2055,7 @@
             `).join("")
             : `<div class="glass rounded-2xl p-4 text-center text-xs text-slate-400">Không tìm thấy file phù hợp.</div>`;
         }
-
+        const videosBox = document.getElementById("updates-videos-list");
         if (videosBox) {
           const filteredVideos = TIKTOK_VIDEOS.filter((v) => v.title.toLowerCase().includes(q));
           videosBox.innerHTML = filteredVideos.length
@@ -1907,27 +2065,26 @@
                   <div class="video-poster-grid"></div>
                   <div class="relative z-10 flex items-center justify-between gap-1">
                     <span class="px-1.5 py-0.5 rounded-md bg-black/65 border border-cyan-400/40 text-[9px] font-mono font-black text-cyan-200">#${String(idx + 1).padStart(2, "0")}</span>
-                    <span class="px-1.5 py-0.5 rounded-md bg-black/65 text-[9px] font-mono font-bold text-white">${v.duration}</span>
+                    <span class="px-1.5 py-0.5 rounded-md bg-black/65 text-[9px] font-mono font-bold text-white">${escapeHtml(v.duration)}</span>
                   </div>
                   <div class="video-play-ring">
                     <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                   </div>
                   <div class="relative z-10 flex items-center justify-between text-[9px] text-slate-200/90 font-semibold">
                     <span class="px-1.5 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/35 text-cyan-200 font-bold">TUN ✓</span>
-                    <span class="font-mono text-slate-300">${v.date}</span>
+                    <span class="font-mono text-slate-300">${escapeHtml(v.date)}</span>
                   </div>
                 </div>
                 <div class="video-card-body">
-                  <h4 class="text-[11px] font-extrabold text-white leading-snug line-clamp-2">${v.title}</h4>
+                  <h4 class="text-[11px] font-extrabold text-white leading-snug line-clamp-2">${escapeHtml(v.title)}</h4>
                   <div class="flex items-center justify-between text-[10px] text-slate-400">
-                    <span class="truncate">${v.views}</span>
+                    <span class="truncate">${escapeHtml(v.views)}</span>
                     <span class="text-cyan-300 font-extrabold shrink-0">Xem ▶</span>
                   </div>
                 </div>
               </div>
             `).join("")
             : `<div class="col-span-2 glass rounded-2xl p-4 text-center text-xs text-slate-400">Không tìm thấy video phù hợp.</div>`;
-
           videosBox.querySelectorAll(".video-card-v2").forEach((card) => {
             const openVid = () => {
               const idx = Number(card.getAttribute("data-video-idx"));
@@ -1947,38 +2104,68 @@
         }
       }
 
-      /* Render Shop Packages */
+      /* Render Shop Packages with Logo TUN DEVELOPED + Verified Tick */
       function renderShop() {
         const container = document.getElementById("shop-packages-list");
         if (!container) return;
         container.innerHTML = SHOP_PACKAGES.map((pkg) => {
           const isVip = pkg.id === "vip";
-          const btnClass = pkg.price === 0
-            ? "bg-slate-700/60 border border-slate-500/50 text-white"
+          const isFree = pkg.price === 0;
+          const btnClass = isFree
+            ? "bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 shadow-lg shadow-emerald-500/20"
             : isVip
               ? "bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-slate-950 shadow-lg shadow-amber-500/25"
-              : "btn-buy-clean";
+              : pkg.id === "reseller"
+                ? "bg-gradient-to-r from-purple-400 to-fuchsia-500 text-white shadow-lg shadow-purple-500/25"
+                : "btn-buy-clean";
+
+          const badgeClass = isFree
+            ? "bg-emerald-500/20 text-emerald-200 border border-emerald-400/45"
+            : isVip
+              ? "bg-amber-400/25 text-amber-200 border border-amber-300/50"
+              : pkg.id === "reseller"
+                ? "bg-purple-400/25 text-purple-200 border border-purple-300/50"
+                : "bg-cyan-400/20 text-cyan-200 border border-cyan-300/40";
+
           return `
             <div class="${pkg.tierClass} rounded-[26px] p-4 space-y-3">
               <div class="flex items-start justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-11 h-11 rounded-2xl bg-black/35 border border-white/15 flex items-center justify-center shrink-0">${PKG_SVGS[pkg.iconKey] || PKG_SVGS.basic}</div>
-                  <div>
-                    <span class="px-2 py-0.5 rounded-full text-[9px] font-black tracking-wider ${isVip ? 'bg-amber-400/25 text-amber-200 border border-amber-300/50' : pkg.id === 'reseller' ? 'bg-purple-400/25 text-purple-200 border border-purple-300/50' : 'bg-cyan-400/20 text-cyan-200 border border-cyan-300/40'}">${pkg.badge}</span>
-                    <h4 class="text-base font-black text-white mt-1">${pkg.name}</h4>
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="relative w-12 h-12 rounded-2xl bg-slate-950 border border-white/20 p-0.5 shrink-0 shadow-lg">
+                    <img src="${ADMIN_AVATAR_URL}" onerror="this.src=FALLBACK_AVATAR_SVG" alt="TUN DEVELOPED" class="w-full h-full object-cover rounded-[13px]" />
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 rounded-full text-[9px] font-black tracking-wider ${badgeClass}">${pkg.badge}</span>
+                      <span class="pkg-seal ${pkg.sealClass}">${pkg.sealText}</span>
+                    </div>
+                    <h4 class="text-base font-black text-white mt-1 flex items-center gap-1.5">
+                      <span class="truncate">${pkg.name}</span>
+                      ${VERIFIED_BADGE_SVGS[pkg.iconKey] || VERIFIED_BADGE_SVGS.basic}
+                    </h4>
                     <p class="text-[11px] text-slate-300">${pkg.duration}</p>
                   </div>
                 </div>
-                <div class="text-right">
-                  <p class="text-lg font-black ${pkg.price === 0 ? 'text-emerald-300' : isVip ? 'text-gold-gradient' : 'text-neon-gradient'}">${formatVND(pkg.price)}</p>
+                <div class="text-right shrink-0">
+                  <p class="text-base font-black ${isFree ? 'text-emerald-300' : isVip ? 'text-gold-gradient' : 'text-neon-gradient'}">${formatVND(pkg.price)}</p>
                 </div>
               </div>
-              <ul class="space-y-1.5 pt-1 border-t border-white/10">
-                ${pkg.features.map((ft) => `<li class="text-xs text-slate-100 flex items-center gap-2"><span class="text-emerald-400 font-black">✓</span><span>${ft}</span></li>`).join("")}
+
+              <ul class="space-y-1.5 pt-2 border-t border-white/10">
+                ${pkg.features.map((ft) => `<li class="text-xs text-slate-100 flex items-start gap-2"><span class="text-emerald-400 font-black mt-0.5">✓</span><span>${ft}</span></li>`).join("")}
               </ul>
+
+              <div class="flex items-center justify-between text-[10px] text-slate-400 pt-1">
+                <span class="flex items-center gap-1 font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  Xác thực bởi <strong class="text-cyan-300">TUN DEVELOPED</strong>
+                </span>
+                <span class="font-mono text-slate-300">ID: ${pkg.noteCode}</span>
+              </div>
+
               <button type="button" data-buy-id="${pkg.id}"
                 class="buy-pkg-btn w-full py-3 rounded-2xl text-xs font-black tracking-wide transition active:scale-95 ${btnClass}">
-                ${pkg.price === 0 ? "Nhận gói Free ngay" : "Mua ngay"}
+                ${isFree ? "Nhận gói Free (Đã xác thực)" : "Mua ngay • Bảo hành uy tín"}
               </button>
             </div>
           `;
@@ -1989,12 +2176,9 @@
         });
       }
 
-      /* Render Contact Links */
       function renderContacts() {
         const container = document.getElementById("contact-links-list");
         document.getElementById("home-website-link")?.setAttribute("href", ADMIN_LINKS.website);
-        document.getElementById("buy-link-zalo")?.setAttribute("href", ADMIN_LINKS.zalo);
-        document.getElementById("buy-link-telegram")?.setAttribute("href", ADMIN_LINKS.telegram);
         document.getElementById("buy-link-facebook")?.setAttribute("href", ADMIN_LINKS.facebook);
         if (!container) return;
 
@@ -2149,11 +2333,8 @@
         const continueBtn = document.getElementById("continue-to-qr-btn");
         if (pkg.price > 0) {
           stepBar.classList.remove("hidden");
-          if (pkg.price > 50000) {
-            promoSec.classList.remove("hidden");
-          } else {
-            promoSec.classList.add("hidden");
-          }
+          if (pkg.price > 50000) promoSec.classList.remove("hidden");
+          else promoSec.classList.add("hidden");
           continueBtn.textContent = "TIẾP TỤC & HIỆN MÃ QR";
         } else {
           stepBar.classList.add("hidden");
@@ -2272,8 +2453,6 @@
         document.body.classList.toggle("reduced-motion", reducedMotion);
       }
 
-
-      /* === v6.8 UPGRADES: ORDER HISTORY, BILL UPLOAD, MULTI-CHANNEL FALLBACK, VIDEO MODAL === */
       const ORDERS_STORAGE_KEY = "tun_my_orders_v62";
       let currentOrderCode = "";
       let billDataUrl = "";
@@ -2282,8 +2461,7 @@
       let currentVideoItem = null;
 
       function generateOrderCode() {
-        const rand = Math.floor(100000 + Math.random() * 900000);
-        return `ORD-${rand}`;
+        return `ORD-${Math.floor(100000 + Math.random() * 900000)}`;
       }
 
       function loadMyOrders() {
@@ -2299,9 +2477,7 @@
       function saveMyOrder(entry) {
         const list = loadMyOrders();
         list.unshift(entry);
-        try {
-          localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list.slice(0, 10)));
-        } catch {}
+        try { localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list.slice(0, 10))); } catch {}
         renderMyOrders();
       }
 
@@ -2318,10 +2494,10 @@
         box.innerHTML = list.slice(0, 4).map((o) => `
           <div class="flex items-center justify-between gap-2 bg-slate-950/75 border border-white/10 rounded-xl px-3 py-2">
             <div class="min-w-0">
-              <p class="text-[11px] font-mono font-bold text-amber-300 truncate">${o.code} • <span class="text-white font-sans font-extrabold">${o.pkgName}</span></p>
-              <p class="text-[10px] text-slate-400 truncate">${o.priceText} • ${o.channel}</p>
+              <p class="text-[11px] font-mono font-bold text-amber-300 truncate">${escapeHtml(o.code)} • <span class="text-white font-sans font-extrabold">${escapeHtml(o.pkgName)}</span></p>
+              <p class="text-[10px] text-slate-400 truncate">${escapeHtml(o.priceText)} • ${escapeHtml(o.channel)}</p>
             </div>
-            <span class="text-[10px] font-bold text-emerald-300 shrink-0">${o.time}</span>
+            <span class="text-[10px] font-bold text-emerald-300 shrink-0">${escapeHtml(o.time)}</span>
           </div>
         `).join("");
       }
@@ -2364,7 +2540,6 @@
       document.getElementById("settings-logout-btn")?.addEventListener("click", logoutApp);
 
       document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.getAttribute("data-tab"))));
-      document.querySelectorAll(".quick-jump-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.getAttribute("data-jump-tab"))));
 
       document.getElementById("toggle-home-key-btn")?.addEventListener("click", () => {
         isHomeKeyVisible = !isHomeKeyVisible;
@@ -2474,10 +2649,6 @@
             if (det) det.textContent = `Mã ${details.code} đã gửi về Telegram${billFileObj ? " kèm ảnh bill" : ""}.`;
             box?.classList.remove("hidden");
             showToast("Đã gửi đơn về Telegram & copy tin nhắn!", "success");
-          } else if (result.reason === "missing_chat_id") {
-            if (det) det.textContent = `Mã ${details.code} đã copy! Dùng Zalo/Facebook/SMS để gửi nếu chưa cấu hình Bot.`;
-            box?.classList.remove("hidden");
-            showToast("Đã copy đơn! Dùng Zalo/FB/SMS nếu không dùng Tele.", "info");
           } else {
             if (det) det.textContent = `Bot báo lỗi (${result.reason}). Đơn ${details.code} đã copy — bấm Gửi qua Zalo Admin.`;
             box?.classList.remove("hidden");
@@ -2489,12 +2660,6 @@
           btn.disabled = false;
           btn.textContent = "ĐÃ CHUYỂN KHOẢN • GỬI ĐƠN VỀ TELEGRAM";
         }
-      });
-
-      document.getElementById("copy-order-msg-btn")?.addEventListener("click", () => {
-        if (!selectedPackage || !validateBuyerContact()) return;
-        const details = getOrderDetails();
-        if (copyToClipboard(details.message)) showToast("Đã sao chép tin nhắn xác nhận!", "success");
       });
 
       document.getElementById("toggle-autosave")?.addEventListener("change", (e) => safeSet(STORAGE_KEYS.autoSave, String(e.target.checked)));
@@ -2509,8 +2674,6 @@
         document.body.classList.toggle("reduced-motion", e.target.checked);
       });
 
-
-      /* v6.8 Events */
       document.getElementById("bill-upload-input")?.addEventListener("change", (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -2547,7 +2710,7 @@
         });
         const box = document.getElementById("order-receipt-box");
         const det = document.getElementById("order-receipt-detail");
-        if (det) det.textContent = `Mã ${details.code} đã copy! Dán vào Zalo Admin (0378099746) kèm ảnh bill.`;
+        if (det) det.textContent = `Mã ${details.code} đã copy! Dán vào Zalo Admin 0378099746 + kèm ảnh bill.`;
         box?.classList.remove("hidden");
         window.open(ADMIN_LINKS.zalo, "_blank", "noopener,noreferrer");
         showToast("Đã copy đơn & mở Zalo Admin!", "success");
@@ -2560,9 +2723,8 @@
       });
       document.getElementById("video-modal")?.addEventListener("click", (e) => {
         if (e.target.id === "video-modal") {
-          const m = document.getElementById("video-modal");
-          m?.classList.remove("flex");
-          m?.classList.add("hidden");
+          e.target.classList.remove("flex");
+          e.target.classList.add("hidden");
         }
       });
       document.getElementById("copy-video-link-btn")?.addEventListener("click", () => {
@@ -2571,8 +2733,6 @@
         }
       });
 
-
-      /* === v6.8: FREE FIRE AI SENSITIVITY (10K) WITH 6s LUXURY LOADING === */
       const SENS_PACKAGE = {
         id: "ff-sens-10k",
         name: "Độ Nhạy Free Fire AI (Theo máy)",
@@ -2587,12 +2747,11 @@
       let sensFiles = [];
 
       document.getElementById("open-sens-modal-btn")?.addEventListener("click", () => {
-        const m = document.getElementById("sens-modal");
         document.getElementById("sens-err")?.classList.add("hidden");
+        const m = document.getElementById("sens-modal");
         m?.classList.remove("hidden");
         m?.classList.add("flex");
       });
-
       document.getElementById("close-sens-modal-btn")?.addEventListener("click", () => {
         const m = document.getElementById("sens-modal");
         m?.classList.remove("flex");
@@ -2611,7 +2770,7 @@
         if (!wrap) return;
         if (!sensFiles.length) { wrap.classList.add("hidden"); wrap.innerHTML = ""; return; }
         wrap.classList.remove("hidden");
-        wrap.innerHTML = sensFiles.map((f) => `<span class="px-2 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/35 text-[10px] font-bold text-cyan-200 truncate max-w-[160px]">📷 ${f.name}</span>`).join("");
+        wrap.innerHTML = sensFiles.map((f) => `<span class="px-2 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/35 text-[10px] font-bold text-cyan-200 truncate max-w-[160px]">📷 ${escapeHtml(f.name)}</span>`).join("");
       });
 
       document.getElementById("start-sens-ai-btn")?.addEventListener("click", async () => {
@@ -2626,11 +2785,8 @@
           return;
         }
         err?.classList.add("hidden");
-
-        // Hide input modal, show 6s luxury loading
-        const sm = document.getElementById("sens-modal");
-        sm?.classList.remove("flex");
-        sm?.classList.add("hidden");
+        document.getElementById("sens-modal")?.classList.remove("flex");
+        document.getElementById("sens-modal")?.classList.add("hidden");
 
         const overlay = document.getElementById("sens-loading-overlay");
         const statusEl = document.getElementById("sens-loading-status");
@@ -2662,11 +2818,10 @@
           if (vecEl) vecEl.textContent = vec;
           if (scopeEl) scopeEl.textContent = scope;
           if (logEl) logEl.textContent = log;
-          await sleep(1180);
+          await sleep(1000);
         }
         overlay?.classList.add("hidden");
 
-        // Open standard Buy Modal pre-filled with 10K AI Sensitivity package
         selectedPackage = SENS_PACKAGE;
         appliedPromoCode = null;
         document.getElementById("buy-modal-badge").textContent = SENS_PACKAGE.badge;
@@ -2694,7 +2849,6 @@
         showToast("AI đã phân tích xong! Hoàn tất thanh toán 10K để nhận độ nhạy.", "success");
       });
 
-      /* === v6.8: FIX LAG & OPTIMIZATION (50K) WITH 9.5S LUXURY AI LOADING === */
       const FIXLAG_PACKAGE = {
         id: "ff-fixlag-50k",
         name: "Mẹo Tối Ưu Máy • Fix Lag Máy Yếu",
@@ -2709,12 +2863,11 @@
       let fixlagFiles = [];
 
       document.getElementById("open-fixlag-modal-btn")?.addEventListener("click", () => {
-        const m = document.getElementById("fixlag-modal");
         document.getElementById("fixlag-err")?.classList.add("hidden");
+        const m = document.getElementById("fixlag-modal");
         m?.classList.remove("hidden");
         m?.classList.add("flex");
       });
-
       document.getElementById("close-fixlag-modal-btn")?.addEventListener("click", () => {
         const m = document.getElementById("fixlag-modal");
         m?.classList.remove("flex");
@@ -2733,7 +2886,7 @@
         if (!wrap) return;
         if (!fixlagFiles.length) { wrap.classList.add("hidden"); wrap.innerHTML = ""; return; }
         wrap.classList.remove("hidden");
-        wrap.innerHTML = fixlagFiles.map((f) => `<span class="px-2 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/35 text-[10px] font-bold text-cyan-200 truncate max-w-[160px]">📷 ${f.name}</span>`).join("");
+        wrap.innerHTML = fixlagFiles.map((f) => `<span class="px-2 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/35 text-[10px] font-bold text-cyan-200 truncate max-w-[160px]">📷 ${escapeHtml(f.name)}</span>`).join("");
       });
 
       document.getElementById("start-fixlag-ai-btn")?.addEventListener("click", async () => {
@@ -2748,10 +2901,8 @@
           return;
         }
         err?.classList.add("hidden");
-
-        const fm = document.getElementById("fixlag-modal");
-        fm?.classList.remove("flex");
-        fm?.classList.add("hidden");
+        document.getElementById("fixlag-modal")?.classList.remove("flex");
+        document.getElementById("fixlag-modal")?.classList.add("hidden");
 
         const overlay = document.getElementById("sens-loading-overlay");
         const statusEl = document.getElementById("sens-loading-status");
@@ -2783,7 +2934,7 @@
           if (vecEl) vecEl.textContent = vec;
           if (scopeEl) scopeEl.textContent = scope;
           if (logEl) logEl.textContent = log;
-          await sleep(1180);
+          await sleep(1000);
         }
         overlay?.classList.add("hidden");
 
@@ -2814,7 +2965,6 @@
         showToast("Đã phân tích máy xong! Hoàn tất thanh toán 50K để nhận bộ mẹo fix lag.", "success");
       });
 
-      /* === v6.7: EARN MONEY & REWARDS (TIKTOK VIEWS + PROMO MISSIONS) === */
       const EARN_MISSIONS = [
         { title: "Share bài lên 3 nhóm Free Fire / Game", reward: "5.000đ", desc: "Giữ bài công khai tối thiểu 24h, chụp ảnh hoặc gửi link." },
         { title: "Đăng Story Facebook / Zalo 24h", reward: "5.000đ", desc: "Gắn kèm tên TUN DEVELOPED và ảnh giao diện app." },
@@ -2913,92 +3063,6 @@
         }
       });
 
-      /* === v6.8 UPGRADES: TAG FILTER, REWARD CALCULATOR, ORDER EXPORT/CLEAR, BOT PING === */
-      let activeFileTag = "ALL";
-      const origRenderUpdates = renderUpdates;
-      renderUpdates = function () {
-        const q = (document.getElementById("updates-search-input")?.value || "").trim().toLowerCase();
-        const filesBox = document.getElementById("updates-files-list");
-        if (filesBox) {
-          const filteredFiles = GAME_FILES.filter((f) => {
-            const matchTag = activeFileTag === "ALL" || f.tag === activeFileTag;
-            const matchQ = f.title.toLowerCase().includes(q) || f.description.toLowerCase().includes(q);
-            return matchTag && matchQ;
-          });
-          filesBox.innerHTML = filteredFiles.length
-            ? filteredFiles.map((f) => `
-              <div class="glass rounded-3xl p-4 space-y-2.5">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <div class="flex items-center gap-1.5">
-                      <span class="px-2 py-0.5 rounded-lg bg-cyan-500/20 border border-cyan-400/35 text-[10px] font-mono font-bold text-cyan-300">${escapeHtml(f.version)}</span>
-                      <span class="px-2 py-0.5 rounded-lg bg-blue-500/20 border border-blue-400/35 text-[10px] font-extrabold text-blue-200">${escapeHtml(f.tag)}</span>
-                    </div>
-                    <h4 class="text-sm font-black text-white mt-1.5">${escapeHtml(f.title)}</h4>
-                  </div>
-                  <span class="text-[11px] font-mono text-slate-400 shrink-0">${escapeHtml(f.size)}</span>
-                </div>
-                <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(f.description)}</p>
-                <div class="flex items-center justify-between pt-2 border-t border-white/10">
-                  <span class="text-[11px] text-slate-400">Cập nhật: <strong class="text-slate-200 font-mono">${escapeHtml(f.updatedDate)}</strong></span>
-                  <a href="${escapeHtml(f.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="btn-neon px-4 py-2 rounded-xl text-[11px] inline-flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
-                    Tải xuống
-                  </a>
-                </div>
-              </div>
-            `).join("")
-            : `<div class="glass rounded-2xl p-4 text-center text-xs text-slate-400">Không tìm thấy file phù hợp.</div>`;
-        }
-        const videosBox = document.getElementById("updates-videos-list");
-        if (videosBox) {
-          const filteredVideos = TIKTOK_VIDEOS.filter((v) => v.title.toLowerCase().includes(q));
-          videosBox.innerHTML = filteredVideos.length
-            ? filteredVideos.map((v, idx) => `
-              <div role="button" tabindex="0" data-video-idx="${idx}" class="video-card-v2">
-                <div class="video-poster">
-                  <div class="video-poster-grid"></div>
-                  <div class="relative z-10 flex items-center justify-between gap-1">
-                    <span class="px-1.5 py-0.5 rounded-md bg-black/65 border border-cyan-400/40 text-[9px] font-mono font-black text-cyan-200">#${String(idx + 1).padStart(2, "0")}</span>
-                    <span class="px-1.5 py-0.5 rounded-md bg-black/65 text-[9px] font-mono font-bold text-white">${escapeHtml(v.duration)}</span>
-                  </div>
-                  <div class="video-play-ring">
-                    <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                  </div>
-                  <div class="relative z-10 flex items-center justify-between text-[9px] text-slate-200/90 font-semibold">
-                    <span class="px-1.5 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/35 text-cyan-200 font-bold">TUN ✓</span>
-                    <span class="font-mono text-slate-300">${escapeHtml(v.date)}</span>
-                  </div>
-                </div>
-                <div class="video-card-body">
-                  <h4 class="text-[11px] font-extrabold text-white leading-snug line-clamp-2">${escapeHtml(v.title)}</h4>
-                  <div class="flex items-center justify-between text-[10px] text-slate-400">
-                    <span class="truncate">${escapeHtml(v.views)}</span>
-                    <span class="text-cyan-300 font-extrabold shrink-0">Xem ▶</span>
-                  </div>
-                </div>
-              </div>
-            `).join("")
-            : `<div class="col-span-2 glass rounded-2xl p-4 text-center text-xs text-slate-400">Không tìm thấy video phù hợp.</div>`;
-          videosBox.querySelectorAll(".video-card-v2").forEach((card) => {
-            const openVid = () => {
-              const idx = Number(card.getAttribute("data-video-idx"));
-              const vid = filteredVideos[idx];
-              if (!vid) return;
-              currentVideoItem = vid;
-              document.getElementById("video-modal-title").textContent = vid.title;
-              document.getElementById("video-modal-meta").textContent = `${vid.duration} • ${vid.views} • Cập nhật ${vid.date}`;
-              document.getElementById("video-modal-open-link").setAttribute("href", vid.url);
-              const modal = document.getElementById("video-modal");
-              modal.classList.remove("hidden");
-              modal.classList.add("flex");
-            };
-            card.addEventListener("click", openVid);
-            card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openVid(); } });
-          });
-        }
-      };
-
       document.querySelectorAll(".file-tag-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeFileTag = btn.getAttribute("data-file-tag") || "ALL";
@@ -3045,11 +3109,8 @@
         try {
           const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(TELEGRAM_BOT_TOKEN)}/getMe`);
           const data = await res.json().catch(() => ({}));
-          if (res.ok && data.ok) {
-            showToast(`Bot hoạt động: @${data.result?.username || "OK"}`, "success");
-          } else {
-            showToast("Bot chưa phản hồi (kiểm tra token/mạng).", "error");
-          }
+          if (res.ok && data.ok) showToast(`Bot hoạt động: @${data.result?.username || "OK"}`, "success");
+          else showToast("Bot chưa phản hồi (kiểm tra token/mạng).", "error");
         } catch {
           showToast("Lỗi mạng khi kiểm tra Telegram Bot.", "error");
         } finally {
