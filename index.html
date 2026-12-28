@@ -429,6 +429,24 @@
     #toast-box.toast-show { opacity: 1; transform: translate3d(-50%, 0, 0); pointer-events: auto; }
     #toast-box.toast-hide { opacity: 0; transform: translate3d(-50%, -18px, 0); pointer-events: none; }
 
+    #maintenance-overlay { background: #040a17; color: #e2e8f0; }
+    #maintenance-overlay.hidden { display: none; }
+    .mt-wrap { margin: auto; width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+    .mt-art { width: 190px; height: auto; margin-bottom: 8px; }
+    .mt-g1 { transform-origin: 62px 66px; animation: mt-spin 9s linear infinite; }
+    .mt-g2 { transform-origin: 112px 36px; animation: mt-spin 6s linear infinite reverse; }
+    @keyframes mt-spin { to { transform: rotate(360deg); } }
+    #mt-title { font-size: 23px; font-weight: 800; color: #fff; }
+    #maintenance-overlay-text { font-size: 13px; line-height: 1.7; color: #94a3b8; }
+    .mt-bar { width: 100%; height: 4px; border-radius: 4px; background: #13213b; overflow: hidden; margin: 6px 0 10px; }
+    .mt-bar span { display: block; width: 40%; height: 100%; border-radius: 4px; background: #22d3ee; animation: mt-slide 1.6s ease-in-out infinite alternate; }
+    @keyframes mt-slide { to { transform: translateX(150%); } }
+    .mt-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; border-radius: 12px; border: 1px solid #24385c; font-size: 13px; font-weight: 700; }
+    .mt-main { background: #22d3ee; border-color: #22d3ee; color: #04121f; }
+    .mt-admin { display: flex; align-items: center; gap: 6px; margin-top: 14px; padding: 8px; font-size: 12px; color: #64748b; }
+    .mt-admin:hover { color: #e2e8f0; }
+    @media (prefers-reduced-motion: reduce) { .mt-g1, .mt-g2, .mt-bar span { animation: none; } }
+
     .maint-banner {
       background: linear-gradient(90deg, rgba(245,158,11,0.26), rgba(244,63,94,0.26));
       border: 1px solid rgba(251,191,36,0.58);
@@ -452,43 +470,144 @@
   </div>
 
   <!-- MÀN HÌNH BẢO TRÌ TOÀN MÀN HÌNH CHO KHÁCH HÀNG -->
-  <div id="maintenance-overlay" class="hidden fixed inset-0 z-[125] flex items-center justify-center p-5" style="background: radial-gradient(circle at 50% 20%, rgba(245,158,11,0.18), rgba(2,6,16,0.98) 65%); backdrop-filter: blur(12px);">
-    <div class="glass-strong rounded-[30px] p-6 w-full max-w-[390px] text-center space-y-4 border border-amber-400/55 shadow-2xl">
-      <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-3xl animate-pulse">🛠️</div>
-      <div class="space-y-1.5">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-300/45 text-[10px] font-black text-amber-200 tracking-wider uppercase">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping"></span> HỆ THỐNG ĐANG BẢO TRÌ
-        </span>
-        <h2 class="text-xl font-black text-white">Tạm Ngưng Để Nâng Cấp</h2>
-        <p id="maintenance-overlay-text" class="text-xs text-amber-100/90 leading-relaxed bg-slate-950/70 border border-amber-400/25 rounded-2xl p-3">
-          Hệ thống đang bảo trì tạm thời để nâng cấp dịch vụ. Vui lòng quay lại sau ít phút!
-        </p>
-      </div>
-      <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <a id="maint-zalo-link" href="https://zalo.me/0378099746" target="_blank" rel="noopener noreferrer"
-          class="py-3 rounded-2xl bg-[#0068FF]/25 border border-[#0068FF]/55 text-xs font-extrabold text-sky-200 flex items-center justify-center gap-1.5 active:scale-95 transition">
-          Liên hệ Zalo
-        </a>
-        <button id="maint-reload-btn" type="button"
-          class="btn-neon py-3 rounded-2xl text-xs tracking-wide">
-          Kiểm tra lại
-        </button>
-      </div>
-      <div class="pt-2 border-t border-white/10">
-        <button id="maint-open-admin-btn" type="button"
-          class="w-full py-2.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/35 text-[11px] font-extrabold text-amber-200 flex items-center justify-center gap-2 transition active:scale-95">
-          <span>🔒</span> Đăng nhập Admin
-        </button>
-      </div>
+  <div id="maintenance-overlay" class="hidden fixed inset-0 z-[125] flex overflow-y-auto p-5" role="dialog" aria-modal="true" aria-labelledby="mt-title">
+    <div class="mt-wrap">
+      <svg class="mt-art" viewBox="0 0 160 120" aria-hidden="true">
+          <g class="mt-g1" fill="#22d3ee"><rect x="58" y="30" width="8" height="11" rx="2" transform="rotate(0 62 66)"/><rect x="58" y="30" width="8" height="11" rx="2" transform="rotate(36 62 66)"/><rect x="58" y="30" width="8" height="11" rx="2" transform="rotate(72 62 66)"/><rect x="58" y="30" width="8" height="11" rx="2" transform="rotate(108 62 66)"/><rect x="58" y="30" width="8" height="11" rx="2" transform="rotate(144 62 66)"/><rect x="58" y="30" width="8" height="11" rx="2" transform="rotate(180 62 66)"/><rect x="58" y="30" width="8" height="11" rx="2" transform="rotate(216 62 66)"/><rect x="58" y="30" width="8" height="11" rx="2" transform="rotate(252 62 66)"/><rect x="58" y="30" width="8" height="11" rx="2" transform="rotate(288 62 66)"/><rect x="58" y="30" width="8" height="11" rx="2" transform="rotate(324 62 66)"/><circle cx="62" cy="66" r="28"/><circle cx="62" cy="66" r="11.76" fill="#071225"/></g>
+          <g class="mt-g2" fill="#3b82f6"><rect x="108" y="11" width="8" height="11" rx="2" transform="rotate(0 112 36)"/><rect x="108" y="11" width="8" height="11" rx="2" transform="rotate(45 112 36)"/><rect x="108" y="11" width="8" height="11" rx="2" transform="rotate(90 112 36)"/><rect x="108" y="11" width="8" height="11" rx="2" transform="rotate(135 112 36)"/><rect x="108" y="11" width="8" height="11" rx="2" transform="rotate(180 112 36)"/><rect x="108" y="11" width="8" height="11" rx="2" transform="rotate(225 112 36)"/><rect x="108" y="11" width="8" height="11" rx="2" transform="rotate(270 112 36)"/><rect x="108" y="11" width="8" height="11" rx="2" transform="rotate(315 112 36)"/><circle cx="112" cy="36" r="17"/><circle cx="112" cy="36" r="7.14" fill="#071225"/></g>
+        </svg>
+      <h2 id="mt-title">Đang nâng cấp hệ thống</h2>
+      <p id="maintenance-overlay-text">Hệ thống đang bảo trì tạm thời để nâng cấp dịch vụ. Vui lòng quay lại sau ít phút!</p>
+      <div class="mt-bar" aria-hidden="true"><span></span></div>
+      <button id="maint-reload-btn" type="button" class="mt-btn mt-main"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.300 6.300"/><path d="M20 5v6h-6"/></svg> Kiểm tra lại</button>
+      <a id="maint-zalo-link" href="https://zalo.me/0378099746" target="_blank" rel="noopener noreferrer" class="mt-btn"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8 8 0 01-11.600 7.100L4 20l1.400-4.400A8 8 0 1121 11.500z"/><path d="M9 11.500h.01M13 11.500h.01M17 11.500h.01"/></svg> Liên hệ Zalo</a>
+      <button id="maint-open-admin-btn" type="button" class="mt-admin"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.500a2 2 0 014 0V11"/></svg> Đăng nhập Admin</button>
     </div>
   </div>
 
-  <div id="app-shell" class="relative z-10 flex flex-col">
-
-    <div id="toast-box" class="toast-hide fixed top-4 left-1/2 z-[140] w-[92%] max-w-[396px] glass-strong rounded-2xl px-4 py-3 flex items-center gap-3 border border-cyan-400/45">
+  <div id="toast-box" class="toast-hide fixed top-4 left-1/2 z-[140] w-[92%] max-w-[396px] glass-strong rounded-2xl px-4 py-3 flex items-center gap-3 border border-cyan-400/45">
       <span id="toast-icon" class="w-7 h-7 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0 text-sm font-black">i</span>
       <p id="toast-text" class="text-xs font-semibold text-white leading-snug"></p>
     </div>
+  <div id="admin-modal" class="hidden fixed inset-0 z-[135] items-center justify-center p-4" style="background: rgba(1, 4, 12, 0.96); backdrop-filter: blur(10px);">
+      <div class="glass-strong rounded-3xl p-5 w-full max-w-[424px] max-h-[92vh] overflow-y-auto space-y-4 border border-amber-300/45">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/45 text-[10px] font-black text-amber-200">ADMIN CONSOLE</span>
+            <h3 class="text-lg font-black text-white mt-1">Quản Trị Hệ Thống TUN</h3>
+            <p id="adminEmail" class="text-[11px] font-mono text-cyan-300 mt-0.5"></p>
+          </div>
+          <button id="close-admin-modal-btn" type="button" class="w-8 h-8 rounded-xl bg-white/10 text-slate-300 flex items-center justify-center shrink-0">✕</button>
+        </div>
+
+        <div id="authGate" class="rounded-2xl p-4 border border-white/10 bg-slate-950/85 space-y-3 text-center">
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Chỉ duy nhất tài khoản Google quản trị <strong class="text-amber-300">tundeveloped@gmail.com</strong> mới được phép đăng nhập và đồng bộ thay đổi cho toàn bộ người dùng.
+          </p>
+          <button id="googleLogin" type="button"
+            class="w-full py-3 rounded-2xl bg-white text-slate-900 font-black text-xs flex items-center justify-center gap-2 active:scale-95 transition shadow-lg">
+            <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.4H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.2v3.1C3.2 21.4 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3V6.6H1.2C.4 8.2 0 10.1 0 12s.4 3.8 1.2 5.4l4.1-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.6 1.2 6.6l4.1 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>
+            Đăng nhập bằng Google (Firebase)
+          </button>
+          <p id="authMessage" class="text-[11px] font-semibold text-cyan-300 min-h-[16px]"></p>
+        </div>
+
+        <div id="adminStudio" class="hidden space-y-3">
+          <div class="sticky top-0 z-20 rounded-2xl p-2.5 bg-slate-950/95 border border-cyan-400/45 flex items-center gap-2 shadow-lg">
+            <button id="adm-save-local-btn" type="button" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-[11px] font-extrabold text-cyan-200">Lưu Local</button>
+            <button id="adm-save-cloud-top-btn" type="button" class="flex-[1.5] py-2 rounded-xl btn-neon text-[11px] font-black">Lưu &amp; Sync Cloud</button>
+          </div>
+          <div class="rounded-2xl p-3 bg-emerald-500/10 border border-emerald-400/35 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-emerald-200">✓ Đã xác thực: tundeveloped@gmail.com</span>
+            <button id="googleLogout" type="button" class="px-2.5 py-1 rounded-xl bg-rose-500/20 border border-rose-400/40 text-[10px] font-extrabold text-rose-200">Đăng xuất</button>
+          </div>
+
+          <!-- BẬT / TẮT BẢO TRÌ RÕ RÀNG -->
+          <div class="rounded-2xl p-3.5 bg-amber-500/10 border border-amber-400/40 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-black text-amber-200">Chế độ bảo trì (Maintenance)</span>
+              <span id="adm-maint-status-badge" class="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-500/20 border border-emerald-400/45 text-emerald-300">ĐANG CHẠY BTH</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="adm-btn-maint-on" type="button" class="py-2 rounded-xl bg-amber-500/20 border border-amber-400/50 text-[11px] font-black text-amber-200 active:scale-95 transition">🛠️ Bật bảo trì</button>
+              <button id="adm-btn-maint-off" type="button" class="py-2 rounded-xl bg-emerald-500/25 border border-emerald-400/55 text-[11px] font-black text-emerald-200 active:scale-95 transition">✅ Chạy bình thường</button>
+            </div>
+            <input id="adm-maint-enabled" type="checkbox" class="hidden" />
+            <input id="adm-maint-text" type="text" placeholder="Nhập thông báo bảo trì hiển thị cho khách..." class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-[11px] text-white" />
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto pb-1">
+            <button type="button" data-adm-tab="quick" class="adm-pill active">Thêm nhanh</button>
+            <button type="button" data-adm-tab="stock" class="adm-pill">Kho &amp; Gói</button>
+            <button type="button" data-adm-tab="json" class="adm-pill">Full JSON</button>
+            <button type="button" data-adm-tab="audit" class="adm-pill">Lịch sử (Audit)</button>
+          </div>
+
+          <div id="adm-pane-quick" class="rounded-2xl p-3 bg-slate-950/85 border border-cyan-400/30 space-y-2.5 text-xs">
+            <p class="text-[10px] font-black text-cyan-300 uppercase">+ Thêm nhanh Gói mua</p>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input id="qa-pkg-name" placeholder="Tên gói (VD: Gói ULTRA)" class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1.5 text-[11px] text-white" />
+              <input id="qa-pkg-price" type="number" placeholder="Giá VND (VD: 200000)" class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1.5 text-[11px] text-white" />
+            </div>
+            <button id="qa-add-pkg-btn" type="button" class="w-full py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-[11px] font-bold text-cyan-200">+ Thêm gói &amp; Sync</button>
+
+            <p class="text-[10px] font-black text-purple-300 uppercase pt-1">+ Thêm nhanh File / Link tải</p>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input id="qa-file-title" placeholder="Tên file" class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1.5 text-[11px] text-white" />
+              <input id="qa-file-url" placeholder="Link tải https://..." class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1.5 text-[11px] text-white" />
+            </div>
+            <button id="qa-add-file-btn" type="button" class="w-full py-1.5 rounded-lg bg-purple-500/20 border border-purple-400/40 text-[11px] font-bold text-purple-200">+ Thêm file &amp; Sync</button>
+
+            <p class="text-[10px] font-black text-amber-300 uppercase pt-1">+ Thêm nhanh Key mới</p>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input id="qa-key-code" placeholder="VD: TUN-NEW-2027" class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1.5 text-[11px] font-mono text-white" />
+              <input id="qa-key-days" type="number" placeholder="Số ngày (VD: 30)" class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1.5 text-[11px] text-white" />
+            </div>
+            <button id="qa-add-key-btn" type="button" class="w-full py-1.5 rounded-lg bg-amber-500/20 border border-amber-300/40 text-[11px] font-bold text-amber-200">+ Thêm key &amp; Sync</button>
+          </div>
+
+          <div id="adm-pane-stock" class="hidden rounded-2xl p-3 bg-slate-950/85 border border-sky-400/30 space-y-2 text-xs max-h-60 overflow-y-auto">
+            <div id="adm-stock-list" class="space-y-1.5"></div>
+          </div>
+
+          <div id="adm-pane-audit" class="hidden rounded-2xl p-3 bg-slate-950/85 border border-emerald-400/30 space-y-1.5 text-[11px] max-h-52 overflow-y-auto">
+            <div id="adm-audit-list">Chưa có lịch sử thao tác.</div>
+          </div>
+
+          <div id="adm-pane-json" class="hidden space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">SĐT MoMo</label><input id="adm-momo-number" type="text" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white focus:border-cyan-400 focus:outline-none" /></div>
+              <div><label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Chủ TK MoMo</label><input id="adm-momo-owner" type="text" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" /></div>
+            </div>
+            <div><label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Link Ảnh QR Chuyển Khoản</label><input id="adm-momo-qr" type="url" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" /></div>
+            <div><label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Link Avatar / Logo App</label><input id="adm-avatar-url" type="url" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" /></div>
+            <div><label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Link Zalo xem Feedback</label><input id="adm-feedback-zalo" type="url" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" /></div>
+            <div><label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Links MXH (Website / FB / TikTok / Zalo / Tele)</label><textarea id="adm-links-json" rows="4" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-cyan-200 focus:border-cyan-400 focus:outline-none"></textarea></div>
+            <div><label class="block text-[10px] font-bold text-amber-300 uppercase mb-1">Danh sách Key Đăng Nhập (VALID_KEYS JSON)</label><textarea id="adm-keys-json" rows="4" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-amber-200 focus:border-amber-300 focus:outline-none"></textarea></div>
+            <div><label class="block text-[10px] font-bold text-emerald-300 uppercase mb-1">Mã Giảm Giá (PROMO_CODES JSON)</label><textarea id="adm-promos-json" rows="2" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-emerald-200 focus:border-emerald-300 focus:outline-none"></textarea></div>
+            <div><label class="block text-[10px] font-bold text-sky-300 uppercase mb-1">Gói Mua &amp; Gói Free (SHOP_PACKAGES JSON)</label><textarea id="adm-packages-json" rows="5" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-sky-200 focus:border-sky-300 focus:outline-none"></textarea></div>
+            <div><label class="block text-[10px] font-bold text-purple-300 uppercase mb-1">File Game &amp; Link Tải (GAME_FILES JSON)</label><textarea id="adm-files-json" rows="5" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-purple-200 focus:border-purple-300 focus:outline-none"></textarea></div>
+            <div><label class="block text-[10px] font-bold text-pink-300 uppercase mb-1">Video TikTok (TIKTOK_VIDEOS JSON)</label><textarea id="adm-videos-json" rows="4" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-pink-200 focus:border-pink-300 focus:outline-none"></textarea></div>
+            <div><label class="block text-[10px] font-bold text-orange-300 uppercase mb-1">Kho Clone / VIA / Meta (CLONE_PRODUCTS JSON)</label><textarea id="adm-clones-json" rows="5" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-orange-200 focus:border-orange-300 focus:outline-none"></textarea></div>
+            <div><label class="block text-[10px] font-bold text-emerald-300 uppercase mb-1">Danh sách Feedback (FEEDBACK_DATA JSON)</label><textarea id="adm-feedback-json" rows="5" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-emerald-200 focus:border-emerald-300 focus:outline-none"></textarea></div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="export-admin-json-btn" type="button" class="py-2 rounded-xl bg-white/10 border border-white/15 text-[10px] font-extrabold text-cyan-200">Copy JSON</button>
+            <button id="download-admin-json-btn" type="button" class="py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-extrabold text-emerald-200">Tải .JSON</button>
+            <button id="reload-admin-cloud-btn" type="button" class="py-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-[10px] font-extrabold text-sky-200">Tải Cloud</button>
+          </div>
+
+          <button id="save-admin-cloud-btn" type="button" class="btn-neon w-full py-3.5 rounded-2xl text-xs tracking-wide">
+            LƯU &amp; ĐỒNG BỘ TẤT CẢ (ALL-IN-ONE)
+          </button>
+        </div>
+      </div>
+    </div>
+
+  <div id="app-shell" class="relative z-10 flex flex-col">
+
+    
 
     <div id="buyer-toast" class="hidden glass-strong rounded-2xl px-3 py-2 flex items-center gap-2.5 border border-emerald-400/35 shadow-2xl">
       <div class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0 text-emerald-300">
@@ -577,7 +696,7 @@
           <p class="text-[11px] text-slate-400">© 2026–2027 Bản quyền chính thức <strong class="text-cyan-300">TUN DEVELOPED</strong></p>
           <button id="login-screen-admin-btn" type="button"
             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-bold text-slate-300 hover:text-amber-300 transition active:scale-95">
-            <span>🔒</span> Login Admin
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.500a2 2 0 014 0V11"/></svg> Login Admin
           </button>
         </div>
       </div>
@@ -651,7 +770,7 @@
       </div>
 
       <div id="maintenance-banner" class="hidden mx-3.5 mb-2 maint-banner flex items-center justify-between gap-2">
-        <span id="maintenance-banner-text" class="leading-snug flex-1">⚠️ Hệ thống đang bảo trì tạm thời.</span>
+        <span id="maintenance-banner-text" class="leading-snug flex-1">Hệ thống đang bảo trì tạm thời.</span>
         <div class="flex items-center gap-1.5 shrink-0">
           <button id="banner-turn-off-maint-btn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black active:scale-95 transition">Tắt bảo trì</button>
           <span class="text-[9px] font-mono uppercase px-2 py-0.5 rounded bg-amber-400/20 text-amber-200">MAINT</span>
@@ -1392,121 +1511,7 @@
     </div>
 
     <!-- ADMIN AUTH GATE & STUDIO MODAL (BẤM 5 LẦN VÀO LOGO HEADER HOẶC Ctrl+Shift+A) -->
-    <div id="admin-modal" class="hidden fixed inset-0 z-[135] items-center justify-center p-4" style="background: rgba(1, 4, 12, 0.96); backdrop-filter: blur(10px);">
-      <div class="glass-strong rounded-3xl p-5 w-full max-w-[424px] max-h-[92vh] overflow-y-auto space-y-4 border border-amber-300/45">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/45 text-[10px] font-black text-amber-200">ADMIN CONSOLE</span>
-            <h3 class="text-lg font-black text-white mt-1">Quản Trị Hệ Thống TUN</h3>
-            <p id="adminEmail" class="text-[11px] font-mono text-cyan-300 mt-0.5"></p>
-          </div>
-          <button id="close-admin-modal-btn" type="button" class="w-8 h-8 rounded-xl bg-white/10 text-slate-300 flex items-center justify-center shrink-0">✕</button>
-        </div>
-
-        <div id="authGate" class="rounded-2xl p-4 border border-white/10 bg-slate-950/85 space-y-3 text-center">
-          <p class="text-xs text-slate-300 leading-relaxed">
-            Chỉ duy nhất tài khoản Google quản trị <strong class="text-amber-300">tundeveloped@gmail.com</strong> mới được phép đăng nhập và đồng bộ thay đổi cho toàn bộ người dùng.
-          </p>
-          <button id="googleLogin" type="button"
-            class="w-full py-3 rounded-2xl bg-white text-slate-900 font-black text-xs flex items-center justify-center gap-2 active:scale-95 transition shadow-lg">
-            <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.4H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.2v3.1C3.2 21.4 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3V6.6H1.2C.4 8.2 0 10.1 0 12s.4 3.8 1.2 5.4l4.1-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.6 1.2 6.6l4.1 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>
-            Đăng nhập bằng Google (Firebase)
-          </button>
-          <p id="authMessage" class="text-[11px] font-semibold text-cyan-300 min-h-[16px]"></p>
-        </div>
-
-        <div id="adminStudio" class="hidden space-y-3">
-          <div class="sticky top-0 z-20 rounded-2xl p-2.5 bg-slate-950/95 border border-cyan-400/45 flex items-center gap-2 shadow-lg">
-            <button id="adm-save-local-btn" type="button" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-[11px] font-extrabold text-cyan-200">Lưu Local</button>
-            <button id="adm-save-cloud-top-btn" type="button" class="flex-[1.5] py-2 rounded-xl btn-neon text-[11px] font-black">Lưu &amp; Sync Cloud</button>
-          </div>
-          <div class="rounded-2xl p-3 bg-emerald-500/10 border border-emerald-400/35 flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-emerald-200">✓ Đã xác thực: tundeveloped@gmail.com</span>
-            <button id="googleLogout" type="button" class="px-2.5 py-1 rounded-xl bg-rose-500/20 border border-rose-400/40 text-[10px] font-extrabold text-rose-200">Đăng xuất</button>
-          </div>
-
-          <!-- BẬT / TẮT BẢO TRÌ RÕ RÀNG -->
-          <div class="rounded-2xl p-3.5 bg-amber-500/10 border border-amber-400/40 space-y-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-black text-amber-200">Chế độ bảo trì (Maintenance)</span>
-              <span id="adm-maint-status-badge" class="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-500/20 border border-emerald-400/45 text-emerald-300">ĐANG CHẠY BTH</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button id="adm-btn-maint-on" type="button" class="py-2 rounded-xl bg-amber-500/20 border border-amber-400/50 text-[11px] font-black text-amber-200 active:scale-95 transition">🛠️ Bật bảo trì</button>
-              <button id="adm-btn-maint-off" type="button" class="py-2 rounded-xl bg-emerald-500/25 border border-emerald-400/55 text-[11px] font-black text-emerald-200 active:scale-95 transition">✅ Chạy bình thường</button>
-            </div>
-            <input id="adm-maint-enabled" type="checkbox" class="hidden" />
-            <input id="adm-maint-text" type="text" placeholder="Nhập thông báo bảo trì hiển thị cho khách..." class="w-full bg-slate-950 border border-white/15 rounded-xl px-2.5 py-2 text-[11px] text-white" />
-          </div>
-
-          <div class="flex gap-1.5 overflow-x-auto pb-1">
-            <button type="button" data-adm-tab="quick" class="adm-pill active">Thêm nhanh</button>
-            <button type="button" data-adm-tab="stock" class="adm-pill">Kho &amp; Gói</button>
-            <button type="button" data-adm-tab="json" class="adm-pill">Full JSON</button>
-            <button type="button" data-adm-tab="audit" class="adm-pill">Lịch sử (Audit)</button>
-          </div>
-
-          <div id="adm-pane-quick" class="rounded-2xl p-3 bg-slate-950/85 border border-cyan-400/30 space-y-2.5 text-xs">
-            <p class="text-[10px] font-black text-cyan-300 uppercase">+ Thêm nhanh Gói mua</p>
-            <div class="grid grid-cols-2 gap-1.5">
-              <input id="qa-pkg-name" placeholder="Tên gói (VD: Gói ULTRA)" class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1.5 text-[11px] text-white" />
-              <input id="qa-pkg-price" type="number" placeholder="Giá VND (VD: 200000)" class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1.5 text-[11px] text-white" />
-            </div>
-            <button id="qa-add-pkg-btn" type="button" class="w-full py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-[11px] font-bold text-cyan-200">+ Thêm gói &amp; Sync</button>
-
-            <p class="text-[10px] font-black text-purple-300 uppercase pt-1">+ Thêm nhanh File / Link tải</p>
-            <div class="grid grid-cols-2 gap-1.5">
-              <input id="qa-file-title" placeholder="Tên file" class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1.5 text-[11px] text-white" />
-              <input id="qa-file-url" placeholder="Link tải https://..." class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1.5 text-[11px] text-white" />
-            </div>
-            <button id="qa-add-file-btn" type="button" class="w-full py-1.5 rounded-lg bg-purple-500/20 border border-purple-400/40 text-[11px] font-bold text-purple-200">+ Thêm file &amp; Sync</button>
-
-            <p class="text-[10px] font-black text-amber-300 uppercase pt-1">+ Thêm nhanh Key mới</p>
-            <div class="grid grid-cols-2 gap-1.5">
-              <input id="qa-key-code" placeholder="VD: TUN-NEW-2027" class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1.5 text-[11px] font-mono text-white" />
-              <input id="qa-key-days" type="number" placeholder="Số ngày (VD: 30)" class="bg-slate-900 border border-white/15 rounded-lg px-2 py-1.5 text-[11px] text-white" />
-            </div>
-            <button id="qa-add-key-btn" type="button" class="w-full py-1.5 rounded-lg bg-amber-500/20 border border-amber-300/40 text-[11px] font-bold text-amber-200">+ Thêm key &amp; Sync</button>
-          </div>
-
-          <div id="adm-pane-stock" class="hidden rounded-2xl p-3 bg-slate-950/85 border border-sky-400/30 space-y-2 text-xs max-h-60 overflow-y-auto">
-            <div id="adm-stock-list" class="space-y-1.5"></div>
-          </div>
-
-          <div id="adm-pane-audit" class="hidden rounded-2xl p-3 bg-slate-950/85 border border-emerald-400/30 space-y-1.5 text-[11px] max-h-52 overflow-y-auto">
-            <div id="adm-audit-list">Chưa có lịch sử thao tác.</div>
-          </div>
-
-          <div id="adm-pane-json" class="hidden space-y-3 text-xs">
-            <div class="grid grid-cols-2 gap-2">
-              <div><label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">SĐT MoMo</label><input id="adm-momo-number" type="text" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white focus:border-cyan-400 focus:outline-none" /></div>
-              <div><label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Chủ TK MoMo</label><input id="adm-momo-owner" type="text" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" /></div>
-            </div>
-            <div><label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Link Ảnh QR Chuyển Khoản</label><input id="adm-momo-qr" type="url" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" /></div>
-            <div><label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Link Avatar / Logo App</label><input id="adm-avatar-url" type="url" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" /></div>
-            <div><label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Link Zalo xem Feedback</label><input id="adm-feedback-zalo" type="url" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" /></div>
-            <div><label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Links MXH (Website / FB / TikTok / Zalo / Tele)</label><textarea id="adm-links-json" rows="4" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-cyan-200 focus:border-cyan-400 focus:outline-none"></textarea></div>
-            <div><label class="block text-[10px] font-bold text-amber-300 uppercase mb-1">Danh sách Key Đăng Nhập (VALID_KEYS JSON)</label><textarea id="adm-keys-json" rows="4" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-amber-200 focus:border-amber-300 focus:outline-none"></textarea></div>
-            <div><label class="block text-[10px] font-bold text-emerald-300 uppercase mb-1">Mã Giảm Giá (PROMO_CODES JSON)</label><textarea id="adm-promos-json" rows="2" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-emerald-200 focus:border-emerald-300 focus:outline-none"></textarea></div>
-            <div><label class="block text-[10px] font-bold text-sky-300 uppercase mb-1">Gói Mua &amp; Gói Free (SHOP_PACKAGES JSON)</label><textarea id="adm-packages-json" rows="5" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-sky-200 focus:border-sky-300 focus:outline-none"></textarea></div>
-            <div><label class="block text-[10px] font-bold text-purple-300 uppercase mb-1">File Game &amp; Link Tải (GAME_FILES JSON)</label><textarea id="adm-files-json" rows="5" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-purple-200 focus:border-purple-300 focus:outline-none"></textarea></div>
-            <div><label class="block text-[10px] font-bold text-pink-300 uppercase mb-1">Video TikTok (TIKTOK_VIDEOS JSON)</label><textarea id="adm-videos-json" rows="4" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-pink-200 focus:border-pink-300 focus:outline-none"></textarea></div>
-            <div><label class="block text-[10px] font-bold text-orange-300 uppercase mb-1">Kho Clone / VIA / Meta (CLONE_PRODUCTS JSON)</label><textarea id="adm-clones-json" rows="5" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-orange-200 focus:border-orange-300 focus:outline-none"></textarea></div>
-            <div><label class="block text-[10px] font-bold text-emerald-300 uppercase mb-1">Danh sách Feedback (FEEDBACK_DATA JSON)</label><textarea id="adm-feedback-json" rows="5" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-emerald-200 focus:border-emerald-300 focus:outline-none"></textarea></div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-1.5">
-            <button id="export-admin-json-btn" type="button" class="py-2 rounded-xl bg-white/10 border border-white/15 text-[10px] font-extrabold text-cyan-200">Copy JSON</button>
-            <button id="download-admin-json-btn" type="button" class="py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-extrabold text-emerald-200">Tải .JSON</button>
-            <button id="reload-admin-cloud-btn" type="button" class="py-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-[10px] font-extrabold text-sky-200">Tải Cloud</button>
-          </div>
-
-          <button id="save-admin-cloud-btn" type="button" class="btn-neon w-full py-3.5 rounded-2xl text-xs tracking-wide">
-            LƯU &amp; ĐỒNG BỘ TẤT CẢ (ALL-IN-ONE)
-          </button>
-        </div>
-      </div>
-    </div>
+    
   </div>
 
   <script>
@@ -2263,7 +2268,7 @@
         const isOn = Boolean(MAINTENANCE && MAINTENANCE.enabled);
         const msg = MAINTENANCE?.text || "Hệ thống đang bảo trì tạm thời để nâng cấp dịch vụ. Vui lòng quay lại sau ít phút!";
 
-        if (t) t.textContent = "🛠️ " + msg;
+        if (t) t.textContent = msg;
         if (overlayText) overlayText.textContent = msg;
         if (zaloLink) zaloLink.href = ADMIN_LINKS.zalo || "https://zalo.me/0378099746";
 
@@ -2581,10 +2586,13 @@
         addAuditLog(enabled ? "BẬT chế độ bảo trì" : "TẮT chế độ bảo trì (Chạy bình thường)");
         const payload = collectCurrentSiteData();
         safeSet(ADMIN_CACHE_KEY, JSON.stringify(payload));
-        if (window.__saveSiteDataToCloud) {
-          try { await window.__saveSiteDataToCloud(payload); } catch {}
+        try {
+          if (!window.__saveSiteDataToCloud) throw new Error("Firebase chưa tải xong");
+          await window.__saveSiteDataToCloud(payload);
+          showToast(enabled ? "Đã BẬT bảo trì cho mọi người!" : "Đã TẮT bảo trì, mọi người vào được rồi!", "success");
+        } catch (err) {
+          showToast("Mới đổi trên máy này, CHƯA đồng bộ Cloud: " + (err?.message || err), "error");
         }
-        showToast(enabled ? "Đã BẬT chế độ bảo trì & đồng bộ Cloud!" : "Đã TẮT bảo trì — Web chạy bình thường!", "success");
       }
 
       document.getElementById("adm-btn-maint-on")?.addEventListener("click", () => setMaintenanceMode(true));
@@ -2597,7 +2605,7 @@
         if (adminTapCount >= 5) { adminTapCount = 0; openAdminModal(); }
         else { adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 1400); }
       }
-      document.querySelectorAll(".app-avatar-img, #login-screen .avatar-ring, #login-screen h1, header h2, #maintenance-overlay h2, #maintenance-overlay .animate-pulse").forEach((el) => {
+      document.querySelectorAll(".app-avatar-img, #login-screen .avatar-ring, #login-screen h1, header h2, #maintenance-overlay h2, #maintenance-overlay .mt-art").forEach((el) => {
         el.style.cursor = "pointer";
         el.addEventListener("click", (e) => { e.stopPropagation(); handleSecretAdminTap(); });
       });
