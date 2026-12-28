@@ -3491,17 +3491,6 @@
       adminTapCount++;
       clearTimeout(adminTapTimer);
 
-      // Hiện gợi ý nhẹ khi bấm từ lần 2 đến 4 (để biết hệ thống đang nhận)
-      if (adminTapCount >= 2 && adminTapCount < 5) {
-        const toastText = document.getElementById("toast-text");
-        const toastBox = document.getElementById("toast-box");
-        if (toastText && toastBox) {
-          toastText.textContent = `Bấm thêm ${5 - adminTapCount} lần nữa để mở Admin Console...`;
-          toastBox.classList.remove("toast-hide");
-          toastBox.classList.add("toast-show");
-        }
-      }
-
       adminTapTimer = setTimeout(() => {
         adminTapCount = 0;
       }, 2500);
@@ -3509,7 +3498,6 @@
       if (adminTapCount >= 5) {
         adminTapCount = 0;
         clearTimeout(adminTapTimer);
-        document.getElementById("toast-box")?.classList.add("toast-hide");
         openAdminModalNow();
       }
     }
