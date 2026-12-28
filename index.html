@@ -1857,6 +1857,10 @@
         </div>
 
         <div id="adminStudio" class="hidden space-y-3">
+          <div class="sticky top-0 z-20 rounded-2xl p-2.5 bg-slate-950/95 border border-cyan-400/45 flex items-center gap-2 shadow-lg">
+            <button id="adm-save-local-btn" type="button" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-[11px] font-extrabold text-cyan-200">Lưu Local</button>
+            <button id="adm-save-cloud-top-btn" type="button" class="flex-[1.5] py-2 rounded-xl btn-neon text-[11px] font-black">Lưu &amp; Sync Cloud</button>
+          </div>
           <div class="rounded-2xl p-3 bg-emerald-500/10 border border-emerald-400/35 flex items-center justify-between gap-2">
             <span class="text-[11px] font-bold text-emerald-200">✓ Toàn quyền Admin (Thêm / Sửa / Xóa)</span>
             <button id="googleLogout" type="button" class="px-2.5 py-1 rounded-xl bg-rose-500/20 border border-rose-400/40 text-[10px] font-extrabold text-rose-200">Đăng xuất</button>
@@ -1909,8 +1913,6 @@
           </div>
 
           <div id="adm-pane-json" class="hidden space-y-3 text-xs">
-
-          <div class="space-y-3 text-xs">
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">SĐT MoMo</label>
@@ -3286,7 +3288,7 @@
             <p class="text-[10px] font-bold text-emerald-300 flex items-center gap-1">
               <span>✓ Tự duyệt</span> • <span class="text-cyan-300">${f.service}</span> • <span class="text-slate-400 font-normal">${f.time}</span>
             </p>
-            <p class="text-xs text-slate-200 leading-relaxed">"${f.text}"</p>
+            <p class="text-xs text-slate-200 leading-relaxed">"${escapeHtmlMod(f.text)}"</p>
             ${canDelete && f._id ? `<button type="button" data-del-fb="${f._id}" class="mt-1 px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/40 text-[10px] font-bold text-rose-200">Xóa feedback</button>` : ""}
           </div>
         `).join("");
@@ -3308,11 +3310,11 @@
         const cards = source.map((f) => `
           <div class="fb-mini-card space-y-1">
             <div class="flex items-center justify-between gap-2">
-              <p class="text-[11px] font-black text-white truncate">${f.name}</p>
+              <p class="text-[11px] font-black text-white truncate">${escapeHtmlMod(f.name)}</p>
               <span class="text-[9px] font-bold text-amber-300 shrink-0">${"★".repeat(f.rating || 5)}</span>
             </div>
             <p class="text-[9px] font-bold text-cyan-300 truncate">${f.service} • <span class="text-emerald-300">✓ Uy tín</span></p>
-            <p class="text-[10px] text-slate-200 leading-snug line-clamp-2">"${f.text}"</p>
+            <p class="text-[10px] text-slate-200 leading-snug line-clamp-2">"${escapeHtmlMod(f.text)}"</p>
           </div>
         `).join("");
         marquee.innerHTML = cards + cards;
@@ -3628,6 +3630,23 @@
       };
     }
 
+    const escapeHtmlMod = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+    function saveLocalAdminConfig() {
+      try {
+        const payload = buildPayloadFromStateOrForm();
+        localStorage.setItem("tun_local_admin_config_v1", JSON.stringify(payload));
+        applyCloudDataToRuntime(payload);
+        pushAudit("Lưu cấu hình Local");
+        alert("Đã lưu cấu hình vào LocalStorage trên trình duyệt này!");
+      } catch (err) {
+        alert("Lỗi lưu Local (kiểm tra JSON): " + err.message);
+      }
+    }
+
+    document.getElementById("adm-save-local-btn")?.addEventListener("click", saveLocalAdminConfig);
+    document.getElementById("adm-save-cloud-top-btn")?.addEventListener("click", () => saveAllConfigToCloud(true));
+
     async function saveAllConfigToCloud(showAlert = true) {
       const btn = document.getElementById("save-admin-cloud-btn");
       if (btn) { btn.disabled = true; btn.textContent = "ĐANG LƯU LÊN MÁY CHỦ..."; }
@@ -3708,6 +3727,10 @@
       } catch (err) { alert("Lỗi xuất file: " + err.message); }
     });
 
+    try {
+      const localRaw = localStorage.getItem("tun_local_admin_config_v1");
+      if (localRaw) applyCloudDataToRuntime(JSON.parse(localRaw));
+    } catch {}
     loadCloudConfig();
   </script>
 </body>
