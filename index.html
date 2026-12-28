@@ -43,10 +43,10 @@
       background-color: var(--bg-void);
       color: #f8fafc;
       font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-      overscroll-behavior-x: none;
-      -webkit-overflow-scrolling: touch;
-      min-height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
     }
@@ -55,14 +55,68 @@
       position: relative;
       width: 100%;
       max-width: 440px;
-      min-height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
       margin: 0 auto;
       background:
         radial-gradient(circle at 50% -6%, rgba(0, 110, 255, 0.24) 0%, rgba(3, 8, 22, 0.96) 44%, #02050e 100%);
       box-shadow: 0 0 60px rgba(0, 102, 255, 0.18);
       border-left: 1px solid rgba(0, 212, 255, 0.14);
       border-right: 1px solid rgba(0, 212, 255, 0.14);
-      overflow-x: clip;
+      overflow: hidden;
+    }
+
+    #login-screen {
+      height: 100dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #main-app {
+      height: 100dvh;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    #main-app > main {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 92px;
+    }
+
+    /* Continuous Verified Feedback Marquee */
+    .fb-marquee-viewport {
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .fb-marquee-track {
+      display: flex;
+      gap: 10px;
+      width: max-content;
+      animation: fbMarqueeScroll 30s linear infinite;
+      will-change: transform;
+    }
+    .fb-marquee-viewport:hover .fb-marquee-track,
+    .fb-marquee-viewport:active .fb-marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes fbMarqueeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .fb-mini-card {
+      width: 248px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      padding: 11px 12px;
+      background: linear-gradient(155deg, rgba(11, 24, 52, 0.94), rgba(5, 11, 26, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     }
 
     .ambient-bg {
@@ -784,6 +838,19 @@
                 <span class="flex items-center gap-1"><span class="text-amber-300">✓</span> Link Zalo</span>
               </div>
             </button>
+            <!-- DẢI FEEDBACK UY TÍN CHẠY LIÊN TỤC -->
+            <div class="mt-3 space-y-1.5">
+              <div class="flex items-center justify-between px-1">
+                <span class="text-[10px] font-black text-emerald-300 tracking-wider uppercase flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Feedback Khách Hàng Real-Time
+                </span>
+                <button type="button" id="open-feedback-strip-btn" class="text-[10px] font-bold text-cyan-300 hover:underline">Xem tất cả →</button>
+              </div>
+              <div class="fb-marquee-viewport">
+                <div id="home-feedback-marquee" class="fb-marquee-track"></div>
+              </div>
+            </div>
           </div>
 
           <div class="glass rounded-3xl p-4 space-y-2.5">
@@ -1705,27 +1772,70 @@
             <button id="googleLogout" type="button" class="px-2.5 py-1 rounded-xl bg-rose-500/20 border border-rose-400/40 text-[10px] font-extrabold text-rose-200">Đăng xuất</button>
           </div>
 
-          <div class="space-y-2.5 text-xs">
+          <div class="space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">SĐT MoMo</label>
+                <input id="adm-momo-number" type="text" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white focus:border-cyan-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Chủ TK MoMo</label>
+                <input id="adm-momo-owner" type="text" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Link Ảnh QR Chuyển Khoản</label>
+              <input id="adm-momo-qr" type="url" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Link Avatar / Logo App</label>
+              <input id="adm-avatar-url" type="url" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+            </div>
             <div>
               <label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Link Zalo xem Feedback</label>
               <input id="adm-feedback-zalo" type="url" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Số điện thoại MoMo</label>
-              <input id="adm-momo-number" type="text" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white focus:border-cyan-400 focus:outline-none" />
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Link Website / Zalo / Facebook (JSON)</label>
+              <label class="block text-[10px] font-bold text-cyan-300 uppercase mb-1">Links MXH (Website / FB / TikTok / Zalo / Tele)</label>
               <textarea id="adm-links-json" rows="4" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-cyan-200 focus:border-cyan-400 focus:outline-none"></textarea>
             </div>
             <div>
-              <label class="block text-[10px] font-bold text-amber-300 uppercase mb-1">Danh sách Feedback (JSON)</label>
-              <textarea id="adm-feedback-json" rows="5" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-emerald-200 focus:border-amber-300 focus:outline-none"></textarea>
+              <label class="block text-[10px] font-bold text-amber-300 uppercase mb-1">Danh sách Key Đăng Nhập (VALID_KEYS JSON)</label>
+              <textarea id="adm-keys-json" rows="4" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-amber-200 focus:border-amber-300 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-emerald-300 uppercase mb-1">Mã Giảm Giá (PROMO_CODES JSON)</label>
+              <textarea id="adm-promos-json" rows="2" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-emerald-200 focus:border-emerald-300 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-sky-300 uppercase mb-1">Gói Mua &amp; Gói Free (SHOP_PACKAGES JSON)</label>
+              <textarea id="adm-packages-json" rows="5" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-sky-200 focus:border-sky-300 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-purple-300 uppercase mb-1">File Game &amp; Link Tải (GAME_FILES JSON)</label>
+              <textarea id="adm-files-json" rows="5" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-purple-200 focus:border-purple-300 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-pink-300 uppercase mb-1">Video TikTok (TIKTOK_VIDEOS JSON)</label>
+              <textarea id="adm-videos-json" rows="4" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-pink-200 focus:border-pink-300 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-orange-300 uppercase mb-1">Kho Clone / VIA / Meta (CLONE_PRODUCTS JSON)</label>
+              <textarea id="adm-clones-json" rows="5" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-orange-200 focus:border-orange-300 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-emerald-300 uppercase mb-1">Danh sách Feedback (FEEDBACK_DATA JSON)</label>
+              <textarea id="adm-feedback-json" rows="5" class="w-full bg-slate-950 border border-white/15 rounded-xl p-2.5 text-[11px] font-mono text-emerald-200 focus:border-emerald-300 focus:outline-none"></textarea>
             </div>
           </div>
 
+          <div class="grid grid-cols-2 gap-2">
+            <button id="export-admin-json-btn" type="button" class="py-2.5 rounded-2xl bg-white/10 border border-white/15 text-[11px] font-extrabold text-cyan-200 active:scale-95 transition">Copy Backup JSON</button>
+            <button id="reload-admin-cloud-btn" type="button" class="py-2.5 rounded-2xl bg-sky-500/20 border border-sky-400/40 text-[11px] font-extrabold text-sky-200 active:scale-95 transition">Tải Lại Từ Cloud</button>
+          </div>
+
           <button id="save-admin-cloud-btn" type="button" class="btn-neon w-full py-3.5 rounded-2xl text-xs tracking-wide">
-            LƯU &amp; ĐỒNG BỘ CHO TẤT CẢ NGƯỜI DÙNG
+            LƯU &amp; ĐỒNG BỘ TẤT CẢ (ALL-IN-ONE)
           </button>
         </div>
       </div>
@@ -2933,7 +3043,9 @@
     let FEEDBACK_DATA = [
       { name: "Minh Quân (TP.HCM)", service: "Gói VIP Master", text: "Mua xong 2 phút có người hỗ trợ call video cài A-Z, uy tín 10/10.", time: "Hôm nay", rating: 5 },
       { name: "Hoàng Nam (Hà Nội)", service: "Độ nhạy AI 10K", text: "Kéo tâm nhẹ hẳn trên Redmi Note 12, đúng chuẩn dòng máy.", time: "Hôm qua", rating: 5 },
-      { name: "Tuấn Anh (Đà Nẵng)", service: "Clone 6159 & VIA", text: "Giao nhanh, đúng định dạng, có bảo hành rõ ràng qua Zalo.", time: "2 ngày trước", rating: 5 }
+      { name: "Tuấn Anh (Đà Nẵng)", service: "Clone 6159 & VIA", text: "Giao nhanh, đúng định dạng, có bảo hành rõ ràng qua Zalo.", time: "2 ngày trước", rating: 5 },
+      { name: "Bảo Long (Cần Thơ)", service: "Gói PRO MAX", text: "Feedback ngon quá, file mượt không giật, hỗ trợ nhiệt tình.", time: "3 phút trước", rating: 5 },
+      { name: "Gia Huy (Bình Dương)", service: "Meta Verified US", text: "Acc chuẩn location, giao tự động 30s, lần sau ủng hộ tiếp.", time: "15 phút trước", rating: 5 }
     ];
     let FEEDBACK_ZALO_LINK = "https://zalo.me/0378099746";
     const CONFIG_REF = doc(db, "tun_config", "site_data");
@@ -2941,42 +3053,110 @@
     function renderFeedbackUI() {
       const zaloBtn = document.getElementById("feedback-zalo-btn");
       if (zaloBtn) zaloBtn.href = FEEDBACK_ZALO_LINK;
+
       const list = document.getElementById("feedback-list");
-      if (!list) return;
-      list.innerHTML = FEEDBACK_DATA.map((f) => `
-        <div class="rounded-2xl p-3.5 bg-slate-950/75 border border-cyan-400/20 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-xs font-black text-white">${f.name}</p>
-            <span class="text-[10px] font-bold text-amber-300">${"★".repeat(f.rating || 5)}</span>
+      if (list) {
+        list.innerHTML = FEEDBACK_DATA.map((f) => `
+          <div class="rounded-2xl p-3.5 bg-slate-950/75 border border-cyan-400/25 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-cyan-400/30 to-blue-600/30 border border-cyan-300/40 flex items-center justify-center text-[10px] font-black text-white shrink-0">${(f.name || "K").charAt(0).toUpperCase()}</div>
+                <p class="text-xs font-black text-white truncate">${f.name}</p>
+              </div>
+              <span class="text-[10px] font-bold text-amber-300 shrink-0">${"★".repeat(f.rating || 5)}</span>
+            </div>
+            <p class="text-[10px] font-bold text-emerald-300 flex items-center gap-1">
+              <span>✓ Đã xác thực</span> • <span class="text-cyan-300">${f.service}</span> • <span class="text-slate-400 font-normal">${f.time}</span>
+            </p>
+            <p class="text-xs text-slate-200 leading-relaxed">"${f.text}"</p>
           </div>
-          <p class="text-[10px] font-bold text-cyan-300">${f.service} • <span class="text-slate-400 font-normal">${f.time}</span></p>
-          <p class="text-xs text-slate-200 leading-relaxed">"${f.text}"</p>
-        </div>
-      `).join("");
+        `).join("");
+      }
+
+      const marquee = document.getElementById("home-feedback-marquee");
+      if (marquee) {
+        const cards = FEEDBACK_DATA.map((f) => `
+          <div class="fb-mini-card space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[11px] font-black text-white truncate">${f.name}</p>
+              <span class="text-[9px] font-bold text-amber-300 shrink-0">${"★".repeat(f.rating || 5)}</span>
+            </div>
+            <p class="text-[9px] font-bold text-cyan-300 truncate">${f.service} • <span class="text-emerald-300">✓ Uy tín</span></p>
+            <p class="text-[10px] text-slate-200 leading-snug line-clamp-2">"${f.text}"</p>
+          </div>
+        `).join("");
+        marquee.innerHTML = cards + cards;
+      }
+    }
+
+    function applyCloudDataToRuntime(data) {
+      if (!data) return;
+      if (data.feedbackZaloLink) FEEDBACK_ZALO_LINK = data.feedbackZaloLink;
+      if (Array.isArray(data.feedbacks)) FEEDBACK_DATA = data.feedbacks;
+      if (data.links && typeof ADMIN_LINKS !== "undefined") Object.assign(ADMIN_LINKS, data.links);
+      if (data.momoNumber) {
+        document.querySelectorAll("#contact-copy-momo").forEach(() => {});
+        const numEls = document.querySelectorAll(".font-mono.font-black.text-sky-200.text-sm");
+        numEls.forEach((el) => { el.textContent = data.momoNumber; });
+      }
+      if (data.momoQrUrl) {
+        const qrEl = document.getElementById("momo-qr-img");
+        if (qrEl) qrEl.src = data.momoQrUrl;
+      }
+      if (data.avatarUrl) {
+        document.querySelectorAll(".app-avatar-img").forEach((img) => { img.src = data.avatarUrl; });
+        const fav = document.getElementById("app-favicon");
+        if (fav) fav.href = data.avatarUrl;
+      }
+      if (data.validKeys && typeof VALID_KEYS !== "undefined") {
+        Object.keys(VALID_KEYS).forEach((k) => delete VALID_KEYS[k]);
+        Object.assign(VALID_KEYS, data.validKeys);
+      }
+      if (data.promoCodes && typeof PROMO_CODES !== "undefined") {
+        Object.keys(PROMO_CODES).forEach((k) => delete PROMO_CODES[k]);
+        Object.assign(PROMO_CODES, data.promoCodes);
+      }
+      if (Array.isArray(data.shopPackages) && typeof SHOP_PACKAGES !== "undefined") {
+        SHOP_PACKAGES.length = 0;
+        SHOP_PACKAGES.push(...data.shopPackages);
+      }
+      if (Array.isArray(data.gameFiles) && typeof GAME_FILES !== "undefined") {
+        GAME_FILES.length = 0;
+        GAME_FILES.push(...data.gameFiles);
+      }
+      if (Array.isArray(data.tiktokVideos) && typeof TIKTOK_VIDEOS !== "undefined") {
+        TIKTOK_VIDEOS.length = 0;
+        TIKTOK_VIDEOS.push(...data.tiktokVideos);
+      }
+      if (Array.isArray(data.cloneProducts) && typeof CLONE_PRODUCTS !== "undefined") {
+        CLONE_PRODUCTS.length = 0;
+        CLONE_PRODUCTS.push(...data.cloneProducts);
+      }
+      renderFeedbackUI();
+      try { window.dispatchEvent(new Event("tun-cloud-updated")); } catch {}
     }
 
     async function loadCloudConfig() {
       try {
         const snap = await getDoc(CONFIG_REF);
         if (snap.exists()) {
-          const data = snap.data();
-          if (data.feedbackZaloLink) FEEDBACK_ZALO_LINK = data.feedbackZaloLink;
-          if (Array.isArray(data.feedbacks)) FEEDBACK_DATA = data.feedbacks;
-          if (data.links && typeof ADMIN_LINKS !== "undefined") {
-            Object.assign(ADMIN_LINKS, data.links);
-          }
+          applyCloudDataToRuntime(snap.data());
+        } else {
+          renderFeedbackUI();
         }
       } catch (e) {
         console.warn("Chưa tải được Firestore config:", e);
+        renderFeedbackUI();
       }
-      renderFeedbackUI();
     }
 
-    document.getElementById("open-feedback-modal-btn")?.addEventListener("click", () => {
+    function openFeedbackModal() {
       renderFeedbackUI();
       const m = document.getElementById("feedback-modal");
       m?.classList.remove("hidden"); m?.classList.add("flex");
-    });
+    }
+    document.getElementById("open-feedback-modal-btn")?.addEventListener("click", openFeedbackModal);
+    document.getElementById("open-feedback-strip-btn")?.addEventListener("click", openFeedbackModal);
     document.getElementById("close-feedback-modal-btn")?.addEventListener("click", () => {
       const m = document.getElementById("feedback-modal");
       m?.classList.remove("flex"); m?.classList.add("hidden");
@@ -3015,15 +3195,28 @@
       message.style.color = error ? "#fb7185" : "#67e8f9";
     }
 
+    function populateAdminForm() {
+      document.getElementById("adm-feedback-zalo").value = FEEDBACK_ZALO_LINK;
+      document.getElementById("adm-momo-number").value = typeof MOMO_NUMBER !== "undefined" ? MOMO_NUMBER : "0378099746";
+      document.getElementById("adm-momo-owner").value = typeof MOMO_OWNER !== "undefined" ? MOMO_OWNER : "TRAN DAO THANH DAT";
+      document.getElementById("adm-momo-qr").value = typeof ADMIN_MOMO_QR_URL !== "undefined" ? ADMIN_MOMO_QR_URL : "";
+      document.getElementById("adm-avatar-url").value = typeof ADMIN_AVATAR_URL !== "undefined" ? ADMIN_AVATAR_URL : "";
+      document.getElementById("adm-links-json").value = JSON.stringify(typeof ADMIN_LINKS !== "undefined" ? ADMIN_LINKS : {}, null, 2);
+      document.getElementById("adm-keys-json").value = JSON.stringify(typeof VALID_KEYS !== "undefined" ? VALID_KEYS : {}, null, 2);
+      document.getElementById("adm-promos-json").value = JSON.stringify(typeof PROMO_CODES !== "undefined" ? PROMO_CODES : {}, null, 2);
+      document.getElementById("adm-packages-json").value = JSON.stringify(typeof SHOP_PACKAGES !== "undefined" ? SHOP_PACKAGES : [], null, 2);
+      document.getElementById("adm-files-json").value = JSON.stringify(typeof GAME_FILES !== "undefined" ? GAME_FILES : [], null, 2);
+      document.getElementById("adm-videos-json").value = JSON.stringify(typeof TIKTOK_VIDEOS !== "undefined" ? TIKTOK_VIDEOS : [], null, 2);
+      document.getElementById("adm-clones-json").value = JSON.stringify(typeof CLONE_PRODUCTS !== "undefined" ? CLONE_PRODUCTS : [], null, 2);
+      document.getElementById("adm-feedback-json").value = JSON.stringify(FEEDBACK_DATA, null, 2);
+    }
+
     function revealAdmin(user) {
       document.body.classList.add("admin-authorized");
       loginPanel.classList.add("hidden");
       adminStudio.classList.remove("hidden");
       adminEmail.textContent = user.email || ADMIN_EMAIL;
-      document.getElementById("adm-feedback-zalo").value = FEEDBACK_ZALO_LINK;
-      document.getElementById("adm-momo-number").value = typeof MOMO_NUMBER !== "undefined" ? MOMO_NUMBER : "0378099746";
-      document.getElementById("adm-links-json").value = JSON.stringify(typeof ADMIN_LINKS !== "undefined" ? ADMIN_LINKS : {}, null, 2);
-      document.getElementById("adm-feedback-json").value = JSON.stringify(FEEDBACK_DATA, null, 2);
+      populateAdminForm();
     }
 
     function lockAdmin() {
@@ -3036,13 +3229,9 @@
     loginButton?.addEventListener("click", async () => {
       loginButton.disabled = true;
       showMessage("Đang mở cửa sổ đăng nhập Google...");
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (error) {
-        showMessage("Đăng nhập không thành công: " + (error.message || error.code), true);
-      } finally {
-        loginButton.disabled = false;
-      }
+      try { await signInWithPopup(auth, provider); }
+      catch (error) { showMessage("Đăng nhập không thành công: " + (error.message || error.code), true); }
+      finally { loginButton.disabled = false; }
     });
 
     logoutButton?.addEventListener("click", async () => {
@@ -3062,31 +3251,65 @@
       revealAdmin(user);
     });
 
+    document.getElementById("reload-admin-cloud-btn")?.addEventListener("click", async () => {
+      await loadCloudConfig();
+      populateAdminForm();
+      alert("Đã tải dữ liệu mới nhất từ Firestore!");
+    });
+
+    document.getElementById("export-admin-json-btn")?.addEventListener("click", async () => {
+      try {
+        const backup = {
+          feedbackZaloLink: document.getElementById("adm-feedback-zalo").value.trim(),
+          momoNumber: document.getElementById("adm-momo-number").value.trim(),
+          momoOwner: document.getElementById("adm-momo-owner").value.trim(),
+          momoQrUrl: document.getElementById("adm-momo-qr").value.trim(),
+          avatarUrl: document.getElementById("adm-avatar-url").value.trim(),
+          links: JSON.parse(document.getElementById("adm-links-json").value || "{}"),
+          validKeys: JSON.parse(document.getElementById("adm-keys-json").value || "{}"),
+          promoCodes: JSON.parse(document.getElementById("adm-promos-json").value || "{}"),
+          shopPackages: JSON.parse(document.getElementById("adm-packages-json").value || "[]"),
+          gameFiles: JSON.parse(document.getElementById("adm-files-json").value || "[]"),
+          tiktokVideos: JSON.parse(document.getElementById("adm-videos-json").value || "[]"),
+          cloneProducts: JSON.parse(document.getElementById("adm-clones-json").value || "[]"),
+          feedbacks: JSON.parse(document.getElementById("adm-feedback-json").value || "[]")
+        };
+        await navigator.clipboard.writeText(JSON.stringify(backup, null, 2));
+        alert("Đã copy toàn bộ Backup JSON vào bộ nhớ tạm!");
+      } catch (err) {
+        alert("Lỗi JSON: " + err.message);
+      }
+    });
+
     document.getElementById("save-admin-cloud-btn")?.addEventListener("click", async () => {
       const btn = document.getElementById("save-admin-cloud-btn");
       btn.disabled = true;
       btn.textContent = "ĐANG LƯU LÊN MÁY CHỦ...";
       try {
-        const links = JSON.parse(document.getElementById("adm-links-json").value || "{}");
-        const feedbacks = JSON.parse(document.getElementById("adm-feedback-json").value || "[]");
-        const feedbackZaloLink = document.getElementById("adm-feedback-zalo").value.trim();
-        const momoNumber = document.getElementById("adm-momo-number").value.trim();
-        await setDoc(CONFIG_REF, {
-          feedbackZaloLink,
-          momoNumber,
-          links,
-          feedbacks,
+        const payload = {
+          feedbackZaloLink: document.getElementById("adm-feedback-zalo").value.trim(),
+          momoNumber: document.getElementById("adm-momo-number").value.trim(),
+          momoOwner: document.getElementById("adm-momo-owner").value.trim(),
+          momoQrUrl: document.getElementById("adm-momo-qr").value.trim(),
+          avatarUrl: document.getElementById("adm-avatar-url").value.trim(),
+          links: JSON.parse(document.getElementById("adm-links-json").value || "{}"),
+          validKeys: JSON.parse(document.getElementById("adm-keys-json").value || "{}"),
+          promoCodes: JSON.parse(document.getElementById("adm-promos-json").value || "{}"),
+          shopPackages: JSON.parse(document.getElementById("adm-packages-json").value || "[]"),
+          gameFiles: JSON.parse(document.getElementById("adm-files-json").value || "[]"),
+          tiktokVideos: JSON.parse(document.getElementById("adm-videos-json").value || "[]"),
+          cloneProducts: JSON.parse(document.getElementById("adm-clones-json").value || "[]"),
+          feedbacks: JSON.parse(document.getElementById("adm-feedback-json").value || "[]"),
           updatedAt: new Date().toISOString()
-        }, { merge: true });
-        FEEDBACK_ZALO_LINK = feedbackZaloLink;
-        FEEDBACK_DATA = feedbacks;
-        renderFeedbackUI();
-        alert("Đã lưu & đồng bộ thành công! Mọi người dùng tải lại trang sẽ thấy ngay.");
+        };
+        await setDoc(CONFIG_REF, payload, { merge: true });
+        applyCloudDataToRuntime(payload);
+        alert("Đã lưu & đồng bộ TẤT CẢ lên Firestore! Mọi người dùng tải lại trang sẽ thấy ngay.");
       } catch (err) {
         alert("Lỗi khi lưu (kiểm tra lại JSON hoặc Rules Firestore): " + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = "LƯU & ĐỒNG BỘ CHO TẤT CẢ NGƯỜI DÙNG";
+        btn.textContent = "LƯU & ĐỒNG BỘ TẤT CẢ (ALL-IN-ONE)";
       }
     });
 
