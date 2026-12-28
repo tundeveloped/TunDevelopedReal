@@ -2128,7 +2128,12 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       let lastTouchEnd = 0;
-      document.addEventListener("touchend", (e) => { const now = Date.now(); if (now - lastTouchEnd <= 280) e.preventDefault(); lastTouchEnd = now; }, { passive: false });
+      document.addEventListener("touchend", (e) => {
+        if (e.target.closest("header, .app-avatar-img, #login-screen .avatar-ring, #login-screen h1, button, a, input, select, textarea")) return;
+        const now = Date.now();
+        if (now - lastTouchEnd <= 280) e.preventDefault();
+        lastTouchEnd = now;
+      }, { passive: false });
       document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
 
       let activeKeyCode = "";
@@ -3466,17 +3471,64 @@
       } catch {}
     });
 
-    // Admin 5-tap trigger
-    let logoClicks = 0, logoTimer = null;
-    document.querySelector("header")?.addEventListener("click", (e) => {
+    // Admin 5-tap trigger (Nâng cấp: Hỗ trợ cả Mobile/PC, màn hình Login & Main App)
+    let adminTapCount = 0;
+    let adminTapTimer = null;
+
+    function openAdminModalNow() {
+      const m = document.getElementById("admin-modal");
+      if (!m) return;
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function handleAdminSecretTap(e) {
+      // Bỏ qua nếu bấm vào nút (Chuông thông báo, Đăng xuất...)
       if (e.target.closest("button")) return;
-      logoClicks++;
-      clearTimeout(logoTimer);
-      logoTimer = setTimeout(() => { logoClicks = 0; }, 1800);
-      if (logoClicks >= 5) {
-        logoClicks = 0;
-        const m = document.getElementById("admin-modal");
-        m?.classList.remove("hidden"); m?.classList.add("flex");
+      // Chỉ nhận khi bấm vào Header (trong app) hoặc Logo/Tên ở màn hình Login
+      if (!e.target.closest("header, #login-screen .avatar-ring, #login-screen h1")) return;
+
+      adminTapCount++;
+      clearTimeout(adminTapTimer);
+
+      // Hiện gợi ý nhẹ khi bấm từ lần 2 đến 4 (để biết hệ thống đang nhận)
+      if (adminTapCount >= 2 && adminTapCount < 5) {
+        const toastText = document.getElementById("toast-text");
+        const toastBox = document.getElementById("toast-box");
+        if (toastText && toastBox) {
+          toastText.textContent = `Bấm thêm ${5 - adminTapCount} lần nữa để mở Admin Console...`;
+          toastBox.classList.remove("toast-hide");
+          toastBox.classList.add("toast-show");
+        }
+      }
+
+      adminTapTimer = setTimeout(() => {
+        adminTapCount = 0;
+      }, 2500);
+
+      if (adminTapCount >= 5) {
+        adminTapCount = 0;
+        clearTimeout(adminTapTimer);
+        document.getElementById("toast-box")?.classList.add("toast-hide");
+        openAdminModalNow();
+      }
+    }
+
+    document.addEventListener("pointerup", handleAdminSecretTap);
+
+    // Nâng cấp thêm cho máy tính: Bấm tổ hợp Ctrl + Shift + A để mở nhanh Admin
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
+        e.preventDefault();
+        openAdminModalNow();
+      }
+    });
+
+    // Nâng cấp thêm: Đóng modal Admin khi bấm ra ngoài vùng tối
+    document.getElementById("admin-modal")?.addEventListener("click", (e) => {
+      if (e.target.id === "admin-modal") {
+        e.target.classList.remove("flex");
+        e.target.classList.add("hidden");
       }
     });
     document.getElementById("close-admin-modal-btn")?.addEventListener("click", () => {
