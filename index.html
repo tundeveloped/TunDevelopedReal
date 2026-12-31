@@ -1371,7 +1371,8 @@
           <p id="lg-msg" role="alert" class="text-[11px] font-semibold text-rose-400 text-center min-h-[16px]"></p>
           <button id="lg-submit" type="button" class="btn-neon w-full py-3.5 rounded-2xl text-sm tracking-wide flex items-center justify-center gap-2 shine">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-            <span>ĐĂNG NHẬP &amp; VÀO WEB</span>
+            <span>ĐĂNG NHẬP
+            </span>
           </button>
           <!-- Kept hidden for backward compatibility with existing JS -->
           <input id="key-input" type="hidden" value="" />
@@ -4536,7 +4537,8 @@
         $("w-login").onclick = async () => { $("w-login").disabled = true; say(""); await signIn(creating); $("w-login").disabled = false; };
         $("w-pass").onkeydown = (e) => { if (e.key === "Enter") $("w-login").click(); };
         $("w-forgot").onclick = () => A.sendPasswordResetEmail(auth, $("w-id").value.trim()).then(() => alert("Đã gửi email đặt lại mật khẩu, xem cả mục Spam.")).catch(() => alert("Nhập Gmail đã đăng ký vào ô trên."));
-        // ===== ĐĂNG NHẬP / ĐĂNG KÝ TRỰC TIẾP TRÊN MÀN HÌNH CHÍNH (TỰ VÀO WEB KHÔNG CẦN KEY) =====
+
+
         let lgCreating = false;
         const lgSay = (t) => { const m = $("lg-msg"); if (m) m.textContent = t; };
         const setLgMode = (reg) => {
@@ -4545,7 +4547,7 @@
           $("lg-tab-reg")?.classList.toggle("on", reg);
           $("lg-tab-in")?.classList.toggle("on", !reg);
           const span = $("lg-submit")?.querySelector("span");
-          if (span) span.textContent = reg ? "TẠO TÀI KHOẢN & VÀO WEB" : "ĐĂNG NHẬP & VÀO WEB";
+          if (span) span.textContent = reg ? "TẠO TÀI KHOẢN" : "ĐĂNG NHẬP";
         };
         if ($("lg-tab-in")) $("lg-tab-in").onclick = () => setLgMode(false);
         if ($("lg-tab-reg")) $("lg-tab-reg").onclick = () => setLgMode(true);
