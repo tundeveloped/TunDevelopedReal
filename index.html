@@ -1371,7 +1371,7 @@
           <p id="lg-msg" role="alert" class="text-[11px] font-semibold text-rose-400 text-center min-h-[16px]"></p>
           <button id="lg-submit" type="button" class="btn-neon w-full py-3.5 rounded-2xl text-sm tracking-wide flex items-center justify-center gap-2 shine">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-            <span>ĐĂNG NHẬP &amp; VÀO WEB</span>
+            <span>ĐĂNG NHẬP</span>
           </button>
           <!-- Kept hidden for backward compatibility with existing JS -->
           <input id="key-input" type="hidden" value="" />
@@ -2293,8 +2293,8 @@
 
     const ADMIN_LINKS = {
       website: "https://tundeveloped.github.io/TunDevelopedGroup/",
-      facebook: "https://www.facebook.com/tundeveloped.real",
-      tiktok: "https://www.tiktok.com/@tundeveloped.real",
+      facebook: "https://www.facebook.com/tundevelopedgroup",
+      tiktok: "https://www.tiktok.com/@tundevelopedgroup",
       zalo: "https://zalo.me/0378099746",
       telegram: "https://t.me/TUNDEVELOPED_REAL"
     };
@@ -3082,7 +3082,7 @@
             loginBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span> ĐANG BẢO TRÌ`;
           } else {
             loginBadge.className = "mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-bold text-emerald-300";
-            loginBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Server ONLINE • v3.6`;
+            loginBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Server ONLINE`;
           }
         }
 
@@ -4536,7 +4536,7 @@
         $("w-login").onclick = async () => { $("w-login").disabled = true; say(""); await signIn(creating); $("w-login").disabled = false; };
         $("w-pass").onkeydown = (e) => { if (e.key === "Enter") $("w-login").click(); };
         $("w-forgot").onclick = () => A.sendPasswordResetEmail(auth, $("w-id").value.trim()).then(() => alert("Đã gửi email đặt lại mật khẩu, xem cả mục Spam.")).catch(() => alert("Nhập Gmail đã đăng ký vào ô trên."));
-        // ===== ĐĂNG NHẬP / ĐĂNG KÝ TRỰC TIẾP TRÊN MÀN HÌNH CHÍNH (TỰ VÀO WEB KHÔNG CẦN KEY) =====
+
         let lgCreating = false;
         const lgSay = (t) => { const m = $("lg-msg"); if (m) m.textContent = t; };
         const setLgMode = (reg) => {
